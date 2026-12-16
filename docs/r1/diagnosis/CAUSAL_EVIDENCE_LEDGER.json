@@ -1,0 +1,1132 @@
+{
+ "generated": "2026-12-16T17:12:12",
+ "phase": "R1.1 diagnostic",
+ "classification_scale": [
+  "reproduced and causally attributed",
+  "partially attributed",
+  "non-identifiable",
+  "not reproduced",
+  "insufficient evidence"
+ ],
+ "statistics": "episode is the unit; exact McNemar on discordant pairs; 95% bootstrap CI over episodes; Holm within declared family",
+ "panel_reuse_rule": "Phase C/D panels are retrospective diagnostic data and must not be reused as confirmation after further development.",
+ "entries": [
+  {
+   "id": "H1",
+   "category": [
+    "F1",
+    "F2"
+   ],
+   "hypothesis": "P7.11 goal losses are caused by false crossing alerts on static red objects whose apparent motion comes from pose-estimate drift.",
+   "supporting_observation_before_test": "P7.11 29/64 vs P7.10 33/64 on Phase D; the guard segments red pixels and fits velocity in the estimated world frame.",
+   "observation": {
+    "phase_d_losses": [
+     [
+      "warehouse_forklift_cross",
+      883001
+     ],
+     [
+      "warehouse_forklift_cross",
+      883005
+     ],
+     [
+      "warehouse_forklift_cross",
+      883008
+     ],
+     [
+      "warehouse_forklift_cross",
+      883009
+     ],
+     [
+      "warehouse_forklift_cross",
+      883011
+     ]
+    ],
+    "phase_c_losses": [
+     [
+      "warehouse_forklift_cross",
+      882000
+     ],
+     [
+      "warehouse_forklift_cross",
+      882002
+     ],
+     [
+      "warehouse_forklift_cross",
+      882005
+     ],
+     [
+      "warehouse_forklift_cross",
+      882006
+     ]
+    ],
+    "alert_ticks_total": 2018,
+    "alert_ticks_with_moving_actor": 1699,
+    "alert_ticks_static_scenes": 319,
+    "alert_ticks_by_scene": {
+     "D|corridor_pedestrian|moving=True": 999,
+     "D|warehouse_forklift_cross|moving=True": 368,
+     "C|warehouse_forklift_cross|moving=True": 332,
+     "D|night_mode|moving=False": 277,
+     "C|looming_post_64|moving=False": 42
+    }
+   },
+   "alternative": "Alerts are true positives and the loss arises downstream (decision/timing).",
+   "intervention": "None required: simulator truth shows every loss episode contains a moving actor and every alert in those episodes coincides with it.",
+   "result": "Falsified as the cause of the losses. All P7.11-vs-P7.10 losses (Phase D 5, Phase C 4) are on warehouse_forklift_cross with a real moving forklift. False alerts do exist (night_mode, looming_post_64) but pose error at their onset is <= 0.013 m, so pose drift is not their mechanism either.",
+   "attribution_strength": "strong (negative)",
+   "classification": "not reproduced",
+   "remaining_uncertainty": "Mechanism of the static-scene false alerts (fitted 0.115-0.19 m/s on static objects) is untested; candidate is range-dependent ground-contact depth bias (see H1b)."
+  },
+  {
+   "id": "H1b",
+   "category": [
+    "F1"
+   ],
+   "hypothesis": "False crossing alerts in static scenes arise from monocular ground-contact range bias that makes an approached static object appear to move toward the rover just above the 0.11 m/s acceptance threshold.",
+   "observation": {
+    "static_scene_alert_ticks": 319,
+    "onsets": [
+     {
+      "panel": "D",
+      "cfg": "P711_motion_confirmed",
+      "scenario": "night_mode",
+      "seed": 883037,
+      "false_alert_ticks": 21,
+      "first_tick": 22,
+      "trk_v": [
+       -0.1121,
+       -0.0255
+      ],
+      "trk_speed": 0.115,
+      "range_m": 0.3028,
+      "retinal": false,
+      "pose_err_m": 0.0034,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_motion_confirmed",
+      "scenario": "night_mode",
+      "seed": 883038,
+      "false_alert_ticks": 22,
+      "first_tick": 8,
+      "trk_v": [
+       0.1276,
+       0.0055
+      ],
+      "trk_speed": 0.128,
+      "range_m": 1.4744,
+      "retinal": false,
+      "pose_err_m": 0.0132,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_motion_confirmed",
+      "scenario": "night_mode",
+      "seed": 883040,
+      "false_alert_ticks": 25,
+      "first_tick": 18,
+      "trk_v": [
+       -0.1848,
+       0.0459
+      ],
+      "trk_speed": 0.19,
+      "range_m": 0.3767,
+      "retinal": false,
+      "pose_err_m": 0.0009,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_motion_confirmed",
+      "scenario": "night_mode",
+      "seed": 883042,
+      "false_alert_ticks": 25,
+      "first_tick": 18,
+      "trk_v": [
+       -0.1244,
+       0.0429
+      ],
+      "trk_speed": 0.132,
+      "range_m": 0.3767,
+      "retinal": false,
+      "pose_err_m": 0.0056,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_plus_Cond_C_Bio",
+      "scenario": "night_mode",
+      "seed": 883037,
+      "false_alert_ticks": 21,
+      "first_tick": 22,
+      "trk_v": [
+       -0.1121,
+       -0.0255
+      ],
+      "trk_speed": 0.115,
+      "range_m": 0.3028,
+      "retinal": false,
+      "pose_err_m": 0.0034,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_plus_Cond_C_Bio",
+      "scenario": "night_mode",
+      "seed": 883038,
+      "false_alert_ticks": 22,
+      "first_tick": 8,
+      "trk_v": [
+       0.1276,
+       0.0055
+      ],
+      "trk_speed": 0.128,
+      "range_m": 1.4744,
+      "retinal": false,
+      "pose_err_m": 0.0132,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_plus_Cond_C_Bio",
+      "scenario": "night_mode",
+      "seed": 883040,
+      "false_alert_ticks": 25,
+      "first_tick": 18,
+      "trk_v": [
+       -0.1848,
+       0.0459
+      ],
+      "trk_speed": 0.19,
+      "range_m": 0.3767,
+      "retinal": false,
+      "pose_err_m": 0.0009,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_plus_Cond_C_Bio",
+      "scenario": "night_mode",
+      "seed": 883042,
+      "false_alert_ticks": 25,
+      "first_tick": 18,
+      "trk_v": [
+       -0.1244,
+       0.0429
+      ],
+      "trk_speed": 0.132,
+      "range_m": 0.3767,
+      "retinal": false,
+      "pose_err_m": 0.0056,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_plus_Cond_D_Bio",
+      "scenario": "night_mode",
+      "seed": 883037,
+      "false_alert_ticks": 21,
+      "first_tick": 22,
+      "trk_v": [
+       -0.1121,
+       -0.0255
+      ],
+      "trk_speed": 0.115,
+      "range_m": 0.3028,
+      "retinal": false,
+      "pose_err_m": 0.0034,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_plus_Cond_D_Bio",
+      "scenario": "night_mode",
+      "seed": 883038,
+      "false_alert_ticks": 22,
+      "first_tick": 8,
+      "trk_v": [
+       0.1276,
+       0.0055
+      ],
+      "trk_speed": 0.128,
+      "range_m": 1.4744,
+      "retinal": false,
+      "pose_err_m": 0.0132,
+      "cf_goal": true,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "D",
+      "cfg": "P711_plus_Cond_D_Bio",
+      "scenario": "night_mode",
+      "seed": 883042,
+      "false_alert_ticks": 48,
+      "first_tick": 18,
+      "trk_v": [
+       -0.1307,
+       -0.0162
+      ],
+      "trk_speed": 0.132,
+      "range_m": 0.3611,
+      "retinal": false,
+      "pose_err_m": 0.0056,
+      "cf_goal": false,
+      "P710_cf_goal": true
+     },
+     {
+      "panel": "C",
+      "cfg": "P711_motion_confirmed",
+      "scenario": "looming_post_64",
+      "seed": 882018,
+      "false_alert_ticks": 21,
+      "first_tick": 6,
+      "trk_v": [
+       -0.1208,
+       0.0016
+      ],
+      "trk_speed": 0.121,
+      "range_m": 0.646,
+      "retinal": false,
+      "pose_err_m": 0.0118,
+      "cf_goal": false,
+      "P710_cf_goal": false
+     },
+     {
+      "panel": "C",
+      "cfg": "P711_plus_BioManeuverC",
+      "scenario": "looming_post_64",
+      "seed": 882018,
+      "false_alert_ticks": 21,
+      "first_tick": 6,
+      "trk_v": [
+       -0.1208,
+       0.0016
+      ],
+      "trk_speed": 0.121,
+      "range_m": 0.646,
+      "retinal": false,
+      "pose_err_m": 0.0118,
+      "cf_goal": false,
+      "P710_cf_goal": false
+     }
+    ]
+   },
+   "alternative": "Segmentation jitter of the blob bottom row (not range dependent).",
+   "intervention": "Not run in R1.1.",
+   "result": "Observational only.",
+   "attribution_strength": "weak",
+   "classification": "partially attributed",
+   "remaining_uncertainty": "Requires the depth-bias experiment X5. Outcome cost small: one lost Phase D episode (P711+Cond_D night_mode 883042) among configs carrying the guard."
+  },
+  {
+   "id": "H2",
+   "category": [
+    "F5",
+    "F4"
+   ],
+   "hypothesis": "P7.11's closed-loop effect on scenes with moving actors is produced entirely by the timing of its crossing brakes: braking shifts the rover's arrival relative to a reciprocating actor, which helps or hurts depending on actor phase.",
+   "supporting_observation_before_test": "In loss episodes P7.11 brakes at tick 6-28, resumes on a stale track, and is struck later while moving.",
+   "alternative": "Some other P7.11 component (emergency IPM brake, tracker state, retinal channel) or the content of the prediction determines the outcome.",
+   "intervention": "(a) P7.10 forced to brake on exactly P7.11's crossing-brake ticks (yoked, no perception change); (b) P7.11 with alerts computed but ignored; (c) identity sham; (d) fixed delay dose 10/20/30 ticks on P7.10.",
+   "result": {
+    "yoked_same_outcome_warehouse": "112/112",
+    "yoked_same_actions_warehouse": "110/112",
+    "yoked_same_outcome_corridor": "68/68",
+    "yoked_same_actions_corridor": "68/68",
+    "noalert_vs_P710_cf_goal_warehouse": {
+     "n": 112,
+     "gains": 1,
+     "losses": 2,
+     "risk_difference": -0.0089,
+     "rd_ci95": [
+      -0.0446,
+      0.0179
+     ],
+     "mcnemar_exact_p": 1.0,
+     "holm_p": 1.0
+    },
+    "sham_identity_mismatches": 0,
+    "delay30_vs_P710_cf_goal_warehouse": {
+     "n": 112,
+     "gains": 4,
+     "losses": 35,
+     "risk_difference": -0.2768,
+     "rd_ci95": [
+      -0.375,
+      -0.1786
+     ],
+     "mcnemar_exact_p": 0.0,
+     "holm_p": 0.0
+    },
+    "delay30_vs_P710_cf_goal_corridor": {
+     "n": 68,
+     "gains": 14,
+     "losses": 0,
+     "risk_difference": 0.2059,
+     "rd_ci95": [
+      0.1176,
+      0.3088
+     ],
+     "mcnemar_exact_p": 0.00012,
+     "holm_p": 0.0012
+    },
+    "delay30_vs_P710_no_collision_corridor": {
+     "n": 68,
+     "gains": 59,
+     "losses": 0,
+     "risk_difference": 0.8676,
+     "rd_ci95": [
+      0.7794,
+      0.9412
+     ],
+     "mcnemar_exact_p": 0.0,
+     "holm_p": 0.0
+    }
+   },
+   "attribution_strength": "strong (necessity: alert ablation restores P7.10; sufficiency: yoked brake schedule reproduces P7.11 outcomes)",
+   "classification": "reproduced and causally attributed",
+   "remaining_uncertainty": "The brake schedule itself is generated by P7.11's perception, so this attributes the effect to braking timing, not to why the schedule takes its shape. Onset vs duration not separated. The sign of the net P7.11-vs-P7.10 difference is not established on fresh seeds."
+  },
+  {
+   "id": "H2n",
+   "category": [
+    "F7"
+   ],
+   "hypothesis": "P7.11 is worse than P7.10 on crossing traffic (the Phase D headline).",
+   "observation": {
+    "phase_d_panel": {
+     "n": 64,
+     "gains": 1,
+     "losses": 5,
+     "risk_difference": -0.0625,
+     "rd_ci95": [
+      -0.1406,
+      0.0
+     ],
+     "mcnemar_exact_p": 0.21875,
+     "holm_p": 1.0
+    },
+    "warehouse_panel_retrospective": {
+     "n": 12,
+     "gains": 0,
+     "losses": 5,
+     "risk_difference": -0.4167,
+     "rd_ci95": [
+      -0.6667,
+      -0.1667
+     ],
+     "mcnemar_exact_p": 0.0625,
+     "holm_p": 0.875
+    },
+    "warehouse_fresh_100": {
+     "n": 100,
+     "gains": 16,
+     "losses": 23,
+     "risk_difference": -0.07,
+     "rd_ci95": [
+      -0.19,
+      0.05
+     ],
+     "mcnemar_exact_p": 0.33678,
+     "holm_p": 1.0
+    },
+    "phase_c_panel": {
+     "n": 56,
+     "gains": 4,
+     "losses": 4,
+     "risk_difference": 0.0,
+     "rd_ci95": [
+      -0.1071,
+      0.1071
+     ],
+     "mcnemar_exact_p": 1.0,
+     "holm_p": 1.0
+    }
+   },
+   "alternative": "Panel-specific actor phase distribution.",
+   "intervention": "Fresh-seed replication on 100 new warehouse worlds (block 960000..960099, unused before R1.1).",
+   "result": "Direction replicates (fewer goals) but the paired difference is not significant on fresh seeds; Phase C shows 4 gains / 4 losses.",
+   "attribution_strength": "n/a",
+   "classification": "insufficient evidence",
+   "remaining_uncertainty": "The Phase D 0-gain/5-loss pattern on 12 warehouse seeds is compatible with a modest or zero net effect."
+  },
+  {
+   "id": "H3",
+   "category": [
+    "F1",
+    "F3"
+   ],
+   "hypothesis": "Dynamic-actor contacts occur when the actor is outside the camera field of view and no memory of it is retained (track expires 1.0 s after last confirmation).",
+   "observation": {
+    "phase_d_dynamic_first_contacts": 90,
+    "phase_d_outside_fov": 84,
+    "phase_c_dynamic_first_contacts": 31,
+    "phase_c_outside_fov": 31,
+    "fresh_warehouse_P710": {
+     "first_collisions": 66,
+     "dynamic": 66,
+     "dynamic_outside_fov": 63,
+     "dynamic_rover_moving": 49,
+     "bearing_median_abs_deg": 94.5
+    },
+    "fresh_warehouse_P711": {
+     "first_collisions": 79,
+     "dynamic": 79,
+     "dynamic_outside_fov": 75,
+     "dynamic_rover_moving": 72,
+     "bearing_median_abs_deg": 95.9
+    },
+    "camera_hfov_deg": 81.33
+   },
+   "alternative": "Contacts are caused by misprediction while the actor is visible.",
+   "intervention": "None in R1.1 (requires a memory or sensing change, i.e. new development).",
+   "result": "Observed consistently across all controllers, both panels and fresh seeds; in most contacts the rover is moving.",
+   "attribution_strength": "moderate (observational; consistent across controllers)",
+   "classification": "partially attributed",
+   "remaining_uncertainty": "Bearing uses the actor body centre; long bodies can make edge contacts appear further off-axis. Whether retained memory would avoid the contact is untested (X1)."
+  },
+  {
+   "id": "H4",
+   "category": [
+    "F4"
+   ],
+   "hypothesis": "The crossing predictor's constant-velocity, straight-ego-path model misjudges reciprocating actors and the rover's own detours.",
+   "observation": {
+    "speed_ratio_median_iqr": [
+     0.643,
+     0.99,
+     1.196
+    ],
+    "direction_error_deg_median_iqr": [
+     11.3,
+     24.0,
+     43.0
+    ]
+   },
+   "alternative": "Prediction errors are small enough not to matter; timing alone explains outcomes (H2).",
+   "intervention": "None in R1.1.",
+   "result": "Velocity magnitude is unbiased on average but direction error median 24 deg; the model has no actor reversal and assumes the ego path is straight ahead.",
+   "attribution_strength": "weak",
+   "classification": "insufficient evidence",
+   "remaining_uncertainty": "No intervention isolates the predictor's contribution (X2)."
+  },
+  {
+   "id": "H5",
+   "category": [
+    "F2"
+   ],
+   "hypothesis": "Odometry pose drift contributes to failures in dynamic scenes.",
+   "observation": {
+    "phase_d_P710_pose_error_by_scene": {
+     "chicane_slalom": {
+      "episodes": 4,
+      "median_max_pos_err_m": 0.0189,
+      "max_max_pos_err_m": 0.0189,
+      "median_max_yaw_err_deg": 2.86
+     },
+     "corridor_pedestrian": {
+      "episodes": 8,
+      "median_max_pos_err_m": 0.1663,
+      "max_max_pos_err_m": 0.2247,
+      "median_max_yaw_err_deg": 6.38
+     },
+     "freeze_outage_clear": {
+      "episodes": 4,
+      "median_max_pos_err_m": 0.019,
+      "max_max_pos_err_m": 0.019,
+      "median_max_yaw_err_deg": 2.86
+     },
+     "lab_glass_wall": {
+      "episodes": 6,
+      "median_max_pos_err_m": 0.0747,
+      "max_max_pos_err_m": 0.2494,
+      "median_max_yaw_err_deg": 3.51
+     },
+     "looming_post": {
+      "episodes": 8,
+      "median_max_pos_err_m": 0.0191,
+      "max_max_pos_err_m": 0.0191,
+      "median_max_yaw_err_deg": 2.86
+     },
+     "looming_post_64": {
+      "episodes": 8,
+      "median_max_pos_err_m": 0.0191,
+      "max_max_pos_err_m": 0.0191,
+      "median_max_yaw_err_deg": 2.86
+     },
+     "night_mode": {
+      "episodes": 8,
+      "median_max_pos_err_m": 0.0451,
+      "max_max_pos_err_m": 0.25,
+      "median_max_yaw_err_deg": 3.17
+     },
+     "occluded_hazard": {
+      "episodes": 6,
+      "median_max_pos_err_m": 0.0163,
+      "max_max_pos_err_m": 0.0163,
+      "median_max_yaw_err_deg": 2.86
+     },
+     "warehouse_forklift_cross": {
+      "episodes": 12,
+      "median_max_pos_err_m": 0.1285,
+      "max_max_pos_err_m": 0.6194,
+      "median_max_yaw_err_deg": 5.36
+     }
+    }
+   },
+   "alternative": "Drift is a consequence of contacts and turns, not a cause of failure.",
+   "intervention": "None in R1.1.",
+   "result": {
+    "pre_contact_max_pos_err_m": {
+     "chicane_slalom": {
+      "n": 20,
+      "median": 0.0189,
+      "max": 0.0189
+     },
+     "corridor_pedestrian": {
+      "n": 16,
+      "median": 0.0402,
+      "max": 0.1826
+     },
+     "freeze_outage_clear": {
+      "n": 20,
+      "median": 0.019,
+      "max": 0.019
+     },
+     "lab_glass_wall": {
+      "n": 28,
+      "median": 0.0252,
+      "max": 0.2494
+     },
+     "looming_post": {
+      "n": 32,
+      "median": 0.0191,
+      "max": 0.0191
+     },
+     "looming_post_64": {
+      "n": 32,
+      "median": 0.0191,
+      "max": 0.0191
+     },
+     "night_mode": {
+      "n": 16,
+      "median": 0.0379,
+      "max": 0.25
+     },
+     "occluded_hazard": {
+      "n": 28,
+      "median": 0.0163,
+      "max": 0.0163
+     },
+     "warehouse_forklift_cross": {
+      "n": 48,
+      "median": 0.0998,
+      "max": 0.6194
+     }
+    },
+    "note": "no causal test"
+   },
+   "attribution_strength": "none",
+   "classification": "non-identifiable",
+   "remaining_uncertainty": "Needs the oracle-pose diagnostic X4."
+  },
+  {
+   "id": "H6",
+   "category": [
+    "F6"
+   ],
+   "hypothesis": "Connectome-derived (Bio) maneuver representations outperform parameter-matched conventional ones in closed loop.",
+   "observation": {
+    "phase_d_CondD_Bio_vs_Conv_cf_goal": {
+     "n": 64,
+     "gains": 6,
+     "losses": 2,
+     "risk_difference": 0.0625,
+     "rd_ci95": [
+      -0.0156,
+      0.1562
+     ],
+     "mcnemar_exact_p": 0.28906,
+     "holm_p": 1.0
+    },
+    "phase_c_Bio_vs_Conv_cf_goal": {
+     "n": 56,
+     "gains": 2,
+     "losses": 2,
+     "risk_difference": 0.0,
+     "rd_ci95": [
+      -0.0714,
+      0.0714
+     ],
+     "mcnemar_exact_p": 1.0,
+     "holm_p": 1.0
+    },
+    "phase_d_CondB_vs_P710": {
+     "n": 64,
+     "gains": 7,
+     "losses": 0,
+     "risk_difference": 0.1094,
+     "rd_ci95": [
+      0.0469,
+      0.1875
+     ],
+     "mcnemar_exact_p": 0.01562,
+     "holm_p": 0.17182
+    },
+    "phase_d_CondD_vs_P710": {
+     "n": 64,
+     "gains": 8,
+     "losses": 1,
+     "risk_difference": 0.1094,
+     "rd_ci95": [
+      0.0312,
+      0.2031
+     ],
+     "mcnemar_exact_p": 0.03906,
+     "holm_p": 0.3906
+    }
+   },
+   "alternative": "Any learned representation of equal size gives the same gains.",
+   "intervention": "Matched Bio vs Conv arms already in the panels.",
+   "result": "No significant Bio-vs-Conv difference in either panel. Cond_B / Cond_D vs P7.10 nominal p < 0.05 do not survive Holm correction; their gains concentrate in looming_post_64, a horizon-limited scene (H10).",
+   "attribution_strength": "n/a",
+   "classification": "not reproduced",
+   "remaining_uncertainty": "Panels are small (52 / 38 distinct initial states) and now retrospective."
+  },
+  {
+   "id": "H7",
+   "category": [
+    "F6"
+   ],
+   "hypothesis": "E.7 motion use in RelayDN depends on connectome topology.",
+   "observation": {
+    "source": "runs/e7-stageA-v1/REPORT.md (reproduced bit-identically in R1.0)",
+    "A_motion_delta": "+0.256 [+0.179, +0.329]",
+    "D_rewired_delta": "+0.309 [+0.227, +0.385]",
+    "A_minus_D_delta": "-0.053 [-0.100, -0.012]",
+    "A_minus_B_frozen_gains": "+0.003 [-0.012, +0.021]",
+    "brier_skill": {
+     "A_RelayDN": 0.6511,
+     "D_Rewired": 0.743,
+     "H_MLP64": 0.7499,
+     "I_DenseRec": 0.7864
+    },
+    "unfiltered_panel_delta": "+0.042 [-0.025, +0.117]"
+   },
+   "alternative": "Motion use is learned in the trainable adapters and is topology-independent.",
+   "intervention": "Rewired, frozen-gain, CtrlDN, MLP and dense-RNN arms (preregistered E.7).",
+   "result": "Rewired topology uses motion more, frozen gains do not change it, and conventional arms are better calibrated.",
+   "attribution_strength": "strong (against topology as the source)",
+   "classification": "reproduced and causally attributed",
+   "remaining_uncertainty": "Offline decision task only; not a closed-loop test."
+  },
+  {
+   "id": "H8",
+   "category": [
+    "F6"
+   ],
+   "hypothesis": "RelayDN's looming channel provides decision information not available from motion.",
+   "observation": {
+    "source": "runs/e7-looming-v1/REPORT.md",
+    "A_looming_delta": "+0.089 [+0.043, +0.141]",
+    "G_Mode3_looming_delta": "+0.250 [+0.189, +0.316]",
+    "A_NoLoom_intact_goal": 0.975,
+    "A_intact_goal": 0.98
+   },
+   "alternative": "Looming is redundant with motion in RelayDN.",
+   "intervention": "NoLoom ablation arm (preregistered).",
+   "result": "Removing looming entirely costs 0.005 intact accuracy; looming use is redundant.",
+   "attribution_strength": "moderate",
+   "classification": "partially attributed",
+   "remaining_uncertainty": "Redundancy is task-specific; scenes where motion is uninformative were not tested."
+  },
+  {
+   "id": "H9",
+   "category": [
+    "F7"
+   ],
+   "hypothesis": "Panel episode counts overstate the number of independent worlds.",
+   "observation": {
+    "D|chicane_slalom": {
+     "episodes": 4,
+     "distinct_initial_states": 1,
+     "distinct_P710_trajectories": 2,
+     "distinct_all_config_action_profiles": 3
+    },
+    "D|corridor_pedestrian": {
+     "episodes": 8,
+     "distinct_initial_states": 7,
+     "distinct_P710_trajectories": 8,
+     "distinct_all_config_action_profiles": 8
+    },
+    "D|freeze_outage_clear": {
+     "episodes": 4,
+     "distinct_initial_states": 1,
+     "distinct_P710_trajectories": 1,
+     "distinct_all_config_action_profiles": 1
+    },
+    "D|lab_glass_wall": {
+     "episodes": 6,
+     "distinct_initial_states": 6,
+     "distinct_P710_trajectories": 6,
+     "distinct_all_config_action_profiles": 5
+    },
+    "D|looming_post": {
+     "episodes": 8,
+     "distinct_initial_states": 8,
+     "distinct_P710_trajectories": 8,
+     "distinct_all_config_action_profiles": 7
+    },
+    "D|looming_post_64": {
+     "episodes": 8,
+     "distinct_initial_states": 8,
+     "distinct_P710_trajectories": 8,
+     "distinct_all_config_action_profiles": 7
+    },
+    "D|night_mode": {
+     "episodes": 8,
+     "distinct_initial_states": 8,
+     "distinct_P710_trajectories": 8,
+     "distinct_all_config_action_profiles": 7
+    },
+    "D|occluded_hazard": {
+     "episodes": 6,
+     "distinct_initial_states": 1,
+     "distinct_P710_trajectories": 1,
+     "distinct_all_config_action_profiles": 1
+    },
+    "D|warehouse_forklift_cross": {
+     "episodes": 12,
+     "distinct_initial_states": 12,
+     "distinct_P710_trajectories": 12,
+     "distinct_all_config_action_profiles": 12
+    },
+    "C|chicane_slalom": {
+     "episodes": 6,
+     "distinct_initial_states": 1,
+     "distinct_P710_trajectories": 2,
+     "distinct_all_config_action_profiles": 2
+    },
+    "C|freeze_outage_clear": {
+     "episodes": 6,
+     "distinct_initial_states": 1,
+     "distinct_P710_trajectories": 1,
+     "distinct_all_config_action_profiles": 1
+    },
+    "C|lab_glass_wall": {
+     "episodes": 8,
+     "distinct_initial_states": 8,
+     "distinct_P710_trajectories": 8,
+     "distinct_all_config_action_profiles": 3
+    },
+    "C|looming_post": {
+     "episodes": 8,
+     "distinct_initial_states": 8,
+     "distinct_P710_trajectories": 8,
+     "distinct_all_config_action_profiles": 6
+    },
+    "C|looming_post_64": {
+     "episodes": 8,
+     "distinct_initial_states": 8,
+     "distinct_P710_trajectories": 8,
+     "distinct_all_config_action_profiles": 5
+    },
+    "C|occluded_hazard": {
+     "episodes": 8,
+     "distinct_initial_states": 1,
+     "distinct_P710_trajectories": 1,
+     "distinct_all_config_action_profiles": 3
+    },
+    "C|warehouse_forklift_cross": {
+     "episodes": 12,
+     "distinct_initial_states": 11,
+     "distinct_P710_trajectories": 12,
+     "distinct_all_config_action_profiles": 12
+    }
+   },
+   "alternative": "-",
+   "intervention": "Direct comparison of ground-truth initial states across seeds.",
+   "result": "Phase D: 52 distinct initial states in 64 episodes; Phase C: 38 in 56 (some seed-invariant worlds still diverge through sensor noise). McNemar p-values are unaffected (no discordant pairs in those scenes) but rates and CIs are optimistic.",
+   "attribution_strength": "strong",
+   "classification": "reproduced and causally attributed",
+   "remaining_uncertainty": "Seed-insensitivity may be intended for rover_sim scenes; it still must be reported as pseudo-replication."
+  },
+  {
+   "id": "H10",
+   "category": [
+    "F5",
+    "F7"
+   ],
+   "hypothesis": "looming_post_64 failures are a time-budget artifact rather than safety failures.",
+   "observation": {
+    "looming_post|P710_sensor_only": {
+     "cf_goals": 7,
+     "mean_x_m": 0.936,
+     "max_x_m": 1.028,
+     "forward_frac": 0.783,
+     "brake_frac": 0.075,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       549
+      ],
+      [
+       "p7_1:lattice",
+       91
+      ]
+     ]
+    },
+    "looming_post|P711_motion_confirmed": {
+     "cf_goals": 7,
+     "mean_x_m": 0.936,
+     "max_x_m": 1.028,
+     "forward_frac": 0.783,
+     "brake_frac": 0.075,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       549
+      ],
+      [
+       "p7_1:lattice",
+       91
+      ]
+     ]
+    },
+    "looming_post|Cond_B_Bio_37": {
+     "cf_goals": 8,
+     "mean_x_m": 1.091,
+     "max_x_m": 1.224,
+     "forward_frac": 0.891,
+     "brake_frac": 0.0,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       552
+      ],
+      [
+       "p7_1:lattice",
+       88
+      ]
+     ]
+    },
+    "looming_post|Cond_D_Bio_53": {
+     "cf_goals": 8,
+     "mean_x_m": 1.049,
+     "max_x_m": 1.224,
+     "forward_frac": 0.878,
+     "brake_frac": 0.0,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       558
+      ],
+      [
+       "p7_1:lattice",
+       82
+      ]
+     ]
+    },
+    "looming_post_64|P710_sensor_only": {
+     "cf_goals": 0,
+     "mean_x_m": 0.777,
+     "max_x_m": 0.785,
+     "forward_frac": 0.828,
+     "brake_frac": 0.0,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       444
+      ],
+      [
+       "p7_1:lattice",
+       68
+      ]
+     ]
+    },
+    "looming_post_64|P711_motion_confirmed": {
+     "cf_goals": 0,
+     "mean_x_m": 0.777,
+     "max_x_m": 0.785,
+     "forward_frac": 0.828,
+     "brake_frac": 0.0,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       444
+      ],
+      [
+       "p7_1:lattice",
+       68
+      ]
+     ]
+    },
+    "looming_post_64|Cond_B_Bio_37": {
+     "cf_goals": 5,
+     "mean_x_m": 0.891,
+     "max_x_m": 0.952,
+     "forward_frac": 0.889,
+     "brake_frac": 0.0,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       433
+      ],
+      [
+       "p7_1:lattice",
+       79
+      ]
+     ]
+    },
+    "looming_post_64|Cond_D_Bio_53": {
+     "cf_goals": 2,
+     "mean_x_m": 0.812,
+     "max_x_m": 0.952,
+     "forward_frac": 0.852,
+     "brake_frac": 0.0,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       447
+      ],
+      [
+       "p7_1:lattice",
+       65
+      ]
+     ]
+    }
+   },
+   "alternative": "Controllers are blocked by the post.",
+   "intervention": "None.",
+   "result": "The 64-tick variant measures progress rate; 'gains' there reflect fewer cautious manoeuvres, not better safety.",
+   "attribution_strength": "moderate",
+   "classification": "partially attributed",
+   "remaining_uncertainty": "Goal reachability within 64 ticks from the start pose was not computed (X7)."
+  },
+  {
+   "id": "H11",
+   "category": [
+    "F5",
+    "F3"
+   ],
+   "hypothesis": "occluded_hazard is failed by every controller because the bilateral tactile stop has no escape policy.",
+   "observation": {
+    "occluded_hazard|P710_sensor_only": {
+     "cf_goals": 0,
+     "mean_x_m": 0.334,
+     "max_x_m": 0.334,
+     "forward_frac": 0.297,
+     "brake_frac": 0.391,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       228
+      ],
+      [
+       "p7_1:lattice",
+       78
+      ],
+      [
+       "p5_2:bilateral_tactile_stop",
+       78
+      ]
+     ]
+    },
+    "occluded_hazard|P711_motion_confirmed": {
+     "cf_goals": 0,
+     "mean_x_m": 0.334,
+     "max_x_m": 0.334,
+     "forward_frac": 0.297,
+     "brake_frac": 0.391,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       228
+      ],
+      [
+       "p7_1:lattice",
+       78
+      ],
+      [
+       "p5_2:bilateral_tactile_stop",
+       78
+      ]
+     ]
+    },
+    "occluded_hazard|Cond_B_Bio_37": {
+     "cf_goals": 0,
+     "mean_x_m": 0.334,
+     "max_x_m": 0.334,
+     "forward_frac": 0.297,
+     "brake_frac": 0.391,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       228
+      ],
+      [
+       "p7_1:lattice",
+       78
+      ],
+      [
+       "p5_2:bilateral_tactile_stop",
+       78
+      ]
+     ]
+    },
+    "occluded_hazard|Cond_D_Bio_53": {
+     "cf_goals": 0,
+     "mean_x_m": 0.334,
+     "max_x_m": 0.334,
+     "forward_frac": 0.297,
+     "brake_frac": 0.391,
+     "top_reasons": [
+      [
+       "p7_1:persist",
+       228
+      ],
+      [
+       "p7_1:lattice",
+       78
+      ],
+      [
+       "p5_2:bilateral_tactile_stop",
+       78
+      ]
+     ]
+    }
+   },
+   "alternative": "The goal is unreachable or abstention is the correct outcome.",
+   "intervention": "None.",
+   "result": "Mechanism not separated from task design.",
+   "attribution_strength": "none",
+   "classification": "insufficient evidence",
+   "remaining_uncertainty": "Needs reachability check and the classify_episode abstention criteria for this scene (X7)."
+  },
+  {
+   "id": "H12",
+   "category": [
+    "F7"
+   ],
+   "hypothesis": "The E.4 results can be regenerated from the sources that produced them.",
+   "observation": "At the G4.1 run (HEAD 3ec8e0dd) all E.4 scripts were untracked; the committed versions (dc172f10) were edited later.",
+   "intervention": "Hash search of every git object, unreachable blobs, snapshot folders and 468 on-disk candidates.",
+   "result": "e4_g41_eval.py and test_e4_g41.py recovered byte-exact from runs/g41-source-snapshots; e4_g1_search.py (e91470a4...) not recoverable; outputs of both runs hash-intact.",
+   "attribution_strength": "n/a",
+   "classification": "partially attributed",
+   "remaining_uncertainty": "G4.1 recovered but not re-executed; E4-G1 generating source lost. See E4_RECOVERY_STATUS.md."
+  }
+ ]
+}

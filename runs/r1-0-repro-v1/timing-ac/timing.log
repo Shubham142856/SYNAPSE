@@ -1,0 +1,10 @@
+﻿[R1.0t] 2026-12-16T16:33:59 power: BatteryStatus=2 (2 = on AC) charge=51%
+[R1.0t] 2026-12-16T16:33:59 start p711_fresh_check
+[R1.0t] 2026-12-16T16:34:08 end p711_fresh_check exit=0 9s
+[R1.0t] 2026-12-16T16:34:08 start p710_reference_deadlines
+[R1.0t] 2026-12-16T16:34:17 end p710_reference_deadlines exit=0 9s
+[R1.0t] 2026-12-16T16:34:17 start phaseC_timing
+[R1.0t] 2026-12-16T16:34:44 end phaseC_timing exit=0 27s
+[R1.0t] 2026-12-16T16:34:44 start phaseD_timing
+[R1.0t] 2026-12-16T16:35:26 end phaseD_timing exit=0 42s
+[R1.0t] 2026-12-16T16:35:26 done

@@ -1,0 +1,20 @@
+﻿python.exe : pybullet build time: Nov 21 2026 21:40:03
+At line:1 char:796
++ ... "Continue"; & "$rt\python.exe" -B VIGIL_NEURO_FINAL\r1_2_panel_audit. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (pybullet build ...1 2026 21:40:03:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+pybullet build time: Nov 21 2026 21:40:03
+P2 done 120 / 120

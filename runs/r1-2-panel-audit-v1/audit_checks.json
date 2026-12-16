@@ -1,0 +1,119 @@
+{
+ "corridor_pedestrian": {
+  "runs": {
+   "880022|brake": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9757
+   },
+   "880022|forward": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9757
+   },
+   "881008|brake": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9106
+   },
+   "881008|forward": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9106
+   },
+   "883012|brake": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9383
+   },
+   "883012|forward": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9383
+   },
+   "883019|brake": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9185
+   },
+   "883019|forward": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9185
+   },
+   "960100|brake": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9377
+   },
+   "960100|forward": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9377
+   },
+   "960159|brake": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9525
+   },
+   "960159|forward": {
+    "actor_traj_hash_96": "cc54adb512044095",
+    "tint": 0.9525
+   }
+  },
+  "distinct_actor_schedules": 1,
+  "distinct_tints": 6
+ },
+ "warehouse_forklift_cross": {
+  "runs": {
+   "880000|brake": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.9537
+   },
+   "880000|forward": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.9537
+   },
+   "881000|brake": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.8655
+   },
+   "881000|forward": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.8655
+   },
+   "882000|brake": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.8542
+   },
+   "882000|forward": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.8542
+   },
+   "883000|brake": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.8641
+   },
+   "883000|forward": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.8641
+   },
+   "883011|brake": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.9138
+   },
+   "883011|forward": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.9138
+   },
+   "960000|brake": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.9794
+   },
+   "960000|forward": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.9794
+   },
+   "960099|brake": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.8835
+   },
+   "960099|forward": {
+    "actor_traj_hash_96": "517cdb7d071155db",
+    "tint": 0.8835
+   }
+  },
+  "distinct_actor_schedules": 1,
+  "distinct_tints": 7
+ },
+ "seed_effects_from_source": "real_world_env.RealWorldEnv: seed drives terrain micro-bumps (bump_std 1-4 mm for these scenes), colour tint uniform(0.85,1.0) and RealSensorModel noise; layout and dynamic-actor specs are fixed per scene"
+}

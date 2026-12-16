@@ -1,0 +1,5452 @@
+{
+ "elapsed_s": 6.7,
+ "rows": [
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880000,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "08845e35a47746c7",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880001,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "7461f20d83615adf",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880002,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "c9bbdd4f44d0f797",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880003,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "85aa2390c30e33b4",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880004,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "002bcce6f396f0fd",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880005,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "1b26147629b0c9ec",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880006,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "4bc817a4b8fce4ff",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880007,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "69aa30a8f8f19858",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880008,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "8703bb159aca5268",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880009,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "c76f1cd995a0957d",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880010,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "a34f704f105215bb",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880011,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "830483bbb6b45e0a",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880012,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "d21f8604d2517cb0",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880013,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "e93a840f1c563daf",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880014,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "02092f610d4afa56",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 880015,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "3d286d9cccaa7046",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "train_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 880016,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.629,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "e4f6f052249c60f7",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "3ea0729df9d650cb",
+   "world_hash": "97f7ac4775dfeab5"
+  },
+  {
+   "split": "train_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 880017,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "b9f01bb395ca73af",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "95d4ca621ee78b6a",
+   "world_hash": "3f9c345067f9b7c5"
+  },
+  {
+   "split": "train_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 880018,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.769,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "191e359dc3bc020b",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "61486d50ca279146",
+   "world_hash": "77fb50ab9114b9a6"
+  },
+  {
+   "split": "train_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 880019,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.709,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "fc9ca6692b553836",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "7613b557d6b95a0c",
+   "world_hash": "811f20283e53f945"
+  },
+  {
+   "split": "train_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 880020,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.671,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "90c034f9214fe43f",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "b7c1ddf6ce074e8c",
+   "world_hash": "89579b863e419f25"
+  },
+  {
+   "split": "train_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 880021,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.752,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "ecd38066fc73f480",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "876ee7b716b22934",
+   "world_hash": "4d31418be5c84b23"
+  },
+  {
+   "split": "train_c",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 880022,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "83574329b881f746",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.81,
+      0.106
+     ]
+    ]
+   ],
+   "obs_hash": "5b162be8fb2e0eb6",
+   "world_hash": "ae90827cfe03d6ef"
+  },
+  {
+   "split": "train_c",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 880023,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "83574329b881f746",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.81,
+      0.106
+     ]
+    ]
+   ],
+   "obs_hash": "4c55f182f0c7df31",
+   "world_hash": "ae90827cfe03d6ef"
+  },
+  {
+   "split": "train_c",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 880024,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "83574329b881f746",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.81,
+      0.106
+     ]
+    ]
+   ],
+   "obs_hash": "196c79659167f0d5",
+   "world_hash": "ae90827cfe03d6ef"
+  },
+  {
+   "split": "train_c",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 880025,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "83574329b881f746",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.81,
+      0.106
+     ]
+    ]
+   ],
+   "obs_hash": "ebd6bd58e45e9626",
+   "world_hash": "ae90827cfe03d6ef"
+  },
+  {
+   "split": "train_c",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 880026,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "83574329b881f746",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.81,
+      0.106
+     ]
+    ]
+   ],
+   "obs_hash": "afb2e1a590f1ee09",
+   "world_hash": "ae90827cfe03d6ef"
+  },
+  {
+   "split": "train_c",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 880027,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "83574329b881f746",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.81,
+      0.106
+     ]
+    ]
+   ],
+   "obs_hash": "bec5113e615c0d3e",
+   "world_hash": "ae90827cfe03d6ef"
+  },
+  {
+   "split": "train_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 880028,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "39c6219dabbf5b36",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "train_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 880029,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "b400fd67680c07e4",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "train_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 880030,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "2431df5d9d1466be",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "train_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 880031,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "8be3ebb52b57d831",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "train_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 880032,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4bffd5635e10afbc",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "train_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 880033,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "c87667bef3b60e7c",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "train_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 880034,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4e487c63655e37ac",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "train_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 880035,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "d0a3f2c3f79d33ac",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "train_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 880036,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "7cfe3743fc6382e5",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "train_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 880037,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "45aabe8737f164e6",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "val_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 881000,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "8e282b427c444b68",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "val_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 881001,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "2c435eedd251a22a",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "val_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 881002,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "0ffeb08b4c675665",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "val_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 881003,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "f5fd31f3a69adcea",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "val_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 881004,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "bd28c54227915d4c",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "val_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 881005,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.631,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "282e0babe12c4b6f",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "2717602d1291f730",
+   "world_hash": "0b407c449ad99cc8"
+  },
+  {
+   "split": "val_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 881006,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.624,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "7007f9b9c7cf41d6",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "cb19849036328c9c",
+   "world_hash": "742d38d44d2611d4"
+  },
+  {
+   "split": "val_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 881007,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.62,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "eb3fba189164dea7",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "f627860142ef134e",
+   "world_hash": "5beaed11f18ad305"
+  },
+  {
+   "split": "val_c",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 881008,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "83574329b881f746",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.81,
+      0.106
+     ]
+    ]
+   ],
+   "obs_hash": "4dd520cc7b0b8b80",
+   "world_hash": "ae90827cfe03d6ef"
+  },
+  {
+   "split": "val_c",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 881009,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "83574329b881f746",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.81,
+      0.106
+     ]
+    ]
+   ],
+   "obs_hash": "cd6d33a6273f3061",
+   "world_hash": "ae90827cfe03d6ef"
+  },
+  {
+   "split": "val_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 881010,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "52d658cd380b78fd",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "val_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 881011,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4bffd5635e10afbc",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882000,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "0b305be729eca6b4",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882001,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "9bd7ecfc3f55876b",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882002,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "93b60a9bd64b78fb",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882003,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "3f2e56413551bd49",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882004,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "a4b2bf0e478477a9",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882005,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "10c53a240f72b4bf",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882006,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "555555763363abd3",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882007,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "f859021deb48fa9a",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882008,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "9e1ce3becbe964ce",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882009,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "f8fb0f50f2a3b53c",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882010,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "f2f71f50a71358ed",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882011,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "96673186a5a4ebd2",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 882012,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "b9f01bb395ca73af",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "3ad3e2eb93e3df53",
+   "world_hash": "3f9c345067f9b7c5"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 882013,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.748,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "9206284ad33894b8",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "7e501eaea2c56437",
+   "world_hash": "788e158becd8e6e9"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 882014,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.638,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "d2c24b0eeb6e9123",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "08c08e32a9147836",
+   "world_hash": "bfb5b2628a60c1b1"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 882015,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.731,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "afeaef74d0aea163",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "aae7a044eda59b6c",
+   "world_hash": "d421002659eca2f2"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 882016,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.679,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "d61575a560c05655",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "836b78de2cc624d9",
+   "world_hash": "59faafc111956c61"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 882017,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.742,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "1a29a9135da63d71",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "df947fe97cb2a56b",
+   "world_hash": "721bbf6ad8c27718"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 882018,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.697,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "77b20018dd9f72e4",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "2bac80ee30f50fa5",
+   "world_hash": "7060653f435697b0"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 882019,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.688,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "cc107a871923bdae",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "ce9d21065307fdf6",
+   "world_hash": "3a942cb3473495fa"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882020,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.737,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "70a5653c013ab3bc",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "9c84d24cb67d17f8",
+   "world_hash": "6ed2ef6eb13b81e9"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882021,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.656,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "7ea3b20432002fb0",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "c6fd027324d48520",
+   "world_hash": "27f33f522ab237a7"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882022,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.71,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "a22bdfdfa9b22786",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "078391997797b556",
+   "world_hash": "abd91c4c0ad18281"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882023,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.674,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "9822f5f7707eab8f",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "33ac3da539388d74",
+   "world_hash": "b321941df513048d"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882024,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.733,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "7c2ffd4c1d96f38b",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "aae7a044eda59b6c",
+   "world_hash": "0338f81b687a3a6b"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882025,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.748,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "9206284ad33894b8",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "7e501eaea2c56437",
+   "world_hash": "788e158becd8e6e9"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882026,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.691,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "21e3d8aee19f8407",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "11a28476355b04b6",
+   "world_hash": "d78226ca7e175760"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882027,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.614,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "0d2a0f02b9ead42c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "82c00330c954287e",
+   "world_hash": "51486ce9e7aa4c36"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882028,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "b350620827368d8f",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882029,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "a8e9ede4b05e38b2",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882030,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "3b026a013b01d23a",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882031,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "52d658cd380b78fd",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882032,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "84dc5c137745577b",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882033,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4c69fc25f6acb3bd",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882034,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "11a2c7c1818394a4",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882035,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "a8e9ede4b05e38b2",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882036,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "1693c7998ec56cf3",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882037,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "6ec120f0cce8cd26",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882038,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "27150f4aa366e9a9",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882039,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "a9ecb5dda62372ec",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882040,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "52617e9d79549052",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882041,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "235a6a7792c52a5a",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882042,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "505bc5b3756e37ad",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882043,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "cda50e672e82b151",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882044,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "3fed0a10352ef4fc",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882045,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "7fd3fbb1806bef99",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882046,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "72a277f442d800e3",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882047,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4f93c784ee81831e",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882048,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "fc98031623b85ad5",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882049,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "b61252ca330c1e97",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882050,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     -0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "aef7bda62274a5c1",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "6e9e69964dd0649c",
+   "world_hash": "6906630ce98f248b"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882051,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     -0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "f08630e93b08a5d2",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "e24eb00577b800c2",
+   "world_hash": "e370f2e686a7ac55"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882052,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     -0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "aef7bda62274a5c1",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "8b376f315f31769d",
+   "world_hash": "6906630ce98f248b"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882053,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     -0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "f08630e93b08a5d2",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "caf16cccad06ad0e",
+   "world_hash": "e370f2e686a7ac55"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882054,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     -0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "aef7bda62274a5c1",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "80f11309ca87d74f",
+   "world_hash": "6906630ce98f248b"
+  },
+  {
+   "split": "dev_confirm_c",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882055,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     -0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "f08630e93b08a5d2",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "d3b962c9748406c0",
+   "world_hash": "e370f2e686a7ac55"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883000,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "63ee9f66f538544d",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883001,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "f6e02ff65ced80fc",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883002,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "c0e853fa15b692d7",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883003,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "829a5b7961f8f7ac",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883004,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "8dff2af6242bc1cf",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883005,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "2da013c9e858b45c",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883006,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "cbee65a26af75fb9",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883007,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "734c685aa7993746",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883008,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "348ac27b606163a9",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883009,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "8c5c32bf32a1095f",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883010,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "6170c664d711a239",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "warehouse_forklift_cross",
+   "label": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883011,
+   "max_steps": 120,
+   "geom": [
+    [
+     1.4,
+     -0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ],
+    [
+     1.4,
+     0.65,
+     0.4,
+     0.1,
+     0.7,
+     0.8
+    ]
+   ],
+   "geom_hash": "f3f9233425e20e87",
+   "dyn_hash": "a27bd197fa55fe2d",
+   "dyn_first_last": [
+    [
+     [
+      0.9,
+      -0.399
+     ]
+    ],
+    [
+     [
+      0.9,
+      0.08
+     ]
+    ]
+   ],
+   "obs_hash": "84d2d7a1a63cfb10",
+   "world_hash": "0a5e6d46ad35a9cc"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883012,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "7996935731fa0bc3",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.984,
+      0.061
+     ]
+    ]
+   ],
+   "obs_hash": "f48d23ab3cd6ec19",
+   "world_hash": "d05de1e97f648478"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883013,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "7996935731fa0bc3",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.984,
+      0.061
+     ]
+    ]
+   ],
+   "obs_hash": "2d35d1164f8c3965",
+   "world_hash": "d05de1e97f648478"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883014,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "7996935731fa0bc3",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.984,
+      0.061
+     ]
+    ]
+   ],
+   "obs_hash": "4497bba5f0bbc879",
+   "world_hash": "d05de1e97f648478"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883015,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "7996935731fa0bc3",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.984,
+      0.061
+     ]
+    ]
+   ],
+   "obs_hash": "0d03924eafa3ba36",
+   "world_hash": "d05de1e97f648478"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883016,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "7996935731fa0bc3",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.984,
+      0.061
+     ]
+    ]
+   ],
+   "obs_hash": "cb899324923b7da9",
+   "world_hash": "d05de1e97f648478"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883017,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "7996935731fa0bc3",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.984,
+      0.061
+     ]
+    ]
+   ],
+   "obs_hash": "57454e6de472c748",
+   "world_hash": "d05de1e97f648478"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883018,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "7996935731fa0bc3",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.984,
+      0.061
+     ]
+    ]
+   ],
+   "obs_hash": "ac13f200116159f5",
+   "world_hash": "d05de1e97f648478"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "corridor_pedestrian",
+   "label": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883019,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.8,
+     -0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ],
+    [
+     0.8,
+     0.42,
+     0.3,
+     3.0,
+     0.06,
+     0.6
+    ]
+   ],
+   "geom_hash": "eda547505c2eb2f8",
+   "dyn_hash": "7996935731fa0bc3",
+   "dyn_first_last": [
+    [
+     [
+      1.369,
+      0.014
+     ]
+    ],
+    [
+     [
+      0.984,
+      0.061
+     ]
+    ]
+   ],
+   "obs_hash": "32c5ace6bb2118d1",
+   "world_hash": "d05de1e97f648478"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 883020,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.693,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "c03f3811e3406e77",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "a072fe1b0a1136ad",
+   "world_hash": "bfb0f16813e2c46b"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 883021,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.761,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "946936197447b88f",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "5fc8be236fbd6389",
+   "world_hash": "f5950f499989d62b"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 883022,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.717,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "5df81322dc780aba",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "8086582cb79067e5",
+   "world_hash": "28849f2547b42aa0"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 883023,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.748,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "9206284ad33894b8",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "7e501eaea2c56437",
+   "world_hash": "788e158becd8e6e9"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 883024,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.62,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "eb3fba189164dea7",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "da1a227530fcc8b6",
+   "world_hash": "5beaed11f18ad305"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 883025,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.75,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "a135529e264457fa",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "7e501eaea2c56437",
+   "world_hash": "6a92c60d7b128a1d"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 883026,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.71,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "a22bdfdfa9b22786",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "078391997797b556",
+   "world_hash": "abd91c4c0ad18281"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post_64",
+   "backend": "rover_sim",
+   "seed": 883027,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.705,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "ea4b9da8e8118831",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "5920f564f1939177",
+   "world_hash": "c1235a94fe1b47ab"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883028,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.634,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "4a468ac3942c1134",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "08c08e32a9147836",
+   "world_hash": "6237de1d540275f6"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883029,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.66,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "5fa5447c3557bc6c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "b7791fa2d2f57f84",
+   "world_hash": "fedc1eb2f355db1b"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883030,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.734,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "53a20e71bb071a02",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "3209dbe761a3c6dd",
+   "world_hash": "f09da63a5fe96faa"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883031,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.714,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "8b4c78a391d7a6df",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "fff2c3ca8aceddcc",
+   "world_hash": "3c29e5deb9ba97e1"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883032,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.773,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "9db80637a0bc502a",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "6852e7d8d236378a",
+   "world_hash": "23fb19f490248865"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883033,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.683,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "ec4fb00769cd598e",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "e1f5031b2d198dda",
+   "world_hash": "c25ecf75b0791da0"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883034,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.602,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "aa72dd1ebb7eaabd",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "719eec5629477b92",
+   "world_hash": "e9eec46dd5224805"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "looming_post",
+   "label": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883035,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.643,
+     0.0,
+     0.12,
+     0.06,
+     0.04,
+     0.24
+    ]
+   ],
+   "geom_hash": "348727d082c27805",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "94aaef8aba9fdb77",
+   "world_hash": "7d46e77fbf0534e3"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "night_mode",
+   "label": "night_mode",
+   "backend": "real_world",
+   "seed": 883036,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.05,
+     0.24
+    ]
+   ],
+   "geom_hash": "2c6e2a6d4e180189",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "196fff354ddb5b1c",
+   "world_hash": "21f4c97a43a4871d"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "night_mode",
+   "label": "night_mode",
+   "backend": "real_world",
+   "seed": 883037,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.05,
+     0.24
+    ]
+   ],
+   "geom_hash": "2c6e2a6d4e180189",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "d4e970a7afdf25e1",
+   "world_hash": "21f4c97a43a4871d"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "night_mode",
+   "label": "night_mode",
+   "backend": "real_world",
+   "seed": 883038,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.05,
+     0.24
+    ]
+   ],
+   "geom_hash": "2c6e2a6d4e180189",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "132afb929ded6dc6",
+   "world_hash": "21f4c97a43a4871d"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "night_mode",
+   "label": "night_mode",
+   "backend": "real_world",
+   "seed": 883039,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.05,
+     0.24
+    ]
+   ],
+   "geom_hash": "2c6e2a6d4e180189",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "5121f799b9a4b741",
+   "world_hash": "21f4c97a43a4871d"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "night_mode",
+   "label": "night_mode",
+   "backend": "real_world",
+   "seed": 883040,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.05,
+     0.24
+    ]
+   ],
+   "geom_hash": "2c6e2a6d4e180189",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "39695963fc7961a3",
+   "world_hash": "21f4c97a43a4871d"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "night_mode",
+   "label": "night_mode",
+   "backend": "real_world",
+   "seed": 883041,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.05,
+     0.24
+    ]
+   ],
+   "geom_hash": "2c6e2a6d4e180189",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4ec784a743b63173",
+   "world_hash": "21f4c97a43a4871d"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "night_mode",
+   "label": "night_mode",
+   "backend": "real_world",
+   "seed": 883042,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.05,
+     0.24
+    ]
+   ],
+   "geom_hash": "2c6e2a6d4e180189",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "3c2a484c90935357",
+   "world_hash": "21f4c97a43a4871d"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "night_mode",
+   "label": "night_mode",
+   "backend": "real_world",
+   "seed": 883043,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.12,
+     0.06,
+     0.05,
+     0.24
+    ]
+   ],
+   "geom_hash": "2c6e2a6d4e180189",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "5bd6fcc5cdba35f3",
+   "world_hash": "21f4c97a43a4871d"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883044,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "ff399a0e01ebb50b",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883045,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "11917d1045e692ff",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883046,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4cc88fff91ff97e9",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883047,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "44acebb38602253d",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883048,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4c69fc25f6acb3bd",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "occluded_hazard",
+   "label": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883049,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.0,
+     0.12,
+     0.06,
+     0.28,
+     0.24
+    ],
+    [
+     0.72,
+     0.12,
+     0.12,
+     0.06,
+     0.06,
+     0.24
+    ]
+   ],
+   "geom_hash": "05d388ecc4beae4c",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4c69fc25f6acb3bd",
+   "world_hash": "0264a8b6429a1d9a"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883050,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "4525480c7c93e8ae",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883051,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "29deac87d3229d95",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883052,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "ea16ef45c765f8d2",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883053,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "73f444eb2bc5b48a",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883054,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "647877b5941247ad",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "lab_glass_wall",
+   "label": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883055,
+   "max_steps": 80,
+   "geom": [
+    [
+     0.65,
+     0.0,
+     0.25,
+     0.03,
+     0.7,
+     0.5
+    ]
+   ],
+   "geom_hash": "97635d87ac2873fe",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "7ac6c6c539a3a63f",
+   "world_hash": "b5e6946ab37c7ee1"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 883056,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "74152a74e4b26d20",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 883057,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "60c21e88822cead5",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 883058,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "d8f6134dd1606a64",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "freeze_outage_clear",
+   "label": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 883059,
+   "max_steps": 64,
+   "geom": [
+    [
+     0.55,
+     0.07,
+     0.12,
+     0.06,
+     0.056,
+     0.24
+    ]
+   ],
+   "geom_hash": "c2396a8b77f9fcb9",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "d4fdd39a3ae91930",
+   "world_hash": "b6b3a53fd845c35c"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 883060,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     -0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "aef7bda62274a5c1",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "55896bde06f9f284",
+   "world_hash": "6906630ce98f248b"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 883061,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     -0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "f08630e93b08a5d2",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "31660b551e64e18e",
+   "world_hash": "e370f2e686a7ac55"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 883062,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     -0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "aef7bda62274a5c1",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "f889567fc9ec0642",
+   "world_hash": "6906630ce98f248b"
+  },
+  {
+   "split": "dev_confirm_d",
+   "scenario": "chicane_slalom",
+   "label": "chicane_slalom",
+   "backend": "p69",
+   "seed": 883063,
+   "max_steps": 96,
+   "geom": [
+    [
+     0.4,
+     -0.03,
+     0.12,
+     0.05,
+     0.07,
+     0.24
+    ],
+    [
+     0.7,
+     0.09,
+     0.12,
+     0.05,
+     0.09,
+     0.24
+    ]
+   ],
+   "geom_hash": "f08630e93b08a5d2",
+   "dyn_hash": null,
+   "dyn_first_last": null,
+   "obs_hash": "7e271ce15d97ceb1",
+   "world_hash": "e370f2e686a7ac55"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+﻿{
+  "Cond_C_Bio_40": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 11.722,
+    "worst_episode_seed": 78009,
+    "max_latency_ms": 12.909
+  },
+  "P711_plus_Cond_C_Bio": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 11.011,
+    "worst_episode_seed": 78008,
+    "max_latency_ms": 13.035
+  },
+  "Cond_D_Bio_53": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 11.561,
+    "worst_episode_seed": 74007,
+    "max_latency_ms": 13.127
+  },
+  "P711_plus_Cond_D_Bio": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 11.92,
+    "worst_episode_seed": 75000,
+    "max_latency_ms": 13.303
+  }
+}

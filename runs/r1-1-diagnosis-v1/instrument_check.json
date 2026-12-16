@@ -1,0 +1,18 @@
+{
+ "D": {
+  "panel": "D",
+  "episodes": 576,
+  "matches_archived_summary": true,
+  "diffs": [],
+  "ground_truth_available_episodes": 576,
+  "elapsed_s": 54.5
+ },
+ "C": {
+  "panel": "C",
+  "episodes": 336,
+  "matches_archived_summary": true,
+  "diffs": [],
+  "ground_truth_available_episodes": 336,
+  "elapsed_s": 26.5
+ }
+}

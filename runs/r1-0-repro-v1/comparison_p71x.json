@@ -1,0 +1,567 @@
+{
+ "P711_fresh_check_vs_saved": {
+  "episodes": 20,
+  "compared": 20,
+  "changed": [],
+  "identical": true,
+  "missed_50ms_deadlines": 0,
+  "worst_episode_p95_ms": 10.725,
+  "ticks": 1760
+ },
+ "P711_fresh_check_vs_new_device_run": {
+  "episodes": 20,
+  "compared": 20,
+  "changed": [],
+  "identical": true,
+  "missed_50ms_deadlines": 0,
+  "worst_episode_p95_ms": 10.725,
+  "ticks": 1760
+ },
+ "P710_reference_vs_saved": {
+  "episodes": 20,
+  "compared": 20,
+  "changed": [],
+  "identical": true,
+  "missed_50ms_deadlines": 0,
+  "worst_episode_p95_ms": 10.882,
+  "ticks": 1760
+ },
+ "PhaseC_confirm": {
+  "original": "runs\\p712-phase-c\\phase_c_confirm_eval.json",
+  "reproduction": "runs\\r1-0-repro-v1\\p712-phase-c\\phase_c_confirm_eval.json",
+  "n_diffs": 0,
+  "diffs": [],
+  "identical": true,
+  "overall": {
+   "P710_sensor_only": {
+    "goals": 34,
+    "collisions": 6,
+    "stalls": 0
+   },
+   "P711_motion_confirmed": {
+    "goals": 34,
+    "collisions": 5,
+    "stalls": 1
+   },
+   "ProtActionControl_R1": {
+    "goals": 31,
+    "collisions": 9,
+    "stalls": 0
+   },
+   "ConvManeuverMLP": {
+    "goals": 35,
+    "collisions": 5,
+    "stalls": 0
+   },
+   "BioManeuverC": {
+    "goals": 35,
+    "collisions": 5,
+    "stalls": 0
+   },
+   "P711_plus_BioManeuverC": {
+    "goals": 36,
+    "collisions": 3,
+    "stalls": 1
+   }
+  }
+ },
+ "PhaseD_confirm": {
+  "original": "runs\\p712-phase-d\\phase_d_confirm_eval.json",
+  "reproduction": "runs\\r1-0-repro-v1\\p712-phase-d\\phase_d_confirm_eval.json",
+  "n_diffs": 0,
+  "diffs": [],
+  "identical": true,
+  "overall": {
+   "P710_sensor_only": {
+    "goals": 33,
+    "collisions": 13,
+    "stalls": 0
+   },
+   "P711_motion_confirmed": {
+    "goals": 29,
+    "collisions": 11,
+    "stalls": 0
+   },
+   "Cond_A_Bio_24": {
+    "goals": 35,
+    "collisions": 12,
+    "stalls": 0
+   },
+   "Cond_B_Bio_37": {
+    "goals": 40,
+    "collisions": 12,
+    "stalls": 0
+   },
+   "Cond_C_Bio_40": {
+    "goals": 35,
+    "collisions": 11,
+    "stalls": 0
+   },
+   "Cond_D_Bio_53": {
+    "goals": 40,
+    "collisions": 11,
+    "stalls": 0
+   },
+   "Cond_D_Conv_53": {
+    "goals": 36,
+    "collisions": 10,
+    "stalls": 0
+   },
+   "P711_plus_Cond_C_Bio": {
+    "goals": 33,
+    "collisions": 6,
+    "stalls": 0
+   },
+   "P711_plus_Cond_D_Bio": {
+    "goals": 38,
+    "collisions": 4,
+    "stalls": 0
+   }
+  }
+ },
+ "PhaseC_train": {
+  "metrics_compared": 20,
+  "max_abs_gap": 0.0,
+  "largest_gaps": [
+   {
+    "path": "/ConvManeuverMLP/valid_disjoint_rows",
+    "original": 3018,
+    "reproduction": 3018,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/ConvManeuverMLP/prog_mae_m",
+    "original": 0.0551,
+    "reproduction": 0.0551,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/ConvManeuverMLP/new_contact_prevalence",
+    "original": 0.2313,
+    "reproduction": 0.2313,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/ConvManeuverMLP/mixed_expected_random",
+    "original": 0.683,
+    "reproduction": 0.683,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/ConvManeuverMLP/horizon_24s_roc",
+    "original": 0.798,
+    "reproduction": 0.798,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/ConvManeuverMLP/horizon_24s_bss",
+    "original": 0.0852,
+    "reproduction": 0.0852,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/ConvManeuverMLP/horizon_24s_brier",
+    "original": 0.1626,
+    "reproduction": 0.1626,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/ConvManeuverMLP/horizon_24s_ap",
+    "original": 0.6078,
+    "reproduction": 0.6078,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/ConvManeuverMLP/horizon_03s_protected_ap",
+    "original": 0.5021,
+    "reproduction": 0.5021,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/ConvManeuverMLP/excluded_duplicate_hist_rows",
+    "original": 159,
+    "reproduction": 159,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/BioManeuverC/valid_disjoint_rows",
+    "original": 3018,
+    "reproduction": 3018,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/BioManeuverC/prog_mae_m",
+    "original": 0.0399,
+    "reproduction": 0.0399,
+    "abs_gap": 0.0
+   }
+  ],
+  "metrics_identical": true,
+  "weights": {
+   "phase_c_weights.npz": {
+    "original": "c5cc37db5dedd28af51f46a6f398e2e779b3ee7614794598abb5333ade8c4bd5",
+    "reproduction": "c5cc37db5dedd28af51f46a6f398e2e779b3ee7614794598abb5333ade8c4bd5",
+    "identical": true
+   },
+   "phase_c_protected_control_weights.npz": {
+    "original": "bf4fb5111fd69a49c11e177ed2f94d8ef4536604a88fb868bbe65120e86f65b1",
+    "reproduction": "bf4fb5111fd69a49c11e177ed2f94d8ef4536604a88fb868bbe65120e86f65b1",
+    "identical": true
+   }
+  },
+  "reproduced_metrics": {
+   "BioManeuverC": {
+    "valid_disjoint_rows": 3018,
+    "excluded_duplicate_hist_rows": 159,
+    "new_contact_prevalence": 0.2313,
+    "horizon_24s_ap": 0.8128,
+    "horizon_24s_roc": 0.9245,
+    "horizon_24s_brier": 0.1,
+    "horizon_24s_bss": 0.4377,
+    "horizon_03s_protected_ap": 0.6395,
+    "prog_mae_m": 0.0399,
+    "cumulative_risk_monotonic_all": true,
+    "mixed_new_contact_safe_first": "24/26",
+    "mixed_expected_random": 0.683
+   },
+   "ConvManeuverMLP": {
+    "valid_disjoint_rows": 3018,
+    "excluded_duplicate_hist_rows": 159,
+    "new_contact_prevalence": 0.2313,
+    "horizon_24s_ap": 0.6078,
+    "horizon_24s_roc": 0.798,
+    "horizon_24s_brier": 0.1626,
+    "horizon_24s_bss": 0.0852,
+    "horizon_03s_protected_ap": 0.5021,
+    "prog_mae_m": 0.0551,
+    "cumulative_risk_monotonic_all": true,
+    "mixed_new_contact_safe_first": "23/26",
+    "mixed_expected_random": 0.683
+   }
+  }
+ },
+ "PhaseD_train": {
+  "metrics_compared": 60,
+  "max_abs_gap": 0.0,
+  "largest_gaps": [
+   {
+    "path": "/Cond_D_Conv_53/valid_disjoint_rows",
+    "original": 3018,
+    "reproduction": 3018,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Conv_53/prog_mae_m",
+    "original": 0.0468,
+    "reproduction": 0.0468,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Conv_53/new_contact_prevalence",
+    "original": 0.2313,
+    "reproduction": 0.2313,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Conv_53/mixed_expected_random",
+    "original": 0.683,
+    "reproduction": 0.683,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Conv_53/horizon_24s_roc",
+    "original": 0.8601,
+    "reproduction": 0.8601,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Conv_53/horizon_24s_bss",
+    "original": 0.1867,
+    "reproduction": 0.1867,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Conv_53/horizon_24s_brier",
+    "original": 0.1446,
+    "reproduction": 0.1446,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Conv_53/horizon_24s_ap",
+    "original": 0.6714,
+    "reproduction": 0.6714,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Conv_53/horizon_03s_protected_ap",
+    "original": 0.438,
+    "reproduction": 0.438,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Conv_53/excluded_duplicate_hist_rows",
+    "original": 0,
+    "reproduction": 0,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Bio_53/valid_disjoint_rows",
+    "original": 3018,
+    "reproduction": 3018,
+    "abs_gap": 0.0
+   },
+   {
+    "path": "/Cond_D_Bio_53/prog_mae_m",
+    "original": 0.0392,
+    "reproduction": 0.0392,
+    "abs_gap": 0.0
+   }
+  ],
+  "metrics_identical": true,
+  "weights": {
+   "weights_cond_B.npz": {
+    "original": "96316fdea5a9b10b770690a8e89c34f7a54827d5bccbf62748620b170dc0da79",
+    "reproduction": "96316fdea5a9b10b770690a8e89c34f7a54827d5bccbf62748620b170dc0da79",
+    "identical": true
+   },
+   "weights_cond_C.npz": {
+    "original": "29c6a51ee79ee12999b9fc18b14b5315cfa134b40a528d9c859ff1e116416c9c",
+    "reproduction": "29c6a51ee79ee12999b9fc18b14b5315cfa134b40a528d9c859ff1e116416c9c",
+    "identical": true
+   },
+   "weights_cond_D.npz": {
+    "original": "c06c0aaf496ced77035fb9a02c8a78734f0fc44f0ab68334facecc069c5e9672",
+    "reproduction": "c06c0aaf496ced77035fb9a02c8a78734f0fc44f0ab68334facecc069c5e9672",
+    "identical": true
+   }
+  },
+  "reproduced_metrics": {
+   "Cond_A_Bio_24": {
+    "valid_disjoint_rows": 3018,
+    "excluded_duplicate_hist_rows": 159,
+    "new_contact_prevalence": 0.2313,
+    "horizon_24s_ap": 0.8128,
+    "horizon_24s_roc": 0.9245,
+    "horizon_24s_brier": 0.1,
+    "horizon_24s_bss": 0.4377,
+    "horizon_03s_protected_ap": 0.6395,
+    "prog_mae_m": 0.0399,
+    "cumulative_risk_monotonic_all": true,
+    "mixed_new_contact_safe_first": "24/26",
+    "mixed_expected_random": 0.683
+   },
+   "Cond_A_Conv_24": {
+    "valid_disjoint_rows": 3018,
+    "excluded_duplicate_hist_rows": 159,
+    "new_contact_prevalence": 0.2313,
+    "horizon_24s_ap": 0.6078,
+    "horizon_24s_roc": 0.798,
+    "horizon_24s_brier": 0.1626,
+    "horizon_24s_bss": 0.0852,
+    "horizon_03s_protected_ap": 0.5021,
+    "prog_mae_m": 0.0551,
+    "cumulative_risk_monotonic_all": true,
+    "mixed_new_contact_safe_first": "23/26",
+    "mixed_expected_random": 0.683
+   },
+   "Cond_B_Bio_37": {
+    "valid_disjoint_rows": 3018,
+    "excluded_duplicate_hist_rows": 0,
+    "new_contact_prevalence": 0.2313,
+    "horizon_24s_ap": 0.79,
+    "horizon_24s_roc": 0.9024,
+    "horizon_24s_brier": 0.1036,
+    "horizon_24s_bss": 0.4172,
+    "horizon_03s_protected_ap": 0.5223,
+    "prog_mae_m": 0.0367,
+    "cumulative_risk_monotonic_all": true,
+    "mixed_new_contact_safe_first": "24/26",
+    "mixed_expected_random": 0.683
+   },
+   "Cond_C_Bio_40": {
+    "valid_disjoint_rows": 3018,
+    "excluded_duplicate_hist_rows": 0,
+    "new_contact_prevalence": 0.2313,
+    "horizon_24s_ap": 0.8485,
+    "horizon_24s_roc": 0.9428,
+    "horizon_24s_brier": 0.0863,
+    "horizon_24s_bss": 0.5149,
+    "horizon_03s_protected_ap": 0.4667,
+    "prog_mae_m": 0.0395,
+    "cumulative_risk_monotonic_all": true,
+    "mixed_new_contact_safe_first": "24/26",
+    "mixed_expected_random": 0.683
+   },
+   "Cond_D_Bio_53": {
+    "valid_disjoint_rows": 3018,
+    "excluded_duplicate_hist_rows": 0,
+    "new_contact_prevalence": 0.2313,
+    "horizon_24s_ap": 0.8213,
+    "horizon_24s_roc": 0.9229,
+    "horizon_24s_brier": 0.0962,
+    "horizon_24s_bss": 0.4591,
+    "horizon_03s_protected_ap": 0.5026,
+    "prog_mae_m": 0.0392,
+    "cumulative_risk_monotonic_all": true,
+    "mixed_new_contact_safe_first": "24/26",
+    "mixed_expected_random": 0.683
+   },
+   "Cond_D_Conv_53": {
+    "valid_disjoint_rows": 3018,
+    "excluded_duplicate_hist_rows": 0,
+    "new_contact_prevalence": 0.2313,
+    "horizon_24s_ap": 0.6714,
+    "horizon_24s_roc": 0.8601,
+    "horizon_24s_brier": 0.1446,
+    "horizon_24s_bss": 0.1867,
+    "horizon_03s_protected_ap": 0.438,
+    "prog_mae_m": 0.0468,
+    "cumulative_risk_monotonic_all": true,
+    "mixed_new_contact_safe_first": "24/26",
+    "mixed_expected_random": 0.683
+   }
+  }
+ },
+ "P711_ac_replay_vs_saved": {
+  "episodes": 20,
+  "compared": 20,
+  "changed": [],
+  "identical": true,
+  "missed_50ms_deadlines": 0,
+  "worst_episode_p95_ms": 6.58,
+  "ticks": 1760
+ },
+ "P710_ac_replay_vs_saved": {
+  "episodes": 20,
+  "compared": 20,
+  "changed": [],
+  "identical": true,
+  "missed_50ms_deadlines": 0,
+  "worst_episode_p95_ms": 7.346,
+  "ticks": 1760
+ },
+ "PhaseC_timing": {
+  "original": {
+   "P710_sensor_only": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 11.626,
+    "worst_episode_seed": 78008,
+    "max_latency_ms": 13.74
+   },
+   "P711_motion_confirmed": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 10.634,
+    "worst_episode_seed": 74007,
+    "max_latency_ms": 13.075
+   },
+   "BioManeuverC": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 15.984,
+    "worst_episode_seed": 78008,
+    "max_latency_ms": 17.602
+   }
+  },
+  "reproduction": {
+   "P710_sensor_only": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 7.438,
+    "worst_episode_seed": 78008,
+    "max_latency_ms": 8.664
+   },
+   "P711_motion_confirmed": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 7.505,
+    "worst_episode_seed": 78009,
+    "max_latency_ms": 8.549
+   },
+   "BioManeuverC": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 10.748,
+    "worst_episode_seed": 74007,
+    "max_latency_ms": 11.775
+   }
+  }
+ },
+ "PhaseD_timing": {
+  "original": {
+   "Cond_C_Bio_40": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 26.94,
+    "worst_episode_seed": 78009,
+    "max_latency_ms": 29.048
+   },
+   "P711_plus_Cond_C_Bio": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 23.932,
+    "worst_episode_seed": 78008,
+    "max_latency_ms": 30.363
+   },
+   "Cond_D_Bio_53": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 25.948,
+    "worst_episode_seed": 75000,
+    "max_latency_ms": 28.793
+   },
+   "P711_plus_Cond_D_Bio": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 26.787,
+    "worst_episode_seed": 75000,
+    "max_latency_ms": 30.392
+   }
+  },
+  "reproduction": {
+   "Cond_C_Bio_40": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 11.722,
+    "worst_episode_seed": 78009,
+    "max_latency_ms": 12.909
+   },
+   "P711_plus_Cond_C_Bio": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 11.011,
+    "worst_episode_seed": 78008,
+    "max_latency_ms": 13.035
+   },
+   "Cond_D_Bio_53": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 11.561,
+    "worst_episode_seed": 74007,
+    "max_latency_ms": 13.127
+   },
+   "P711_plus_Cond_D_Bio": {
+    "episodes": 20,
+    "total_ticks": 1760,
+    "missed_50ms_deadlines": 0,
+    "worst_episode_p95_ms": 11.92,
+    "worst_episode_seed": 75000,
+    "max_latency_ms": 13.303
+   }
+  }
+ }
+}

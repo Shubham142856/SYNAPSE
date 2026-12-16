@@ -1,0 +1,937 @@
+{
+ "generated_at": "2026-12-16T16:37:06",
+ "git_head": "5960b7adede9f9e9d37fbe33d7175cd0946e29ec",
+ "git_tracked_changes": [],
+ "git_lfs_fsck": "Git LFS fsck OK",
+ "hardware_and_software": {
+  "python": "3.11.18",
+  "executable": "C:\\Users\\shiva\\Downloads\\rover\\rover\\.tools\\rover-env-20261209\\python.exe",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pybullet": "unknown",
+  "psutil": "7.2.2",
+  "ram_gb": 15.3
+ },
+ "environment_notes": [
+  "CuPy 14.2.0 (cupy_cuda12x) was installed in this runtime at 2026-12-09 01:20, after the original E.7 Stage A run (finished 01:00:53) and before the original E.7 looming run. Results are bit-identical with and without it; peak working set per worker rose from ~185 MB to ~342 MB in every arm, consistent with an extra import.",
+  "BLAS threads pinned to 1 per process (OPENBLAS/OMP/MKL_NUM_THREADS=1); parallelism is 12 worker processes (8 for the Phase C/D panels, whose scripts cap workers at 8).",
+  "Power: the first P7.11/P7.10 replay pass (runs/r1-0-repro-v1/p711) ran on battery with Windows power mode 'Best power efficiency'. The deadline measurements reported come from the second pass (timing-ac), on AC power with 'Best performance' mode. Trajectories were identical in both passes.",
+  "Phase C/D training used the interpreter named in the Phase C/D reports (hermes-agent venv, PyTorch, CUDA); retraining was bit-identical to the original weights."
+ ],
+ "training_environment": {
+  "interpreter": "C:\\Users\\shiva\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\python.exe",
+  "python": "3.11.8",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "numpy": "2.4.6"
+ },
+ "p710_source_snapshot": {
+  "files": 107,
+  "identical": 101,
+  "line_endings_only": 0,
+  "changed": [
+   "VIGIL_NEURO_FINAL/motion_lattice_planner.py",
+   "VIGIL_NEURO_FINAL/p710_collect_bio_dataset.py",
+   "VIGIL_NEURO_FINAL/pilot_dataset_v3.py",
+   "VIGIL_NEURO_FINAL/real_world_env.py",
+   "VIGIL_NEURO_FINAL/rover_sim.py",
+   "VIGIL_NEURO_FINAL/t4_t5_vision.py"
+  ],
+  "missing": [],
+  "zip_matches_index": true
+ },
+ "commands": {
+  "E6_relaydn_transmission": ".tools\\rover-env-20261209\\python.exe -B VIGIL_NEURO_FINAL\\e6_relaydn_transmission.py --out-dir runs\\r1-0-repro-v1\\e6-relaydn-transmission",
+  "E7_stageA": ".tools\\rover-env-20261209\\python.exe -B VIGIL_NEURO_FINAL\\e7_stageA.py --out-dir runs\\r1-0-repro-v1\\e7-stageA --workers 12 ; .tools\\rover-env-20261209\\python.exe -B VIGIL_NEURO_FINAL\\e7_analyze.py --run-dir runs\\r1-0-repro-v1\\e7-stageA",
+  "E7_looming": ".tools\\rover-env-20261209\\python.exe -B VIGIL_NEURO_FINAL\\e7_looming_experiment.py --out-dir runs\\r1-0-repro-v1\\e7-looming --workers 12",
+  "PhaseC_confirm": ".tools\\rover-env-20261209\\python.exe -B VIGIL_NEURO_FINAL\\p712_phase_c_eval.py --confirm --workers 8 --out-dir runs\\r1-0-repro-v1\\p712-phase-c",
+  "PhaseD_confirm": ".tools\\rover-env-20261209\\python.exe -B VIGIL_NEURO_FINAL\\p712_phase_d_eval.py --confirm --workers 8 --out-dir runs\\r1-0-repro-v1\\p712-phase-d",
+  "PhaseC_train": "<hermes-agent venv python> -B VIGIL_NEURO_FINAL\\p712_phase_c_train.py --data-dir runs\\r1-0-repro-v1\\p712-phase-c-train --epochs 45   (train_c/val_c copied in)",
+  "PhaseD_train": "<hermes-agent venv python> -B VIGIL_NEURO_FINAL\\p712_phase_d_train.py --data-dir runs\\r1-0-repro-v1\\p712-phase-d-train --phase-c-dir runs\\p712-phase-c --epochs 45",
+  "P711_fresh_check": ".tools\\rover-env-20261209\\python.exe -B VIGIL_NEURO_FINAL\\p711_crossing_eval.py deadlines --mode confirmed --fresh-check --timing-output-dir runs\\r1-0-repro-v1\\timing-ac",
+  "P710_reference_replay": ".tools\\rover-env-20261209\\python.exe -B VIGIL_NEURO_FINAL\\p711_crossing_eval.py deadlines --mode reference --timing-output-dir runs\\r1-0-repro-v1\\timing-ac",
+  "PhaseC_D_timing": ".tools\\rover-env-20261209\\python.exe -B VIGIL_NEURO_FINAL\\p712_phase_c_eval.py --timing-1760 --out-dir runs\\r1-0-repro-v1\\timing-ac  (and p712_phase_d_eval.py)",
+  "all": "powershell -File VIGIL_NEURO_FINAL\\r1_0_reproduce.ps1 ; r1_0_reproduce_p71x.ps1 ; r1_0_timing_ac.ps1 ; then r1_0_verify_data.py, r1_0_compare.py, r1_0_compare_p71x.py, r1_0_ledger.py, r1_0_manifest.py"
+ },
+ "runtime_seconds": {
+  "E6_relaydn_transmission": 143.9,
+  "E7_stageA": 401.0,
+  "E7_looming": 522.0,
+  "E7_stageA_note": "training wall time of the first pass (45 jobs, 12 workers), from reproduce.log stamps",
+  "phaseC_confirm": 56.0,
+  "phaseD_confirm": 107.0,
+  "phaseC_train": 380.0,
+  "phaseD_train": 814.0,
+  "p711_fresh_check": 12.0,
+  "p710_reference_deadlines": 14.0,
+  "p711_fresh_check_ac": 9.0,
+  "p710_reference_deadlines_ac": 9.0,
+  "phaseC_timing_ac": 27.0,
+  "phaseD_timing_ac": 42.0
+ },
+ "preregistrations_and_dataset_identities": {
+  "E6_relaydn_transmission": {
+   "file": "runs/e6-relaydn-transmission-v1/PREREGISTRATION.json",
+   "written_at": "2026-12-09T00:25:56",
+   "input_identities": {
+    "script_sha256": "cc057f6e3ed93c5ac8ba827c00098bb0acb5eca905b6978db902c3f8953f75f2",
+    "graph_cache_sha256": {
+     "mode3_realtime_sub": "a75a1ab01de042a793bdf91ce2d18dec7c9319adfebc054904ca79f32c0d125e",
+     "mode3_motion_relay_v1": "903ca8f300338f8046f8f433fce0e1e193d680ada3f7687b482d157037601894",
+     "mode3_relay_dnexp_v1": "e4b6bc93bd3b8b98cdf39b760e05a6bfdfedb6759d2e247b80314b9ed8b0c6e7",
+     "mode3_relaydn_v1": "a311ff10febc61d9b44c5abb4167120e6aa5ab8414f66883b58eb458d2cb84d0",
+     "mode3_ctrldn_v1": "1b18e924ee7eeac3bfcbb8133edb2f40fe0ab8c611700c0c28ff13bb4c064de7"
+    },
+    "build_json_sha256": "9445fe8410cfd4e203b607378bdfff98723b8294755f357f029495d1105f5dda"
+   }
+  },
+  "E7_stageA": {
+   "file": "runs/e7-stageA-v1/PREREGISTRATION.json",
+   "written_at": "2026-12-09T00:53:48",
+   "input_identities": {
+    "graph_cache_sha256": {
+     "mode3_ctrldn_v1": "1b18e924ee7eeac3bfcbb8133edb2f40fe0ab8c611700c0c28ff13bb4c064de7",
+     "mode3_motion_relay_v1": "903ca8f300338f8046f8f433fce0e1e193d680ada3f7687b482d157037601894",
+     "mode3_realtime_sub": "a75a1ab01de042a793bdf91ce2d18dec7c9319adfebc054904ca79f32c0d125e",
+     "mode3_relaydn_v1": "a311ff10febc61d9b44c5abb4167120e6aa5ab8414f66883b58eb458d2cb84d0"
+    },
+    "dataset_sha256": "1d7657534c9e3365bc4eff9b95af4285e8e6fd5f7ed94c08a7947722f1feb8be",
+    "code_sha256": {
+     "e7_stageA.py": "6e2dca24584b1a047a61adf07ddc37fb4d90a2f4ce6e81cfabd074c9029d285f",
+     "e7_preregister.py": "75a13ebf46fed8588f7b1a33488205dd71ccfbec53db41ea4b17a92ef8042b97",
+     "e7_gradcheck.py": "d3ac127c89031ec1ac2245cdeedf1367faaff1e3d809e79d697776f0dd2b2b59",
+     "e5_stage5_experiment.py": "db9fafc8dbfcd5e0ecaed3846b4120ead21027d31381c92830d71c33a8769b5b",
+     "malecns_v2_arch.py": "6256292d4e42666b7a1220dd3d04af444e6fbf993b9da8aba0107f7b2e6b238b",
+     "malecns_batch_learn.py": "d02dcf7e110f9860569543e2cf7725eb2a1a51e12e5def69b281c5aa2fc2b843",
+     "e6_motion_transmission.py": "74c424b18972e9049177aefa75a0ec03fad2b91b55b98781931276d41a8f761b",
+     "e6_transmission_dynamics.py": "d2601a1168aef1ee834d2bb9497d17a059af1e97ab3734c05bb8745a25f3dc8e",
+     "e6_variant_transmission.py": "2571924955cf41efcce587d9676c4110ff667dbbe3b14be3020c39627598940b",
+     "e6_relaydn_transmission.py": "cc057f6e3ed93c5ac8ba827c00098bb0acb5eca905b6978db902c3f8953f75f2",
+     "predictive_belief_interface.py": "f76ad9bea3debd1e0b48173dbef96b28e738c4b8ab5c042d4e2ccca392a4b629"
+    },
+    "foundation_verification_sha256": "32300c35b37d90c8caeaa2c5be46ab7a25673daa48f04fe13c4bcd5ee78f65c0",
+    "dataset_manifest_sha256": "f82ead62f0a20da89d1fb4be40e4034de7160718e039c26d5606e63c3fb9afa9",
+    "gradient_validation_sha256": "f8dc9d105e7e2a116348e87d351f2bd17ccb43f2d27c0a3bcfe098bb7011ee2a"
+   }
+  },
+  "E7_looming": {
+   "file": "runs/e7-looming-v1/PREREGISTRATION.json",
+   "written_at": "2026-12-09T01:31:55",
+   "input_identities": {
+    "input_sha256": {
+     "runs/e7-looming-benchmark-v1/looming_sequences.npz": "b0cc92f2aa78f5fd55f8c2242d651847519a64407fc0ca0f767e1de0554fd405",
+     "runs/e7-looming-benchmark-v1/looming_pairs.json": "78d9874f16258aba7798ee074fa0554192255590fa78f683ee1ea6d6827e64a5",
+     "runs/e5-stage5-full-v1/e5_stage5_sequences.npz": "1d7657534c9e3365bc4eff9b95af4285e8e6fd5f7ed94c08a7947722f1feb8be",
+     "data/male-cns-v1.0/cache/mode3_relaydn_v1.npz": "a311ff10febc61d9b44c5abb4167120e6aa5ab8414f66883b58eb458d2cb84d0",
+     "data/male-cns-v1.0/cache/mode3_ctrldn_v1.npz": "1b18e924ee7eeac3bfcbb8133edb2f40fe0ab8c611700c0c28ff13bb4c064de7",
+     "data/male-cns-v1.0/cache/mode3_motion_relay_v1.npz": "903ca8f300338f8046f8f433fce0e1e193d680ada3f7687b482d157037601894",
+     "data/male-cns-v1.0/cache/mode3_realtime_sub.npz": "a75a1ab01de042a793bdf91ce2d18dec7c9319adfebc054904ca79f32c0d125e"
+    },
+    "code_sha256": {
+     "e7_looming_benchmark.py": "3e4a340ab87969d6c2d7219e75dceda09b81b98132c362da22c207ba7da542c7",
+     "e7_looming_experiment.py": "1e42d7aebbd31086437226eb35e34e3ace278de64482066037095aa50c8120a4",
+     "e7_looming_prereg.py": "bf31b647512bf1b8be42935e3a346042ad923a9c93b5137c94c08839d094f369",
+     "e7_stageA.py": "6e2dca24584b1a047a61adf07ddc37fb4d90a2f4ce6e81cfabd074c9029d285f",
+     "e5_stage5_experiment.py": "db9fafc8dbfcd5e0ecaed3846b4120ead21027d31381c92830d71c33a8769b5b",
+     "e5_crossing_benchmark_builder.py": "193942303c5192813609d00713833a1c921ae57786a55b118457dde793c069c1",
+     "malecns_v2_arch.py": "6256292d4e42666b7a1220dd3d04af444e6fbf993b9da8aba0107f7b2e6b238b"
+    }
+   }
+  }
+ },
+ "reproduction": {
+  "E6_relaydn_transmission": {
+   "bit_identical": true,
+   "checkpoints": {
+    "compared": 0,
+    "identical": 0,
+    "different": []
+   },
+   "per_run_totals": {
+    "leaves": 2340,
+    "n_diffs": 0,
+    "timing_fields": 60,
+    "timing_fields_differing": 30
+   }
+  },
+  "E7_stageA": {
+   "bit_identical": true,
+   "checkpoints": {
+    "compared": 45,
+    "identical": 45,
+    "different": []
+   },
+   "per_run_totals": {
+    "leaves": 190735,
+    "n_diffs": 0,
+    "timing_fields": 350,
+    "timing_fields_differing": 270
+   }
+  },
+  "E7_looming": {
+   "bit_identical": true,
+   "checkpoints": {
+    "compared": 35,
+    "identical": 35,
+    "different": []
+   },
+   "per_run_totals": {
+    "leaves": 140605,
+    "n_diffs": 0,
+    "timing_fields": 165,
+    "timing_fields_differing": 104
+   }
+  }
+ },
+ "evidence_integrity": {
+  "manifest_totals": {
+   "listed": 898,
+   "match": 838,
+   "match_after_line_ending_normalisation": 57,
+   "content_changed": 3,
+   "missing": 0
+  },
+  "content_changed": {
+   "runs/e4-g1/SHA256.json": [
+    "VIGIL_NEURO_FINAL/e4_g1_search.py"
+   ],
+   "runs/g41-20261203-004000/SHA256.json": [
+    "VIGIL_NEURO_FINAL/e4_g41_eval.py",
+    "VIGIL_NEURO_FINAL/test_e4_g41.py"
+   ]
+  }
+ },
+ "frozen_artifacts_sha256": {
+  "p710_checkpoints": {
+   "runs/p710-gpu/out/p710_weights.npz": {
+    "sha256": "615e13970a95036ff38569f34d1a85d6797fc9d01f170c12d09c28118f0a9305",
+    "bytes": 537269
+   },
+   "runs/p710-gpu/p710_weights.npz": {
+    "sha256": "615e13970a95036ff38569f34d1a85d6797fc9d01f170c12d09c28118f0a9305",
+    "bytes": 537269
+   }
+  },
+  "malecns_graph_caches": {
+   "data/male-cns-v1.0/cache/mode1_whole_cns_min5.npz": {
+    "sha256": "edfe7a02c04ea05862c117927aba111b73b530422c80bb75a82a519cebce0cd1",
+    "bytes": 21702484
+   },
+   "data/male-cns-v1.0/cache/mode1_whole_cns_nodes.npz": {
+    "sha256": "a0250626eb189f41fd7a1f67f990a0a308d215025dc0688666e07356f297df0d",
+    "bytes": 301746
+   },
+   "data/male-cns-v1.0/cache/mode2_functional_reduced.npz": {
+    "sha256": "7f3c113a41a256509ef1f39c7a0977f655c5eaf153b7fd85a3a32edf87501070",
+    "bytes": 762344
+   },
+   "data/male-cns-v1.0/cache/mode3_ctrldn_v1.npz": {
+    "sha256": "1b18e924ee7eeac3bfcbb8133edb2f40fe0ab8c611700c0c28ff13bb4c064de7",
+    "bytes": 166959
+   },
+   "data/male-cns-v1.0/cache/mode3_motion_relay_v1.npz": {
+    "sha256": "903ca8f300338f8046f8f433fce0e1e193d680ada3f7687b482d157037601894",
+    "bytes": 156902
+   },
+   "data/male-cns-v1.0/cache/mode3_realtime_sub.npz": {
+    "sha256": "a75a1ab01de042a793bdf91ce2d18dec7c9319adfebc054904ca79f32c0d125e",
+    "bytes": 106519
+   },
+   "data/male-cns-v1.0/cache/mode3_relay_dnexp_v1.npz": {
+    "sha256": "e4b6bc93bd3b8b98cdf39b760e05a6bfdfedb6759d2e247b80314b9ed8b0c6e7",
+    "bytes": 166831
+   },
+   "data/male-cns-v1.0/cache/mode3_relaydn_v1.npz": {
+    "sha256": "a311ff10febc61d9b44c5abb4167120e6aa5ab8414f66883b58eb458d2cb84d0",
+    "bytes": 167309
+   },
+   "data/male-cns-v1.0/cache/mode3_size_ctrl_v1.npz": {
+    "sha256": "bea3eefa2351f20e882ea57e3e20985fc0d4ebb376f7b7062aa2016cc8f3df60",
+    "bytes": 135204
+   }
+  },
+  "stage5_checkpoints": {
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_FrozenGains__s71203/weights_v2.npz": {
+    "sha256": "2079ea06c03aa35b6587f42f976bdd9ce550cdd6059fe76cf4c1dbe3ba1660d6",
+    "bytes": 369475
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_FrozenGains__s71204/weights_v2.npz": {
+    "sha256": "0b9e1b5bc9515f07f5d314ecb4a34383e14202875ba283f69fd28929d188d60c",
+    "bytes": 370175
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_FrozenGains__s71205/weights_v2.npz": {
+    "sha256": "63d33e1aaadf435e337ab61c42c1357a46553a67e13c4e265338d23e0098f7b5",
+    "bytes": 368055
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Full__s71203/weights_v2.npz": {
+    "sha256": "fa35fe1ac653f9a18695787405bdf2cb6ee402eeda8bc1a2586a2dc08e509dd5",
+    "bytes": 477583
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Full__s71204/weights_v2.npz": {
+    "sha256": "ad42c1d49f4718e8370299b4599d23d71c105c39e2dee042b166a7d59ed5894e",
+    "bytes": 477581
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Full__s71205/weights_v2.npz": {
+    "sha256": "82f51881c9e25b7669e58c1a15d3f0123dd51d62e983afbdfa223fdc5c9cf630",
+    "bytes": 477087
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Mode2__s71203/weights_v2.npz": {
+    "sha256": "525bf0f915aed0d5663a376d9e8375f0c8cecf11a93e9da2f4f7bd3ea74c7dfa",
+    "bytes": 1789229
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Rewired__s71203/weights_v2.npz": {
+    "sha256": "6b48b15c223157c5aa04d1827c75357dd03bed41addbf1b89d9574a2d70f6bab",
+    "bytes": 479034
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Rewired__s71204/weights_v2.npz": {
+    "sha256": "53344ae51f8be293921e30a7d8e29b352fbb65eec043e66272ee69210517eeac",
+    "bytes": 479117
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Rewired__s71205/weights_v2.npz": {
+    "sha256": "61d70850e3d21c9a5578af739e2cacc28b35d5f41fddfe685e1b95fb30b03820",
+    "bytes": 478700
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_T4T5_Ablated__s71203/weights_v2.npz": {
+    "sha256": "5f5cc0fe130eaf0ec6f52317dda653d36e09bb75652bf684d79708c914df5b01",
+    "bytes": 478322
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_T4T5_Ablated__s71204/weights_v2.npz": {
+    "sha256": "1def18cadac66c6c8db4bc79a0fefb6b8de797bdebb50929a9bb15b2e7cb7284",
+    "bytes": 478201
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_T4T5_Ablated__s71205/weights_v2.npz": {
+    "sha256": "93e96144db328fb0f5adf9c2542794bec1801f8f54ef1daed861bddff0574ee8",
+    "bytes": 477011
+   },
+   "runs/e5-stage5-full-v1/ckpts/MLP_V2_Matched__s71203/weights_v2.npz": {
+    "sha256": "fccb9eb387cceedcf68b3bd52e1a807dc1267b5ff7b7bd544b38d0029de91f92",
+    "bytes": 99270
+   },
+   "runs/e5-stage5-full-v1/ckpts/MLP_V2_Matched__s71204/weights_v2.npz": {
+    "sha256": "98ebee974f76e5e77c2f01ab9b733a9ae59d0232c19ff998adc8e6f6fc485b2a",
+    "bytes": 99249
+   },
+   "runs/e5-stage5-full-v1/ckpts/MLP_V2_Matched__s71205/weights_v2.npz": {
+    "sha256": "9b19328d776f3f22d11fe5670187caa9d122e97025938717cd0d5c0dafb27a95",
+    "bytes": 99270
+   }
+  },
+  "stage5_dataset": {
+   "runs/e5-stage5-full-v1/e5_stage5_sequences.npz": {
+    "sha256": "1d7657534c9e3365bc4eff9b95af4285e8e6fd5f7ed94c08a7947722f1feb8be",
+    "bytes": 405458
+   }
+  },
+  "e7_looming_dataset": {
+   "runs/e7-looming-benchmark-v1/looming_sequences.npz": {
+    "sha256": "b0cc92f2aa78f5fd55f8c2242d651847519a64407fc0ca0f767e1de0554fd405",
+    "bytes": 347135
+   }
+  },
+  "relaydn_build": {
+   "runs/e6-relaydn-build-v1/build.json": {
+    "sha256": "9445fe8410cfd4e203b607378bdfff98723b8294755f357f029495d1105f5dda",
+    "bytes": 5645
+   }
+  },
+  "simulator_env": {
+   "VIGIL_NEURO_FINAL/real_world_env.py": {
+    "sha256": "875d2f634f07b0cd6aa2755cde494b72ba821dd53d7f75826d9703079fc912d4",
+    "bytes": 32074
+   }
+  },
+  "studio_neuroai_weights": {
+   "data/neuroai/p710_weights.npz": {
+    "sha256": "615e13970a95036ff38569f34d1a85d6797fc9d01f170c12d09c28118f0a9305",
+    "bytes": 537269
+   },
+   "data/neuroai/weights_e3_conv.npz": {
+    "sha256": "b1bfb5a80138b93f852146d16924ae09b444ba84c717f13bec36e2c318c5428d",
+    "bytes": 45980
+   },
+   "data/neuroai/weights_e3_rand_enc.npz": {
+    "sha256": "ffc75645c3b94f88fd92b1c79a4269eb96ab1c993d4e402901ebd48106616fae",
+    "bytes": 46026
+   },
+   "data/neuroai/weights_e3_relational.npz": {
+    "sha256": "396fe0795ec41e2b06242a367962e31e4c271334528d4df4f6a6ccc542417cea",
+    "bytes": 46703
+   }
+  }
+ },
+ "reproduction_part2": {
+  "P711_fresh_check_vs_saved": {
+   "episodes": 20,
+   "compared": 20,
+   "changed": [],
+   "identical": true,
+   "missed_50ms_deadlines": 0,
+   "worst_episode_p95_ms": 10.725,
+   "ticks": 1760
+  },
+  "P711_fresh_check_vs_new_device_run": {
+   "episodes": 20,
+   "compared": 20,
+   "changed": [],
+   "identical": true,
+   "missed_50ms_deadlines": 0,
+   "worst_episode_p95_ms": 10.725,
+   "ticks": 1760
+  },
+  "P710_reference_vs_saved": {
+   "episodes": 20,
+   "compared": 20,
+   "changed": [],
+   "identical": true,
+   "missed_50ms_deadlines": 0,
+   "worst_episode_p95_ms": 10.882,
+   "ticks": 1760
+  },
+  "PhaseC_confirm": {
+   "original": "runs\\p712-phase-c\\phase_c_confirm_eval.json",
+   "reproduction": "runs\\r1-0-repro-v1\\p712-phase-c\\phase_c_confirm_eval.json",
+   "n_diffs": 0,
+   "diffs": [],
+   "identical": true,
+   "overall": {
+    "P710_sensor_only": {
+     "goals": 34,
+     "collisions": 6,
+     "stalls": 0
+    },
+    "P711_motion_confirmed": {
+     "goals": 34,
+     "collisions": 5,
+     "stalls": 1
+    },
+    "ProtActionControl_R1": {
+     "goals": 31,
+     "collisions": 9,
+     "stalls": 0
+    },
+    "ConvManeuverMLP": {
+     "goals": 35,
+     "collisions": 5,
+     "stalls": 0
+    },
+    "BioManeuverC": {
+     "goals": 35,
+     "collisions": 5,
+     "stalls": 0
+    },
+    "P711_plus_BioManeuverC": {
+     "goals": 36,
+     "collisions": 3,
+     "stalls": 1
+    }
+   }
+  },
+  "PhaseD_confirm": {
+   "original": "runs\\p712-phase-d\\phase_d_confirm_eval.json",
+   "reproduction": "runs\\r1-0-repro-v1\\p712-phase-d\\phase_d_confirm_eval.json",
+   "n_diffs": 0,
+   "diffs": [],
+   "identical": true,
+   "overall": {
+    "P710_sensor_only": {
+     "goals": 33,
+     "collisions": 13,
+     "stalls": 0
+    },
+    "P711_motion_confirmed": {
+     "goals": 29,
+     "collisions": 11,
+     "stalls": 0
+    },
+    "Cond_A_Bio_24": {
+     "goals": 35,
+     "collisions": 12,
+     "stalls": 0
+    },
+    "Cond_B_Bio_37": {
+     "goals": 40,
+     "collisions": 12,
+     "stalls": 0
+    },
+    "Cond_C_Bio_40": {
+     "goals": 35,
+     "collisions": 11,
+     "stalls": 0
+    },
+    "Cond_D_Bio_53": {
+     "goals": 40,
+     "collisions": 11,
+     "stalls": 0
+    },
+    "Cond_D_Conv_53": {
+     "goals": 36,
+     "collisions": 10,
+     "stalls": 0
+    },
+    "P711_plus_Cond_C_Bio": {
+     "goals": 33,
+     "collisions": 6,
+     "stalls": 0
+    },
+    "P711_plus_Cond_D_Bio": {
+     "goals": 38,
+     "collisions": 4,
+     "stalls": 0
+    }
+   }
+  },
+  "PhaseC_train": {
+   "metrics_compared": 20,
+   "max_abs_gap": 0.0,
+   "largest_gaps": [
+    {
+     "path": "/ConvManeuverMLP/valid_disjoint_rows",
+     "original": 3018,
+     "reproduction": 3018,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/ConvManeuverMLP/prog_mae_m",
+     "original": 0.0551,
+     "reproduction": 0.0551,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/ConvManeuverMLP/new_contact_prevalence",
+     "original": 0.2313,
+     "reproduction": 0.2313,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/ConvManeuverMLP/mixed_expected_random",
+     "original": 0.683,
+     "reproduction": 0.683,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/ConvManeuverMLP/horizon_24s_roc",
+     "original": 0.798,
+     "reproduction": 0.798,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/ConvManeuverMLP/horizon_24s_bss",
+     "original": 0.0852,
+     "reproduction": 0.0852,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/ConvManeuverMLP/horizon_24s_brier",
+     "original": 0.1626,
+     "reproduction": 0.1626,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/ConvManeuverMLP/horizon_24s_ap",
+     "original": 0.6078,
+     "reproduction": 0.6078,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/ConvManeuverMLP/horizon_03s_protected_ap",
+     "original": 0.5021,
+     "reproduction": 0.5021,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/ConvManeuverMLP/excluded_duplicate_hist_rows",
+     "original": 159,
+     "reproduction": 159,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/BioManeuverC/valid_disjoint_rows",
+     "original": 3018,
+     "reproduction": 3018,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/BioManeuverC/prog_mae_m",
+     "original": 0.0399,
+     "reproduction": 0.0399,
+     "abs_gap": 0.0
+    }
+   ],
+   "metrics_identical": true,
+   "weights": {
+    "phase_c_weights.npz": {
+     "original": "c5cc37db5dedd28af51f46a6f398e2e779b3ee7614794598abb5333ade8c4bd5",
+     "reproduction": "c5cc37db5dedd28af51f46a6f398e2e779b3ee7614794598abb5333ade8c4bd5",
+     "identical": true
+    },
+    "phase_c_protected_control_weights.npz": {
+     "original": "bf4fb5111fd69a49c11e177ed2f94d8ef4536604a88fb868bbe65120e86f65b1",
+     "reproduction": "bf4fb5111fd69a49c11e177ed2f94d8ef4536604a88fb868bbe65120e86f65b1",
+     "identical": true
+    }
+   },
+   "reproduced_metrics": {
+    "BioManeuverC": {
+     "valid_disjoint_rows": 3018,
+     "excluded_duplicate_hist_rows": 159,
+     "new_contact_prevalence": 0.2313,
+     "horizon_24s_ap": 0.8128,
+     "horizon_24s_roc": 0.9245,
+     "horizon_24s_brier": 0.1,
+     "horizon_24s_bss": 0.4377,
+     "horizon_03s_protected_ap": 0.6395,
+     "prog_mae_m": 0.0399,
+     "cumulative_risk_monotonic_all": true,
+     "mixed_new_contact_safe_first": "24/26",
+     "mixed_expected_random": 0.683
+    },
+    "ConvManeuverMLP": {
+     "valid_disjoint_rows": 3018,
+     "excluded_duplicate_hist_rows": 159,
+     "new_contact_prevalence": 0.2313,
+     "horizon_24s_ap": 0.6078,
+     "horizon_24s_roc": 0.798,
+     "horizon_24s_brier": 0.1626,
+     "horizon_24s_bss": 0.0852,
+     "horizon_03s_protected_ap": 0.5021,
+     "prog_mae_m": 0.0551,
+     "cumulative_risk_monotonic_all": true,
+     "mixed_new_contact_safe_first": "23/26",
+     "mixed_expected_random": 0.683
+    }
+   }
+  },
+  "PhaseD_train": {
+   "metrics_compared": 60,
+   "max_abs_gap": 0.0,
+   "largest_gaps": [
+    {
+     "path": "/Cond_D_Conv_53/valid_disjoint_rows",
+     "original": 3018,
+     "reproduction": 3018,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Conv_53/prog_mae_m",
+     "original": 0.0468,
+     "reproduction": 0.0468,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Conv_53/new_contact_prevalence",
+     "original": 0.2313,
+     "reproduction": 0.2313,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Conv_53/mixed_expected_random",
+     "original": 0.683,
+     "reproduction": 0.683,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Conv_53/horizon_24s_roc",
+     "original": 0.8601,
+     "reproduction": 0.8601,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Conv_53/horizon_24s_bss",
+     "original": 0.1867,
+     "reproduction": 0.1867,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Conv_53/horizon_24s_brier",
+     "original": 0.1446,
+     "reproduction": 0.1446,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Conv_53/horizon_24s_ap",
+     "original": 0.6714,
+     "reproduction": 0.6714,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Conv_53/horizon_03s_protected_ap",
+     "original": 0.438,
+     "reproduction": 0.438,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Conv_53/excluded_duplicate_hist_rows",
+     "original": 0,
+     "reproduction": 0,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Bio_53/valid_disjoint_rows",
+     "original": 3018,
+     "reproduction": 3018,
+     "abs_gap": 0.0
+    },
+    {
+     "path": "/Cond_D_Bio_53/prog_mae_m",
+     "original": 0.0392,
+     "reproduction": 0.0392,
+     "abs_gap": 0.0
+    }
+   ],
+   "metrics_identical": true,
+   "weights": {
+    "weights_cond_B.npz": {
+     "original": "96316fdea5a9b10b770690a8e89c34f7a54827d5bccbf62748620b170dc0da79",
+     "reproduction": "96316fdea5a9b10b770690a8e89c34f7a54827d5bccbf62748620b170dc0da79",
+     "identical": true
+    },
+    "weights_cond_C.npz": {
+     "original": "29c6a51ee79ee12999b9fc18b14b5315cfa134b40a528d9c859ff1e116416c9c",
+     "reproduction": "29c6a51ee79ee12999b9fc18b14b5315cfa134b40a528d9c859ff1e116416c9c",
+     "identical": true
+    },
+    "weights_cond_D.npz": {
+     "original": "c06c0aaf496ced77035fb9a02c8a78734f0fc44f0ab68334facecc069c5e9672",
+     "reproduction": "c06c0aaf496ced77035fb9a02c8a78734f0fc44f0ab68334facecc069c5e9672",
+     "identical": true
+    }
+   },
+   "reproduced_metrics": {
+    "Cond_A_Bio_24": {
+     "valid_disjoint_rows": 3018,
+     "excluded_duplicate_hist_rows": 159,
+     "new_contact_prevalence": 0.2313,
+     "horizon_24s_ap": 0.8128,
+     "horizon_24s_roc": 0.9245,
+     "horizon_24s_brier": 0.1,
+     "horizon_24s_bss": 0.4377,
+     "horizon_03s_protected_ap": 0.6395,
+     "prog_mae_m": 0.0399,
+     "cumulative_risk_monotonic_all": true,
+     "mixed_new_contact_safe_first": "24/26",
+     "mixed_expected_random": 0.683
+    },
+    "Cond_A_Conv_24": {
+     "valid_disjoint_rows": 3018,
+     "excluded_duplicate_hist_rows": 159,
+     "new_contact_prevalence": 0.2313,
+     "horizon_24s_ap": 0.6078,
+     "horizon_24s_roc": 0.798,
+     "horizon_24s_brier": 0.1626,
+     "horizon_24s_bss": 0.0852,
+     "horizon_03s_protected_ap": 0.5021,
+     "prog_mae_m": 0.0551,
+     "cumulative_risk_monotonic_all": true,
+     "mixed_new_contact_safe_first": "23/26",
+     "mixed_expected_random": 0.683
+    },
+    "Cond_B_Bio_37": {
+     "valid_disjoint_rows": 3018,
+     "excluded_duplicate_hist_rows": 0,
+     "new_contact_prevalence": 0.2313,
+     "horizon_24s_ap": 0.79,
+     "horizon_24s_roc": 0.9024,
+     "horizon_24s_brier": 0.1036,
+     "horizon_24s_bss": 0.4172,
+     "horizon_03s_protected_ap": 0.5223,
+     "prog_mae_m": 0.0367,
+     "cumulative_risk_monotonic_all": true,
+     "mixed_new_contact_safe_first": "24/26",
+     "mixed_expected_random": 0.683
+    },
+    "Cond_C_Bio_40": {
+     "valid_disjoint_rows": 3018,
+     "excluded_duplicate_hist_rows": 0,
+     "new_contact_prevalence": 0.2313,
+     "horizon_24s_ap": 0.8485,
+     "horizon_24s_roc": 0.9428,
+     "horizon_24s_brier": 0.0863,
+     "horizon_24s_bss": 0.5149,
+     "horizon_03s_protected_ap": 0.4667,
+     "prog_mae_m": 0.0395,
+     "cumulative_risk_monotonic_all": true,
+     "mixed_new_contact_safe_first": "24/26",
+     "mixed_expected_random": 0.683
+    },
+    "Cond_D_Bio_53": {
+     "valid_disjoint_rows": 3018,
+     "excluded_duplicate_hist_rows": 0,
+     "new_contact_prevalence": 0.2313,
+     "horizon_24s_ap": 0.8213,
+     "horizon_24s_roc": 0.9229,
+     "horizon_24s_brier": 0.0962,
+     "horizon_24s_bss": 0.4591,
+     "horizon_03s_protected_ap": 0.5026,
+     "prog_mae_m": 0.0392,
+     "cumulative_risk_monotonic_all": true,
+     "mixed_new_contact_safe_first": "24/26",
+     "mixed_expected_random": 0.683
+    },
+    "Cond_D_Conv_53": {
+     "valid_disjoint_rows": 3018,
+     "excluded_duplicate_hist_rows": 0,
+     "new_contact_prevalence": 0.2313,
+     "horizon_24s_ap": 0.6714,
+     "horizon_24s_roc": 0.8601,
+     "horizon_24s_brier": 0.1446,
+     "horizon_24s_bss": 0.1867,
+     "horizon_03s_protected_ap": 0.438,
+     "prog_mae_m": 0.0468,
+     "cumulative_risk_monotonic_all": true,
+     "mixed_new_contact_safe_first": "24/26",
+     "mixed_expected_random": 0.683
+    }
+   }
+  },
+  "P711_ac_replay_vs_saved": {
+   "episodes": 20,
+   "compared": 20,
+   "changed": [],
+   "identical": true,
+   "missed_50ms_deadlines": 0,
+   "worst_episode_p95_ms": 6.58,
+   "ticks": 1760
+  },
+  "P710_ac_replay_vs_saved": {
+   "episodes": 20,
+   "compared": 20,
+   "changed": [],
+   "identical": true,
+   "missed_50ms_deadlines": 0,
+   "worst_episode_p95_ms": 7.346,
+   "ticks": 1760
+  },
+  "PhaseC_timing": {
+   "original": {
+    "P710_sensor_only": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 11.626,
+     "worst_episode_seed": 78008,
+     "max_latency_ms": 13.74
+    },
+    "P711_motion_confirmed": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 10.634,
+     "worst_episode_seed": 74007,
+     "max_latency_ms": 13.075
+    },
+    "BioManeuverC": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 15.984,
+     "worst_episode_seed": 78008,
+     "max_latency_ms": 17.602
+    }
+   },
+   "reproduction": {
+    "P710_sensor_only": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 7.438,
+     "worst_episode_seed": 78008,
+     "max_latency_ms": 8.664
+    },
+    "P711_motion_confirmed": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 7.505,
+     "worst_episode_seed": 78009,
+     "max_latency_ms": 8.549
+    },
+    "BioManeuverC": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 10.748,
+     "worst_episode_seed": 74007,
+     "max_latency_ms": 11.775
+    }
+   }
+  },
+  "PhaseD_timing": {
+   "original": {
+    "Cond_C_Bio_40": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 26.94,
+     "worst_episode_seed": 78009,
+     "max_latency_ms": 29.048
+    },
+    "P711_plus_Cond_C_Bio": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 23.932,
+     "worst_episode_seed": 78008,
+     "max_latency_ms": 30.363
+    },
+    "Cond_D_Bio_53": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 25.948,
+     "worst_episode_seed": 75000,
+     "max_latency_ms": 28.793
+    },
+    "P711_plus_Cond_D_Bio": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 26.787,
+     "worst_episode_seed": 75000,
+     "max_latency_ms": 30.392
+    }
+   },
+   "reproduction": {
+    "Cond_C_Bio_40": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 11.722,
+     "worst_episode_seed": 78009,
+     "max_latency_ms": 12.909
+    },
+    "P711_plus_Cond_C_Bio": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 11.011,
+     "worst_episode_seed": 78008,
+     "max_latency_ms": 13.035
+    },
+    "Cond_D_Bio_53": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 11.561,
+     "worst_episode_seed": 74007,
+     "max_latency_ms": 13.127
+    },
+    "P711_plus_Cond_D_Bio": {
+     "episodes": 20,
+     "total_ticks": 1760,
+     "missed_50ms_deadlines": 0,
+     "worst_episode_p95_ms": 11.92,
+     "worst_episode_seed": 75000,
+     "max_latency_ms": 13.303
+    }
+   }
+  }
+ },
+ "not_reproduced_in_R1_0": [
+  "E.4 (G1, G4.1): three scripts were edited after those runs and the executed versions were never committed",
+  "Earlier stages (P1-P6, R05, Kaggle GPU training of P7.10 weights): not in R1.0 scope"
+ ]
+}

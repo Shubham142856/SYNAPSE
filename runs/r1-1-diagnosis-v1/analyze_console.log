@@ -1,0 +1,496 @@
+﻿{
+"phase_d_tests": {
+"cf_goal": [
+{
+"n": 64,
+"a_rate": 0.5156,
+"b_rate": 0.4531,
+"risk_difference": -0.0625,
+"rd_ci95": [
+-0.1406,
+0.0
+],
+"gains": 1,
+"losses": 5,
+"mcnemar_exact_p": 0.21875,
+"comparison": "P711_motion_confirmed vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.5156,
+"b_rate": 0.5469,
+"risk_difference": 0.0312,
+"rd_ci95": [
+-0.0312,
+0.0938
+],
+"gains": 3,
+"losses": 1,
+"mcnemar_exact_p": 0.625,
+"comparison": "Cond_A_Bio_24 vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.5156,
+"b_rate": 0.625,
+"risk_difference": 0.1094,
+"rd_ci95": [
+0.0469,
+0.1875
+],
+"gains": 7,
+"losses": 0,
+"mcnemar_exact_p": 0.01562,
+"comparison": "Cond_B_Bio_37 vs P710_sensor_only",
+"holm_p": 0.17182
+},
+{
+"n": 64,
+"a_rate": 0.5156,
+"b_rate": 0.5469,
+"risk_difference": 0.0312,
+"rd_ci95": [
+0.0,
+0.0781
+],
+"gains": 2,
+"losses": 0,
+"mcnemar_exact_p": 0.5,
+"comparison": "Cond_C_Bio_40 vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.5156,
+"b_rate": 0.625,
+"risk_difference": 0.1094,
+"rd_ci95": [
+0.0312,
+0.2031
+],
+"gains": 8,
+"losses": 1,
+"mcnemar_exact_p": 0.03906,
+"comparison": "Cond_D_Bio_53 vs P710_sensor_only",
+"holm_p": 0.3906
+},
+{
+"n": 64,
+"a_rate": 0.5156,
+"b_rate": 0.5625,
+"risk_difference": 0.0469,
+"rd_ci95": [
+-0.0312,
+0.125
+],
+"gains": 5,
+"losses": 2,
+"mcnemar_exact_p": 0.45312,
+"comparison": "Cond_D_Conv_53 vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.5156,
+"b_rate": 0.5156,
+"risk_difference": 0.0,
+"rd_ci95": [
+-0.0781,
+0.0781
+],
+"gains": 3,
+"losses": 3,
+"mcnemar_exact_p": 1.0,
+"comparison": "P711_plus_Cond_C_Bio vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.5156,
+"b_rate": 0.5938,
+"risk_difference": 0.0781,
+"rd_ci95": [
+0.0,
+0.1719
+],
+"gains": 7,
+"losses": 2,
+"mcnemar_exact_p": 0.17969,
+"comparison": "P711_plus_Cond_D_Bio vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.5625,
+"b_rate": 0.625,
+"risk_difference": 0.0625,
+"rd_ci95": [
+-0.0156,
+0.1562
+],
+"gains": 6,
+"losses": 2,
+"mcnemar_exact_p": 0.28906,
+"comparison": "Cond_D_Bio_53 vs Cond_D_Conv_53",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.5469,
+"b_rate": 0.5156,
+"risk_difference": -0.0312,
+"rd_ci95": [
+-0.1094,
+0.0469
+],
+"gains": 2,
+"losses": 4,
+"mcnemar_exact_p": 0.6875,
+"comparison": "P711_plus_Cond_C_Bio vs Cond_C_Bio_40",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.625,
+"b_rate": 0.5938,
+"risk_difference": -0.0312,
+"rd_ci95": [
+-0.1094,
+0.0469
+],
+"gains": 2,
+"losses": 4,
+"mcnemar_exact_p": 0.6875,
+"comparison": "P711_plus_Cond_D_Bio vs Cond_D_Bio_53",
+"holm_p": 1.0
+}
+],
+"no_collision": [
+{
+"n": 64,
+"a_rate": 0.7969,
+"b_rate": 0.8281,
+"risk_difference": 0.0312,
+"rd_ci95": [
+-0.0781,
+0.1406
+],
+"gains": 7,
+"losses": 5,
+"mcnemar_exact_p": 0.77441,
+"comparison": "P711_motion_confirmed vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.7969,
+"b_rate": 0.8125,
+"risk_difference": 0.0156,
+"rd_ci95": [
+-0.0469,
+0.0781
+],
+"gains": 3,
+"losses": 2,
+"mcnemar_exact_p": 1.0,
+"comparison": "Cond_A_Bio_24 vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.7969,
+"b_rate": 0.8125,
+"risk_difference": 0.0156,
+"rd_ci95": [
+-0.0312,
+0.0781
+],
+"gains": 2,
+"losses": 1,
+"mcnemar_exact_p": 1.0,
+"comparison": "Cond_B_Bio_37 vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.7969,
+"b_rate": 0.8281,
+"risk_difference": 0.0312,
+"rd_ci95": [
+0.0,
+0.0781
+],
+"gains": 2,
+"losses": 0,
+"mcnemar_exact_p": 0.5,
+"comparison": "Cond_C_Bio_40 vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.7969,
+"b_rate": 0.8281,
+"risk_difference": 0.0312,
+"rd_ci95": [
+-0.0312,
+0.0938
+],
+"gains": 3,
+"losses": 1,
+"mcnemar_exact_p": 0.625,
+"comparison": "Cond_D_Bio_53 vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.7969,
+"b_rate": 0.8438,
+"risk_difference": 0.0469,
+"rd_ci95": [
+-0.0312,
+0.125
+],
+"gains": 5,
+"losses": 2,
+"mcnemar_exact_p": 0.45312,
+"comparison": "Cond_D_Conv_53 vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.7969,
+"b_rate": 0.9062,
+"risk_difference": 0.1094,
+"rd_ci95": [
+0.0156,
+0.2031
+],
+"gains": 9,
+"losses": 2,
+"mcnemar_exact_p": 0.06543,
+"comparison": "P711_plus_Cond_C_Bio vs P710_sensor_only",
+"holm_p": 0.6543
+},
+{
+"n": 64,
+"a_rate": 0.7969,
+"b_rate": 0.9375,
+"risk_difference": 0.1406,
+"rd_ci95": [
+0.0469,
+0.2344
+],
+"gains": 10,
+"losses": 1,
+"mcnemar_exact_p": 0.01172,
+"comparison": "P711_plus_Cond_D_Bio vs P710_sensor_only",
+"holm_p": 0.12892
+},
+{
+"n": 64,
+"a_rate": 0.8438,
+"b_rate": 0.8281,
+"risk_difference": -0.0156,
+"rd_ci95": [
+-0.0938,
+0.0625
+],
+"gains": 3,
+"losses": 4,
+"mcnemar_exact_p": 1.0,
+"comparison": "Cond_D_Bio_53 vs Cond_D_Conv_53",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.8281,
+"b_rate": 0.9062,
+"risk_difference": 0.0781,
+"rd_ci95": [
+-0.0156,
+0.1719
+],
+"gains": 8,
+"losses": 3,
+"mcnemar_exact_p": 0.22656,
+"comparison": "P711_plus_Cond_C_Bio vs Cond_C_Bio_40",
+"holm_p": 1.0
+},
+{
+"n": 64,
+"a_rate": 0.8281,
+"b_rate": 0.9375,
+"risk_difference": 0.1094,
+"rd_ci95": [
+0.0,
+0.2188
+],
+"gains": 10,
+"losses": 3,
+"mcnemar_exact_p": 0.09229,
+"comparison": "P711_plus_Cond_D_Bio vs Cond_D_Bio_53",
+"holm_p": 0.83061
+}
+]
+},
+"phase_c_tests": {
+"cf_goal": [
+{
+"n": 56,
+"a_rate": 0.6071,
+"b_rate": 0.6071,
+"risk_difference": 0.0,
+"rd_ci95": [
+-0.1071,
+0.1071
+],
+"gains": 4,
+"losses": 4,
+"mcnemar_exact_p": 1.0,
+"comparison": "P711_motion_confirmed vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 56,
+"a_rate": 0.6071,
+"b_rate": 0.5536,
+"risk_difference": -0.0536,
+"rd_ci95": [
+-0.125,
+0.0
+],
+"gains": 0,
+"losses": 3,
+"mcnemar_exact_p": 0.25,
+"comparison": "ProtActionControl_R1 vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 56,
+"a_rate": 0.6071,
+"b_rate": 0.625,
+"risk_difference": 0.0179,
+"rd_ci95": [
+-0.0536,
+0.0893
+],
+"gains": 3,
+"losses": 2,
+"mcnemar_exact_p": 1.0,
+"comparison": "ConvManeuverMLP vs P710_sensor_only",
+"holm_p": 1.0
+},
+{
+"n": 56,
+"a_rate": 0.6071,
+"b_rate": 0.625,
+"risk_difference": 0.0179,
+"rd_ci95": [
+-0.0357,
+0.0893
+],
+"gains": 2,
+"losses": 1,
+"mcnemar_exact_p": 1.0,
+"comparison": "BioManeuverC vs P710_sensor_only",
+"holm_p": 1.
+alert_truth {"alert_ticks": 2018, "alert_ticks_with_moving_actor": 1699, "alert_ticks_static_scenes": 319, "by_scenario": {"D|corridor_pedestrian|moving=True": 999, "D|warehouse_forklift_cross|moving=True": 368, "C|warehouse_forklift_cross|moving=True": 332, "D|night_mode|moving=False": 277, "C|looming_post_64|moving=False": 42}, "speed_ratio_median_iqr": [0.643, 0.99, 1.196], "dir_err_deg_median_iqr": [11.3, 24.0, 43.0]}
+collision_geometry {"D": {"corridor_pedestrian": {"first_collisions": 39, "dynamic": 39, "static": 0, "dynamic_outside_fov": 34, "dynamic_rover_moving": 25}, "warehouse_forklift_cross": {"first_collisions": 51, "dynamic": 51, "static": 0, "dynamic_outside_fov": 50, "dynamic_rover_moving": 42}}, "C": {"warehouse_forklift_cross": {"first_collisions": 33, "dynamic": 31, "static": 2, "dynamic_outside_fov": 31, "dynamic_rover_moving": 26}}}
+pose_error {"D": {"P710_sensor_only": {"chicane_slalom": {"episodes": 4, "median_max_pos_err_m": 0.0189, "max_max_pos_err_m": 0.0189, "median_max_yaw_err_deg": 2.86}, "corridor_pedestrian": {"episodes": 8, "median_max_pos_err_m": 0.1663, "max_max_pos_err_m": 0.2247, "median_max_yaw_err_deg": 6.38}, "freeze_outage_clear": {"episodes": 4, "median_max_pos_err_m": 0.019, "max_max_pos_err_m": 0.019, "median_max_yaw_err_deg": 2.86}, "lab_glass_wall": {"episodes": 6, "median_max_pos_err_m": 0.0747, "max_max_pos_err_m": 0.2494, "median_max_yaw_err_deg": 3.51}, "looming_post": {"episodes": 8, "median_max_pos_err_m": 0.0191, "max_max_pos_err_m": 0.0191, "median_max_yaw_err_deg": 2.86}, "looming_post_64": {"episodes": 8, "median_max_pos_err_m": 0.0191, "max_max_pos_err_m": 0.0191, "median_max_yaw_err_deg": 2.86}, "night_mode": {"episodes": 8, "median_max_pos_err_m": 0.0451, "max_max_pos_err_m": 0.25, "median_max_yaw_err_deg": 3.17}, "occluded_hazard": {"episodes": 6, "median_max_pos_err_m": 0.0163, "max_max_pos_err_m": 0.0163, "median_max_yaw_err_deg": 2.86}, "warehouse_forklift_cross": {"episodes": 12, "median_max_pos_err_m": 0.1285, "max_max_pos_err_m": 0.6194, "median_max_yaw_err_deg": 5.36}}, "P711_motion_confirmed": {"chicane_slalom": {"episodes": 4, "median_max_pos_err_m": 0.0189, "max_max_pos_err_m": 0.0189, "median_max_yaw_err_deg": 2.86}, "corridor_pedestrian": {"episodes": 8, "median_max_pos_err_m": 0.0363, "max_max_pos_err_m": 0.1636, "median_max_yaw_err_deg": 3.05}, "freeze_outage_clear": {"episodes": 4, "median_max_pos_err_m": 0.019, "max_max_pos_err_m": 0.019, "median_max_yaw_err_deg": 2.86}, "lab_glass_wall": {"episodes": 6, "median_max_pos_err_m": 0.0747, "max_max_pos_err_m": 0.1506, "median_max_yaw_err_deg": 3.51}, "looming_post": {"episodes": 8, "median_max_pos_err_m": 0.0191, "max_max_pos_err_m": 0.0191, "median_max_yaw_err_deg": 2.86}, "looming_post_64": {"episodes": 8, "median_max_pos_err_m": 0.0191, "max_max_pos_err_m": 0.0191, "median_max_yaw_err_deg": 2.86}, "night_mode": {"episodes": 8, "median_max_pos_err_m": 0.0316, "max_max_pos_err_m": 0.2343, "median_max_yaw_err_deg": 3.17}, "occluded_hazard": {"episodes": 6, "median_max_pos_err_m": 0.0163, "max_max_pos_err_m": 0.0163, "median_max_yaw_err_deg": 2.86}, "warehouse_forklift_cross": {"episodes": 12, "median_max_pos_err_m": 0.1676, "max_max_pos_err_m": 0.2918, "median_max_yaw_err_deg": 6.2}}}, "C": {"P710_sensor_only": {"chicane_slalom": {"episodes": 6, "median_max_pos_err_m": 0.0189, "max_max_pos_err_m": 0.0189, "median_max_yaw_err_deg": 2.86}, "freeze_outage_clear": {"episodes": 6, "median_max_pos_err_m": 0.019, "max_max_pos_err_m": 0.019, "median_max_yaw_err_deg": 2.86}, "lab_glass_wall": {"episodes": 8, "median_max_pos_err_m": 0.0252, "max_max_pos_err_m": 0.0254, "median_max_yaw_err_deg": 0.45}, "looming_post": {"episodes": 8, "median_max_pos_err_m": 0.0191, "max_max_pos_err_m": 0.0191, "median_max_yaw_err_deg": 2.86}, "looming_post_64": {"episodes": 8, "median_max_pos_err_m": 0.0191, "max_
+counterfactual_collision_geometry_warehouse {"P710": {"first_collisions": 66, "dynamic": 66, "dynamic_outside_fov": 63, "dynamic_rover_moving": 49, "bearing_median_abs_deg": 94.5}, "P711": {"first_collisions": 79, "dynamic": 79, "dynamic_outside_fov": 75, "dynamic_rover_moving": 72, "bearing_median_abs_deg": 95.9}, "P710_yoked": {"first_collisions": 79, "dynamic": 79, "dynamic_outside_fov": 75, "dynamic_rover_moving": 72, "bearing_median_abs_deg": 95.9}, "P710_delay30": {"first_collisions": 93, "dynamic": 93, "dynamic_outside_fov": 89, "dynamic_rover_moving": 78, "bearing_median_abs_deg": 90.9}}
+counterfactual_panel_replay_identical "40/40"
+phase_d_P711_vs_P710_discordant [{"scenario": "lab_glass_wall", "seed": 883054, "winner": "P711", "P710": "A", "P711": "G", "first_divergence_tick": 30, "P711_reason_at_divergence": "p711:ipm_emergency=0.21m", "P711_alert_ticks": 0, "P711_first_alert_tick": null, "P711_brake_ticks": 31, "P711_collision": null, "P710_collision": null}, {"scenario": "warehouse_forklift_cross", "seed": 883001, "winner": "P710", "P710": "G", "P711": "C", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 12, "P711_first_alert_tick": 6, "P711_brake_ticks": 17, "P711_collision": {"body": "dynamic", "bearing_deg": -127.8, "in_camera_fov": false, "rover_speed_m_s": 0.353}, "P710_collision": null}, {"scenario": "warehouse_forklift_cross", "seed": 883005, "winner": "P710", "P710": "G", "P711": "C", "first_divergence_tick": 28, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 3, "P711_first_alert_tick": 28, "P711_brake_ticks": 12, "P711_collision": {"body": "dynamic", "bearing_deg": -114.0, "in_camera_fov": false, "rover_speed_m_s": 0.343}, "P710_collision": null}, {"scenario": "warehouse_forklift_cross", "seed": 883008, "winner": "P710", "P710": "G", "P711": "C", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 14, "P711_first_alert_tick": 6, "P711_brake_ticks": 27, "P711_collision": {"body": "dynamic", "bearing_deg": -126.5, "in_camera_fov": false, "rover_speed_m_s": 0.348}, "P710_collision": null}, {"scenario": "warehouse_forklift_cross", "seed": 883009, "winner": "P710", "P710": "G", "P711": "C", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 13, "P711_first_alert_tick": 6, "P711_brake_ticks": 22, "P711_collision": {"body": "dynamic", "bearing_deg": -98.5, "in_camera_fov": false, "rover_speed_m_s": 0.06}, "P710_collision": null}, {"scenario": "warehouse_forklift_cross", "seed": 883011, "winner": "P710", "P710": "G", "P711": "C", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 14, "P711_first_alert_tick": 6, "P711_brake_ticks": 29, "P711_collision": {"body": "dynamic", "bearing_deg": -81.7, "in_camera_fov": false, "rover_speed_m_s": 0.345}, "P710_collision": null}]
+phase_c_P711_vs_P710_discordant [{"scenario": "warehouse_forklift_cross", "seed": 882000, "winner": "P710", "P710": "G", "P711": "S", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 28, "P711_first_alert_tick": 6, "P711_brake_ticks": 113, "P711_collision": null, "P710_collision": null}, {"scenario": "warehouse_forklift_cross", "seed": 882002, "winner": "P710", "P710": "G", "P711": "C", "first_divergence_tick": 10, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 4, "P711_first_alert_tick": 10, "P711_brake_ticks": 15, "P711_collision": {"body": "dynamic", "bearing_deg": -96.4, "in_camera_fov": false, "rover_speed_m_s": 0.304}, "P710_collision": null}, {"scenario": "warehouse_forklift_cross", "seed": 882003, "winner": "P711", "P710": "C", "P711": "G", "first_divergence_tick": 22, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 7, "P711_first_alert_tick": 22, "P711_brake_ticks": 11, "P711_collision": null, "P710_collision": {"body": "dynamic", "bearing_deg": -129.9, "in_camera_fov": false, "rover_speed_m_s": 0.287}}, {"scenario": "warehouse_forklift_cross", "seed": 882004, "winner": "P711", "P710": "C", "P711": "G", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 12, "P711_first_alert_tick": 6, "P711_brake_ticks": 19, "P711_collision": null, "P710_collision": {"body": "dynamic", "bearing_deg": -53.4, "in_camera_fov": false, "rover_speed_m_s": 0.231}}, {"scenario": "warehouse_forklift_cross", "seed": 882005, "winner": "P710", "P710": "G", "P711": "C", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 14, "P711_first_alert_tick": 6, "P711_brake_ticks": 29, "P711_collision": {"body": "dynamic", "bearing_deg": -99.5, "in_camera_fov": false, "rover_speed_m_s": 0.307}, "P710_collision": null}, {"scenario": "warehouse_forklift_cross", "seed": 882006, "winner": "P710", "P710": "G", "P711": "C", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 12, "P711_first_alert_tick": 6, "P711_brake_ticks": 20, "P711_collision": {"body": "dynamic", "bearing_deg": -101.7, "in_camera_fov": false, "rover_speed_m_s": 0.34}, "P710_collision": null}, {"scenario": "warehouse_forklift_cross", "seed": 882007, "winner": "P711", "P710": "C", "P711": "G", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 13, "P711_first_alert_tick": 6, "P711_brake_ticks": 28, "P711_collision": null, "P710_collision": {"body": "dynamic", "bearing_deg": -100.1, "in_camera_fov": false, "rover_speed_m_s": 0.365}}, {"scenario": "warehouse_forklift_cross", "seed": 882011, "winner": "P711", "P710": "C", "P711": "G", "first_divergence_tick": 6, "P711_reason_at_divergence": "p711:predicted_crossing", "P711_alert_ticks": 12, "P711_first_alert_tick": 6, "P711_brake_ticks": 17, "P711_collision": null, "P710_collision":
+corridor_pedestrian|panel_retrospective {'rates': {'P710': {'cf_goal': 0, 'collision': 7, 'n': 8}, 'P711': {'cf_goal': 0, 'collision': 0, 'n': 8}, 'P711_noalert': {'cf_goal': 0, 'collision': 7, 'n': 8}, 'P710_delay0': {'cf_goal': 0, 'collision': 7, 'n': 8}, 'P710_delay10': {'cf_goal': 0, 'collision': 7, 'n': 8}, 'P710_delay20': {'cf_goal': 0, 'collision': 2, 'n': 8}, 'P710_delay30': {'cf_goal': 2, 'collision': 0, 'n': 8}, 'P710_yoked': {'cf_goal': 0, 'collision': 0, 'n': 8}}, 'P711_vs_yoked_same_outcome': '8/8', 'P711_vs_yoked_identical_action_sequence': '8/8', 'P711_noalert_vs_P710_identical_action_sequence': '7/8', 'episodes_with_any_P711_crossing_brake': 8}
+    cf_goal P711 vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P711 vs P710 7 0 0.875 [0.625, 1.0] 0.01562 0.21868
+    cf_goal P711_noalert vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P711_noalert vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_yoked vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P710_yoked vs P710 7 0 0.875 [0.625, 1.0] 0.01562 0.21868
+    cf_goal P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_delay10 vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P710_delay10 vs P710 1 1 0.0 [-0.375, 0.375] 1.0 1.0
+    cf_goal P710_delay20 vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P710_delay20 vs P710 5 0 0.625 [0.25, 0.875] 0.0625 0.6875
+    cf_goal P710_delay30 vs P710 2 0 0.25 [0.0, 0.625] 0.5 1.0
+    no_collision P710_delay30 vs P710 7 0 0.875 [0.625, 1.0] 0.01562 0.21868
+corridor_pedestrian|fresh_diagnostic {'rates': {'P710': {'cf_goal': 0, 'collision': 53, 'n': 60}, 'P711': {'cf_goal': 3, 'collision': 1, 'n': 60}, 'P711_noalert': {'cf_goal': 0, 'collision': 53, 'n': 60}, 'P710_delay0': {'cf_goal': 0, 'collision': 53, 'n': 60}, 'P710_delay10': {'cf_goal': 1, 'collision': 44, 'n': 60}, 'P710_delay20': {'cf_goal': 7, 'collision': 26, 'n': 60}, 'P710_delay30': {'cf_goal': 12, 'collision': 1, 'n': 60}, 'P710_yoked': {'cf_goal': 3, 'collision': 1, 'n': 60}}, 'P711_vs_yoked_same_outcome': '60/60', 'P711_vs_yoked_identical_action_sequence': '60/60', 'P711_noalert_vs_P710_identical_action_sequence': '55/60', 'episodes_with_any_P711_crossing_brake': 60}
+    cf_goal P711 vs P710 3 0 0.05 [0.0, 0.1167] 0.25 1.0
+    no_collision P711 vs P710 52 0 0.8667 [0.7833, 0.95] 0.0 0.0
+    cf_goal P711_noalert vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P711_noalert vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_yoked vs P710 3 0 0.05 [0.0, 0.1167] 0.25 1.0
+    no_collision P710_yoked vs P710 52 0 0.8667 [0.7833, 0.95] 0.0 0.0
+    cf_goal P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_delay10 vs P710 1 0 0.0167 [0.0, 0.05] 1.0 1.0
+    no_collision P710_delay10 vs P710 12 3 0.15 [0.0333, 0.2667] 0.03516 0.28128
+    cf_goal P710_delay20 vs P710 7 0 0.1167 [0.0333, 0.2] 0.01562 0.14058
+    no_collision P710_delay20 vs P710 30 3 0.45 [0.3, 0.6] 0.0 0.0
+    cf_goal P710_delay30 vs P710 12 0 0.2 [0.1, 0.3] 0.00049 0.0049
+    no_collision P710_delay30 vs P710 52 0 0.8667 [0.7833, 0.95] 0.0 0.0
+corridor_pedestrian|pooled {'rates': {'P710': {'cf_goal': 0, 'collision': 60, 'n': 68}, 'P711': {'cf_goal': 3, 'collision': 1, 'n': 68}, 'P711_noalert': {'cf_goal': 0, 'collision': 60, 'n': 68}, 'P710_delay0': {'cf_goal': 0, 'collision': 60, 'n': 68}, 'P710_delay10': {'cf_goal': 1, 'collision': 51, 'n': 68}, 'P710_delay20': {'cf_goal': 7, 'collision': 28, 'n': 68}, 'P710_delay30': {'cf_goal': 14, 'collision': 1, 'n': 68}, 'P710_yoked': {'cf_goal': 3, 'collision': 1, 'n': 68}}, 'P711_vs_yoked_same_outcome': '68/68', 'P711_vs_yoked_identical_action_sequence': '68/68', 'P711_noalert_vs_P710_identical_action_sequence': '62/68', 'episodes_with_any_P711_crossing_brake': 68}
+    cf_goal P711 vs P710 3 0 0.0441 [0.0, 0.1029] 0.25 1.0
+    no_collision P711 vs P710 59 0 0.8676 [0.7794, 0.9412] 0.0 0.0
+    cf_goal P711_noalert vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P711_noalert vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_yoked vs P710 3 0 0.0441 [0.0, 0.1029] 0.25 1.0
+    no_collision P710_yoked vs P710 59 0 0.8676 [0.7794, 0.9412] 0.0 0.0
+    cf_goal P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_delay10 vs P710 1 0 0.0147 [0.0, 0.0441] 1.0 1.0
+    no_collision P710_delay10 vs P710 13 4 0.1324 [0.0147, 0.25] 0.04904 0.39232
+    cf_goal P710_delay20 vs P710 7 0 0.1029 [0.0441, 0.1765] 0.01562 0.14058
+    no_collision P710_delay20 vs P710 35 3 0.4706 [0.3382, 0.6029] 0.0 0.0
+    cf_goal P710_delay30 vs P710 14 0 0.2059 [0.1176, 0.3088] 0.00012 0.0012
+    no_collision P710_delay30 vs P710 59 0 0.8676 [0.7794, 0.9412] 0.0 0.0
+warehouse_forklift_cross|panel_retrospective {'rates': {'P710': {'cf_goal': 6, 'collision': 6, 'n': 12}, 'P711': {'cf_goal': 1, 'collision': 11, 'n': 12}, 'P711_noalert': {'cf_goal': 6, 'collision': 6, 'n': 12}, 'P710_delay0': {'cf_goal': 6, 'collision': 6, 'n': 12}, 'P710_delay10': {'cf_goal': 4, 'collision': 7, 'n': 12}, 'P710_delay20': {'cf_goal': 5, 'collision': 7, 'n': 12}, 'P710_delay30': {'cf_goal': 2, 'collision': 10, 'n': 12}, 'P710_yoked': {'cf_goal': 1, 'collision': 11, 'n': 12}}, 'P711_vs_yoked_same_outcome': '12/12', 'P711_vs_yoked_identical_action_sequence': '12/12', 'P711_noalert_vs_P710_identical_action_sequence': '10/12', 'episodes_with_any_P711_crossing_brake': 12}
+    cf_goal P711 vs P710 0 5 -0.4167 [-0.6667, -0.1667] 0.0625 0.875
+    no_collision P711 vs P710 0 5 -0.4167 [-0.6667, -0.1667] 0.0625 0.875
+    cf_goal P711_noalert vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P711_noalert vs P710 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_yoked vs P710 0 5 -0.4167 [-0.6667, -0.1667] 0.0625 0.875
+    no_collision P710_yoked vs P710 0 5 -0.4167 [-0.6667, -0.1667] 0.0625 0.875
+    cf_goal P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_delay10 vs P710 1 3 -0.1667 [-0.5, 0.1667] 0.625 1.0
+    no_collision P710_delay10 vs P710 2 3 -0.0833 [-0.4167, 0.25] 1.0 1.0
+    cf_goal P710_delay20 vs P710 2 3 -0.0833 [-0.4167, 0.25] 1.0 1.0
+    no_collision P710_delay20 vs P710 2 3 -0.0833 [-0.4167, 0.25] 1.0 1.0
+    cf_goal P710_delay30 vs P710 0 4 -0.3333 [-0.5833, -0.0833] 0.125 1.0
+    no_collision P710_delay30 vs P710 0 4 -0.3333 [-0.5833, -0.0833] 0.125 1.0
+warehouse_forklift_cross|fresh_diagnostic {'rates': {'P710': {'cf_goal': 37, 'collision': 60, 'n': 100}, 'P711': {'cf_goal': 30, 'collision': 68, 'n': 100}, 'P711_noalert': {'cf_goal': 36, 'collision': 61, 'n': 100}, 'P710_delay0': {'cf_goal': 37, 'collision': 60, 'n': 100}, 'P710_delay10': {'cf_goal': 24, 'collision': 73, 'n': 100}, 'P710_delay20': {'cf_goal': 25, 'collision': 71, 'n': 100}, 'P710_delay30': {'cf_goal': 10, 'collision': 83, 'n': 100}, 'P710_yoked': {'cf_goal': 30, 'collision': 68, 'n': 100}}, 'P711_vs_yoked_same_outcome': '100/100', 'P711_vs_yoked_identical_action_sequence': '98/100', 'P711_noalert_vs_P710_identical_action_sequence': '86/100', 'episodes_with_any_P711_crossing_brake': 98}
+    cf_goal P711 vs P710 16 23 -0.07 [-0.19, 0.05] 0.33678 1.0
+    no_collision P711 vs P710 16 24 -0.08 [-0.2, 0.04] 0.26819 1.0
+    cf_goal P711_noalert vs P710 1 2 -0.01 [-0.04, 0.02] 1.0 1.0
+    no_collision P711_noalert vs P710 1 2 -0.01 [-0.05, 0.02] 1.0 1.0
+    cf_goal P710_yoked vs P710 16 23 -0.07 [-0.19, 0.05] 0.33678 1.0
+    no_collision P710_yoked vs P710 16 24 -0.08 [-0.2, 0.05] 0.26819 1.0
+    cf_goal P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_delay10 vs P710 10 23 -0.13 [-0.24, -0.02] 0.03508 0.42096
+    no_collision P710_delay10 vs P710 10 23 -0.13 [-0.24, -0.02] 0.03508 0.42096
+    cf_goal P710_delay20 vs P710 13 25 -0.12 [-0.24, 0.0] 0.07295 0.7295
+    no_collision P710_delay20 vs P710 13 24 -0.11 [-0.23, 0.01] 0.09887 0.88983
+    cf_goal P710_delay30 vs P710 4 31 -0.27 [-0.37, -0.17] 0.0 0.0
+    no_collision P710_delay30 vs P710 7 30 -0.23 [-0.34, -0.12] 0.00019 0.00247
+warehouse_forklift_cross|pooled {'rates': {'P710': {'cf_goal': 43, 'collision': 66, 'n': 112}, 'P711': {'cf_goal': 31, 'collision': 79, 'n': 112}, 'P711_noalert': {'cf_goal': 42, 'collision': 67, 'n': 112}, 'P710_delay0': {'cf_goal': 43, 'collision': 66, 'n': 112}, 'P710_delay10': {'cf_goal': 28, 'collision': 80, 'n': 112}, 'P710_delay20': {'cf_goal': 30, 'collision': 78, 'n': 112}, 'P710_delay30': {'cf_goal': 12, 'collision': 93, 'n': 112}, 'P710_yoked': {'cf_goal': 31, 'collision': 79, 'n': 112}}, 'P711_vs_yoked_same_outcome': '112/112', 'P711_vs_yoked_identical_action_sequence': '110/112', 'P711_noalert_vs_P710_identical_action_sequence': '96/112', 'episodes_with_any_P711_crossing_brake': 110}
+    cf_goal P711 vs P710 16 28 -0.1071 [-0.2232, 0.0089] 0.09614 0.6599
+    no_collision P711 vs P710 16 29 -0.1161 [-0.2321, 0.0] 0.07245 0.6599
+    cf_goal P711_noalert vs P710 1 2 -0.0089 [-0.0446, 0.0179] 1.0 1.0
+    no_collision P711_noalert vs P710 1 2 -0.0089 [-0.0446, 0.0179] 1.0 1.0
+    cf_goal P710_yoked vs P710 16 28 -0.1071 [-0.2232, 0.0089] 0.09614 0.6599
+    no_collision P710_yoked vs P710 16 29 -0.1161 [-0.2321, 0.0] 0.07245 0.6599
+    cf_goal P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    no_collision P710_yoked vs P711 0 0 0.0 [0.0, 0.0] 1.0 1.0
+    cf_goal P710_delay10 vs P710 11 26 -0.1339 [-0.2321, -0.0268] 0.02007 0.24084
+    no_collision P710_delay10 vs P710 12 26 -0.125 [-0.2321, -0.0179] 0.03355 0.36905
+    cf_goal P710_delay20 vs P710 15 28 -0.1161 [-0.2232, -0.0089] 0.06599 0.6599
+    no_collision P710_delay20 vs P710 15 27 -0.1071 [-0.2232, 0.0089] 0.08843 0.6599
+    cf_goal P710_delay30 vs P710 4 35 -0.2768 [-0.375, -0.1786] 0.0 0.0
+    no_collision P710_delay30 vs P710 7 34 -0.2411 [-0.3393, -0.1429] 3e-05 0.00039
+all-fail D {'n': 18, 'by_scenario': {'corridor_pedestrian': 8, 'looming_post_64': 3, 'occluded_hazard': 6, 'warehouse_forklift_cross': 1}, 'modes': {'C': 8, 'A': 1, 'T': 9}} C {'n': 16, 'by_scenario': {'looming_post_64': 8, 'occluded_hazard': 8}, 'modes': {'T': 16}}

@@ -1,0 +1,377 @@
+{
+ "generated_at": "2026-12-16T16:36:53",
+ "generator": "VIGIL_NEURO_FINAL/r1_0_ledger.py",
+ "claims": [
+  {
+   "id": "phaseC_ap_bio_vs_mlp",
+   "plan_states": "AP 81.28% vs MLP 60.78%",
+   "source_value": {
+    "BioManeuverC_ap_2.4s": 0.8128,
+    "ConvManeuverMLP_ap_2.4s": 0.6078
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": null,
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/p712-phase-c/phase_c_train_report.json#/val_metrics",
+    "runs/p712-phase-c/PHASE_C_REPORT.md"
+   ],
+   "limits": [
+    "Offline only (3,018 validation rows, 2.4 s horizon). In closed loop the two models tied: BioManeuverC 35/56 goals, 5 collisions; ConvManeuverMLP 35/56, 5.",
+    "The comparison is against a feed-forward MLP, not a matched recurrent or rewired control."
+   ]
+  },
+  {
+   "id": "phaseC_brier_reduction",
+   "plan_states": "Prediction error reduction 38.5%",
+   "source_value": {
+    "BioManeuverC_brier": 0.1,
+    "ConvManeuverMLP_brier": 0.1626,
+    "relative_reduction": 0.385
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": "1 - Brier_bio / Brier_conv",
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/p712-phase-c/phase_c_train_report.json#/val_metrics"
+   ],
+   "limits": [
+    "This is the Brier score (probability calibration and accuracy), not a general prediction error."
+   ]
+  },
+  {
+   "id": "phaseD_best_bio_ap",
+   "plan_states": "Best advanced biological predictor AP 84.85%",
+   "source_value": {
+    "Cond_C_Bio_40_ap_2.4s": 0.8485,
+    "Cond_D_Bio_53_ap": 0.8213,
+    "Cond_D_Conv_53_ap": 0.6714
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": null,
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/p712-phase-d/phase_d_ablation_train.json#/offline_ablation_val_disjoint",
+    "runs/p712-phase-d/PHASE_D_REPORT.md"
+   ],
+   "limits": [
+    "Offline only. In closed loop Cond_C_Bio_40 reached 35/64 goals with 11 collisions, against P7.10's 33/64 and 13.",
+    "Phase E.1 later found a random 340-dimensional projection reaches 0.9944 AP on its recoverability task vs 0.9968 for the biological features (runs/p712-phase-e1/PHASE_E1_REPORT.md), so high AP alone does not show a biological advantage."
+   ]
+  },
+  {
+   "id": "phaseD_protected_hybrid_collisions",
+   "plan_states": "Protected hybrid collision reduction 69.23% vs P7.10",
+   "source_value": {
+    "P711_plus_Cond_D_Bio": {
+     "episodes": 64,
+     "goals": 38,
+     "collisions": 4,
+     "stalls": 0,
+     "paired_vs_p710": {
+      "gains": 7,
+      "losses": 2,
+      "ties": 55
+     },
+     "paired_vs_p711": {
+      "gains": 10,
+      "losses": 1,
+      "ties": 53
+     },
+     "paired_vs_cond_a_24": {
+      "gains": 6,
+      "losses": 3,
+      "ties": 55
+     },
+     "mean_action_changes_vs_p710": 28.81
+    },
+    "P710_sensor_only": {
+     "episodes": 64,
+     "goals": 33,
+     "collisions": 13,
+     "stalls": 0,
+     "paired_vs_p710": {
+      "gains": 0,
+      "losses": 0,
+      "ties": 64
+     },
+     "paired_vs_p711": {
+      "gains": 5,
+      "losses": 1,
+      "ties": 58
+     },
+     "paired_vs_cond_a_24": {
+      "gains": 1,
+      "losses": 3,
+      "ties": 60
+     },
+     "mean_action_changes_vs_p710": 0.0
+    },
+    "relative_reduction": 0.6923
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": "1 - collisions_hybrid / collisions_P710",
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/p712-phase-d/phase_d_confirm_eval.json#/summary"
+   ],
+   "limits": [
+    "One 64-episode development confirmation panel (seeds 883000..883063); 4 vs 13 collision episodes.",
+    "Goals 38/64 vs 33/64; paired vs P7.10: {'gains': 7, 'losses': 2, 'ties': 55}.",
+    "Not yet tested on a fresh held-out panel."
+   ]
+  },
+  {
+   "id": "e6_motion_transmission",
+   "plan_states": "Biological motion transmission 7.05x",
+   "source_value": {
+    "R_T4T5_RelayDN_vs_Mode3": 7.050473101837366,
+    "per_seed": [
+     7.3203,
+     4.5237,
+     10.5835
+    ]
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": null,
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/e6-relaydn-transmission-v1/results.json#/gate",
+    "runs/e6-relaydn-transmission-v1/REPORT.md"
+   ],
+   "limits": [
+    "Geometric mean over three initialisation seeds; per-seed 4.52x to 10.58x.",
+    "Measured on untrained (frozen-weight) networks: a gradient-transmission property, not decision performance.",
+    "E.7 Stage A found that after training, readout placement is not what separates motion-using networks (A - F = +0.015, CI includes 0)."
+   ]
+  },
+  {
+   "id": "e6_relaydn_latency",
+   "plan_states": "RelayDN computation latency 0.93-1.45 ms p95",
+   "source_value": {
+    "p95_ms_per_seed": [
+     1.449,
+     0.927,
+     1.283
+    ]
+   },
+   "agrees_with_plan": true,
+   "status": "verified from result file",
+   "derivation": null,
+   "reproduction": "timing re-measured in R1.0; see runs/r1-0-repro-v1/e6-relaydn-transmission/results.json",
+   "sources": [
+    "runs/e6-relaydn-transmission-v1/results.json#/runs/RelayDN__s*/runtime/wall_ms/p95"
+   ],
+   "limits": [
+    "Network forward step only, measured offline. RelayDN has not run inside the closed-loop controller, so this is not a sensor-to-action latency."
+   ]
+  },
+  {
+   "id": "e6_relaydn_size",
+   "plan_states": "RelayDN 3,303 neurons and 52,401 directed edges",
+   "source_value": {
+    "n_nodes": 3303,
+    "n_edges": 52401,
+    "n_readout": 731
+   },
+   "agrees_with_plan": true,
+   "status": "verified from result file",
+   "derivation": null,
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/e6-relaydn-transmission-v1/results.json#/runs/RelayDN__s71203"
+   ],
+   "limits": []
+  },
+  {
+   "id": "e7_motion_contribution",
+   "plan_states": "Causal motion contribution +25.6 percentage points",
+   "source_value": {
+    "estimate": 0.2559,
+    "ci95": [
+     0.1794,
+     0.3294
+    ],
+    "p_one_sided": 0.0001,
+    "per_seed": [
+     0.2059,
+     0.2353,
+     0.2794,
+     0.3235,
+     0.2353
+    ],
+    "n_pairs": 34,
+    "verdict": "HOLD"
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": null,
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/e7-stageA-v1/results.json#/P1_primary",
+    "runs/e7-stageA-v1/INTERPRETATION.md"
+   ],
+   "limits": [
+    "Not specific to anatomy: the degree-preserving rewired graph depends on motion more (+0.309) and the matched non-relay readout about as much (+0.235).",
+    "The 64-unit MLP and parameter-matched dense recurrent model reach the same accuracy and are better calibrated.",
+    "On unfiltered histories the motion benefit is 0.0417 (CI [-0.025, 0.1167]), not significant.",
+    "Preregistered verdict HOLD (looming gate L1 failed)."
+   ]
+  },
+  {
+   "id": "e7_looming_verdict",
+   "plan_states": "E.7 motion and looming acceptance status HOLD",
+   "source_value": {
+    "verdict": "HOLD",
+    "integrity": {
+     "complete": true,
+     "finite": true,
+     "inputs_unchanged": true,
+     "dev_eval_disjoint": true,
+     "pass": true
+    }
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": null,
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/e7-looming-v1/results.json",
+    "runs/e7-looming-v1/INTERPRETATION.md"
+   ],
+   "limits": [
+    "P2 (looming use not inferior to Mode 3) failed because motion and looming carry redundant information on this task; RelayDN with looming removed still solves it (0.975)."
+   ]
+  },
+  {
+   "id": "p710_heldout_static",
+   "plan_states": "Held-out static navigation 16/16, zero collisions",
+   "source_value": {
+    "chicane_holdout_collision_free_goals": "16/16",
+    "scenarios": [
+     "chicane_slalom"
+    ]
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": null,
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/p711-new-device/MotionConfirmedPlanner-cache-check.json (suite=holdout)",
+    "VIGIL_NEURO_FINAL/PROJECT_RECORD.md"
+   ],
+   "limits": [
+    "All 16 episodes are chicane_slalom. On the Dec 9 studio sweep (40 held-out seeds per scene, 80 ticks) the same controller's collision-free goal rate per scene was: chicane_slalom 40/40, corridor_pedestrian 3/40, night_mode 39/40, outdoor_pothole 34/40, warehouse_forklift_cross 33/40 (runs/studio-sweep-v1/p710_heldout.json)."
+   ]
+  },
+  {
+   "id": "compass_conflict_vs_gru",
+   "plan_states": "Heading-conflict error reduction 73.8% vs GRU",
+   "source_value": {
+    "odometry": {
+     "blackout": 19.883555697383123,
+     "reacquired": 24.90308199278565,
+     "conflict": 4.0702892618122775
+    },
+    "bayesian": {
+     "blackout": 25.11896454222365,
+     "reacquired": 4.447375170035324,
+     "conflict": 11.420234543529702
+    },
+    "connectome_ring": {
+     "blackout": 16.27243164223412,
+     "reacquired": 4.498077357013874,
+     "conflict": 5.777833875851237
+    },
+    "gru": {
+     "blackout": 14.31476378111855,
+     "reacquired": 2.8341434445306644,
+     "conflict": 22.059432099146868
+    }
+   },
+   "agrees_with_plan": true,
+   "status": "verified (derived)",
+   "derivation": "1 - conflict_error_connectome_ring / conflict_error_gru",
+   "reproduction": "not re-executed",
+   "sources": [
+    "runs/compass-benchmark/summary.json#/mean_abs_error_deg"
+   ],
+   "limits": [
+    "Conflict condition only. Plain odometry has lower conflict error (4.07 deg) than the connectome ring (5.78).",
+    "The GRU is better during blackout (14.31 vs 16.27) and after reacquisition (2.83 vs 4.50)."
+   ]
+  },
+  {
+   "id": "deadline_misses",
+   "plan_states": "Tested real-time control deadlines 0/1,760 misses",
+   "source_value": {
+    "P710_sensor_only": {
+     "missed": 0,
+     "ticks": 1760,
+     "worst_episode_p95_ms": 11.626
+    },
+    "P711_motion_confirmed": {
+     "missed": 0,
+     "ticks": 1760,
+     "worst_episode_p95_ms": 10.634
+    },
+    "BioManeuverC": {
+     "missed": 0,
+     "ticks": 1760,
+     "worst_episode_p95_ms": 15.984
+    }
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": null,
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/p712-phase-c/phase_c_1760_serial_timing.json",
+    "runs/p712-phase-d/phase_d_1760_serial_timing.json",
+    "runs/p711-new-device/MotionConfirmedPlanner-cache-check.json"
+   ],
+   "limits": [
+    "Applies to P7.10, P7.11 and the Phase C/D predictor controllers on one serial worker. RelayDN has never run in the closed-loop controller, so it has no deadline result.",
+    "Re-measured in R1.0 on AC power (Windows 'Best performance' mode): every controller 0/1,760 misses, with lower worst-episode p95 than originally reported (see runs/r1-0-repro-v1/comparison_p71x.json). Timing depends on the runtime and power state, so the R1.0 values are new measurements, not corrections."
+   ]
+  },
+  {
+   "id": "p711_known_contacts",
+   "plan_states": "P7.11 repaired four known collision cases",
+   "source_value": {
+    "episodes": 4,
+    "body_collisions": 0,
+    "collision_free_goals": 3,
+    "whisker_contacts": 2,
+    "seeds": [
+     74007,
+     75000,
+     78008,
+     78009
+    ]
+   },
+   "agrees_with_plan": true,
+   "status": "verified and reproduced",
+   "derivation": null,
+   "reproduction": "re-executed in R1.0: bit-identical",
+   "sources": [
+    "runs/p711-new-device/MotionConfirmedPlanner-cache-check.json (suite=known_contacts)",
+    "docs/development-status.md"
+   ],
+   "limits": [
+    "Four specific seeds (74007, 75000, 78008, 78009) that were known P7.10 failures; zero body collisions and 3/4 collision-free goals. These cases informed the design, so they are not a held-out test.",
+    "On the fresh Phase D panel P7.11 alone reached 29/64 goals with 11 collision episodes, fewer goals than P7.10 (33/64)."
+   ]
+  }
+ ],
+ "summary": {
+  "claims": 13,
+  "agree_with_plan": 13,
+  "reproduced_bit_identical": 11
+ }
+}

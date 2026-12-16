@@ -1,0 +1,237 @@
+{
+ "summary": {
+  "warehouse_forklift_cross|panel_retrospective|P710": {
+   "n": 12,
+   "goals": 6,
+   "collisions": 6,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|fresh_diagnostic|P710": {
+   "n": 100,
+   "goals": 37,
+   "collisions": 60,
+   "stalls": 1
+  },
+  "corridor_pedestrian|panel_retrospective|P710": {
+   "n": 8,
+   "goals": 0,
+   "collisions": 7,
+   "stalls": 0
+  },
+  "corridor_pedestrian|fresh_diagnostic|P710": {
+   "n": 60,
+   "goals": 0,
+   "collisions": 53,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|panel_retrospective|P711": {
+   "n": 12,
+   "goals": 1,
+   "collisions": 11,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|fresh_diagnostic|P711": {
+   "n": 100,
+   "goals": 30,
+   "collisions": 68,
+   "stalls": 2
+  },
+  "corridor_pedestrian|panel_retrospective|P711": {
+   "n": 8,
+   "goals": 0,
+   "collisions": 0,
+   "stalls": 0
+  },
+  "corridor_pedestrian|fresh_diagnostic|P711": {
+   "n": 60,
+   "goals": 3,
+   "collisions": 1,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|panel_retrospective|P711_noalert": {
+   "n": 12,
+   "goals": 6,
+   "collisions": 6,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|fresh_diagnostic|P711_noalert": {
+   "n": 100,
+   "goals": 36,
+   "collisions": 61,
+   "stalls": 1
+  },
+  "corridor_pedestrian|panel_retrospective|P711_noalert": {
+   "n": 8,
+   "goals": 0,
+   "collisions": 7,
+   "stalls": 0
+  },
+  "corridor_pedestrian|fresh_diagnostic|P711_noalert": {
+   "n": 60,
+   "goals": 0,
+   "collisions": 53,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|panel_retrospective|P710_delay0": {
+   "n": 12,
+   "goals": 6,
+   "collisions": 6,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|fresh_diagnostic|P710_delay0": {
+   "n": 100,
+   "goals": 37,
+   "collisions": 60,
+   "stalls": 1
+  },
+  "corridor_pedestrian|panel_retrospective|P710_delay0": {
+   "n": 8,
+   "goals": 0,
+   "collisions": 7,
+   "stalls": 0
+  },
+  "corridor_pedestrian|fresh_diagnostic|P710_delay0": {
+   "n": 60,
+   "goals": 0,
+   "collisions": 53,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|panel_retrospective|P710_delay10": {
+   "n": 12,
+   "goals": 4,
+   "collisions": 7,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|fresh_diagnostic|P710_delay10": {
+   "n": 100,
+   "goals": 24,
+   "collisions": 73,
+   "stalls": 2
+  },
+  "corridor_pedestrian|panel_retrospective|P710_delay10": {
+   "n": 8,
+   "goals": 0,
+   "collisions": 7,
+   "stalls": 0
+  },
+  "corridor_pedestrian|fresh_diagnostic|P710_delay10": {
+   "n": 60,
+   "goals": 1,
+   "collisions": 44,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|panel_retrospective|P710_delay20": {
+   "n": 12,
+   "goals": 5,
+   "collisions": 7,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|fresh_diagnostic|P710_delay20": {
+   "n": 100,
+   "goals": 25,
+   "collisions": 71,
+   "stalls": 3
+  },
+  "corridor_pedestrian|panel_retrospective|P710_delay20": {
+   "n": 8,
+   "goals": 0,
+   "collisions": 2,
+   "stalls": 0
+  },
+  "corridor_pedestrian|fresh_diagnostic|P710_delay20": {
+   "n": 60,
+   "goals": 7,
+   "collisions": 26,
+   "stalls": 1
+  },
+  "warehouse_forklift_cross|panel_retrospective|P710_delay30": {
+   "n": 12,
+   "goals": 2,
+   "collisions": 10,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|fresh_diagnostic|P710_delay30": {
+   "n": 100,
+   "goals": 10,
+   "collisions": 83,
+   "stalls": 5
+  },
+  "corridor_pedestrian|panel_retrospective|P710_delay30": {
+   "n": 8,
+   "goals": 2,
+   "collisions": 0,
+   "stalls": 0
+  },
+  "corridor_pedestrian|fresh_diagnostic|P710_delay30": {
+   "n": 60,
+   "goals": 12,
+   "collisions": 1,
+   "stalls": 3
+  },
+  "warehouse_forklift_cross|panel_retrospective|P710_yoked": {
+   "n": 12,
+   "goals": 1,
+   "collisions": 11,
+   "stalls": 0
+  },
+  "warehouse_forklift_cross|fresh_diagnostic|P710_yoked": {
+   "n": 100,
+   "goals": 30,
+   "collisions": 68,
+   "stalls": 2
+  },
+  "corridor_pedestrian|panel_retrospective|P710_yoked": {
+   "n": 8,
+   "goals": 0,
+   "collisions": 0,
+   "stalls": 0
+  },
+  "corridor_pedestrian|fresh_diagnostic|P710_yoked": {
+   "n": 60,
+   "goals": 3,
+   "collisions": 1,
+   "stalls": 0
+  }
+ },
+ "sham_identity_mismatches": [],
+ "episodes": 1440,
+ "elapsed_s": 207.7,
+ "seed_blocks": [
+  {
+   "scenario": "warehouse_forklift_cross",
+   "seeds": [
+    883000,
+    883011
+   ],
+   "n": 12,
+   "block": "panel_retrospective"
+  },
+  {
+   "scenario": "warehouse_forklift_cross",
+   "seeds": [
+    960000,
+    960099
+   ],
+   "n": 100,
+   "block": "fresh_diagnostic"
+  },
+  {
+   "scenario": "corridor_pedestrian",
+   "seeds": [
+    883012,
+    883019
+   ],
+   "n": 8,
+   "block": "panel_retrospective"
+  },
+  {
+   "scenario": "corridor_pedestrian",
+   "seeds": [
+    960100,
+    960159
+   ],
+   "n": 60,
+   "block": "fresh_diagnostic"
+  }
+ ]
+}

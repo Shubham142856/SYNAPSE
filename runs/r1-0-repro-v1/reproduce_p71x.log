@@ -1,0 +1,13 @@
+﻿[R1.0b] 2026-12-16T16:10:23 start phaseC_confirm
+[R1.0b] 2026-12-16T16:11:19 end phaseC_confirm exit=0 56s
+[R1.0b] 2026-12-16T16:11:19 start phaseD_confirm
+[R1.0b] 2026-12-16T16:13:06 end phaseD_confirm exit=0 107s
+[R1.0b] 2026-12-16T16:13:06 start phaseC_train
+[R1.0b] 2026-12-16T16:19:26 end phaseC_train exit=0 380s
+[R1.0b] 2026-12-16T16:19:26 start phaseD_train
+[R1.0b] 2026-12-16T16:33:00 end phaseD_train exit=0 814s
+[R1.0b] 2026-12-16T16:33:00 start p711_fresh_check
+[R1.0b] 2026-12-16T16:33:11 end p711_fresh_check exit=0 12s
+[R1.0b] 2026-12-16T16:33:11 start p710_reference_deadlines
+[R1.0b] 2026-12-16T16:33:25 end p710_reference_deadlines exit=0 14s
+[R1.0b] 2026-12-16T16:33:25 start phaseC_timing
