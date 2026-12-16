@@ -1,0 +1,152 @@
+[
+ {
+  "id": "D01_seed5000",
+  "scenario": "D01",
+  "frames": 145,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.178,
+  "t_end_s": 7.2
+ },
+ {
+  "id": "D02_seed5000",
+  "scenario": "D02",
+  "frames": 197,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.156,
+  "t_end_s": 9.8
+ },
+ {
+  "id": "D03_seed5000",
+  "scenario": "D03",
+  "frames": 353,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.3,
+  "t_end_s": 17.6
+ },
+ {
+  "id": "D04_seed5000",
+  "scenario": "D04",
+  "frames": 190,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.126,
+  "t_end_s": 9.45
+ },
+ {
+  "id": "D05_seed5000",
+  "scenario": "D05",
+  "frames": 179,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.121,
+  "t_end_s": 8.9
+ },
+ {
+  "id": "D06_seed5000",
+  "scenario": "D06",
+  "frames": 340,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.3,
+  "t_end_s": 16.95
+ },
+ {
+  "id": "D07_seed5000",
+  "scenario": "D07",
+  "frames": 234,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.171,
+  "t_end_s": 11.65
+ },
+ {
+  "id": "D08_seed5000",
+  "scenario": "D08",
+  "frames": 171,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.139,
+  "t_end_s": 8.5
+ },
+ {
+  "id": "D09_seed5000",
+  "scenario": "D09",
+  "frames": 235,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.189,
+  "t_end_s": 11.7
+ },
+ {
+  "id": "D10_seed5000",
+  "scenario": "D10",
+  "frames": 228,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.128,
+  "t_end_s": 11.35
+ },
+ {
+  "id": "D11_seed5000",
+  "scenario": "D11",
+  "frames": 178,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.186,
+  "t_end_s": 8.85
+ },
+ {
+  "id": "D12_seed5000",
+  "scenario": "D12",
+  "frames": 155,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.753,
+  "t_end_s": 7.7
+ },
+ {
+  "id": "D13_seed5000",
+  "scenario": "D13",
+  "frames": 267,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.121,
+  "t_end_s": 13.3
+ },
+ {
+  "id": "D14_seed5000",
+  "scenario": "D14",
+  "frames": 307,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.496,
+  "t_end_s": 15.3
+ },
+ {
+  "id": "D15_seed5000",
+  "scenario": "D15",
+  "frames": 239,
+  "passed": true,
+  "goal": true,
+  "contacts": 0,
+  "min_clearance_m": 0.156,
+  "t_end_s": 11.9
+ }
+]

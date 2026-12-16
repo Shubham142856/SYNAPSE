@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """VIGIL Rover X studio backend implementing docs/BACKEND_INTEGRATION_CONTRACT.md (CONTRACT_VERSION 1.0.0).
 
   HTTP  http://127.0.0.1:8765/api/v1/{health,capabilities,scenes,commands}
@@ -45,6 +45,8 @@ from closed_loop_benchmark import build_scenario  # noqa: E402
 from evaluation_metrics_v2 import SCENARIO_SPECS  # noqa: E402
 from p69_targeted_dataset import UNTOUCHED_WORLD_FAMILIES, build_p69_world  # noqa: E402
 from t4_t5_vision import DualPathwayT4T5Vision  # noqa: E402
+from demo_controller.scenarios import BY_ID as DEMO, SCENARIOS as DEMO_LIST, SCENARIO_VERSION  # noqa: E402
+from demo_controller.world import DemoEnv  # noqa: E402
 
 CONTRACT_VERSION = "1.0.0"
 WEIGHTS = ROOT / "runs" / "p700-threat-loop" / "gpu" / "p700_weights.npz"
@@ -55,23 +57,32 @@ SCENES: Dict[str, dict] = {
     "night_mode": {"display": "Night Mode (RealWorldEnv)", "env_mode": "real_world", "seed": 75300},
     "chicane_slalom": {"display": "Chicane Slalom (held-out family)", "env_mode": "untouched", "seed": 77003},
 }
+# Demonstration scenes D01..D15 (curated, deterministic; verified 450/450 on seeds 7000..7029, runs/demo-v1)
+DEMO_SCENES = {s["id"]: {"display": f"{s['id']} Â· {s['title']} [DEMO]", "env_mode": "demo", "seed": 7000} for s in DEMO_LIST}
+SCENES = {**DEMO_SCENES, **SCENES}
 CONTROLLERS = [
-    {"id": "p710_baseline", "label": "P7.10 Frozen Operational Baseline (sensor-only lattice)", "validation_status": "frozen_validated",
-     "uses_biological_network": False, "available": WEIGHTS.exists(),
+    {"id": "demo_executive", "label": "[DEMO] VIGIL Deterministic Executive (simulator-state-assisted)", "validation_status": "diagnostic_only",
+     "operating_mode": "demonstration", "uses_biological_network": False, "available": True,
+     "notes": "DEMONSTRATION MODE. A* route + pure pursuit + swept-footprint prediction + maneuver library + finite-state executive. "
+              "Uses the curated scene map, scripted actor trajectories and simulator rover pose (privileged); camera health from real "
+              "onboard frames. Not learned, not a sensor-only result, never part of research benchmarks. Only on D01..D15."},
+    {"id": "p710_baseline", "label": "[AUTONOMOUS] P7.10 Frozen Operational Baseline (sensor-only lattice)", "validation_status": "frozen_validated",
+     "operating_mode": "autonomous", "uses_biological_network": False, "available": WEIGHTS.exists(),
      "notes": "p710_matched_eval.run_matched_episode(mode='lattice_sensor_only'), run unmodified; 80-tick (4 s) episodes as in the frozen matched evaluation."},
-    {"id": "manual", "label": "Manual teleoperation", "validation_status": "diagnostic_only", "uses_biological_network": False,
+    {"id": "manual", "label": "Manual teleoperation", "validation_status": "diagnostic_only", "operating_mode": "manual", "uses_biological_network": False,
      "available": True, "notes": "Actions from the client; RealWorldEnv whisker safety brake still applies."},
-    {"id": "oracle_dodge_demo", "label": "Oracle Dodge DEMO (hardcoded, uses sim ground truth)", "validation_status": "diagnostic_only",
+    {"id": "oracle_dodge_demo", "label": "[DEMO] Oracle Dodge (hardcoded, uses sim ground truth)", "validation_status": "diagnostic_only", "operating_mode": "demonstration",
      "uses_biological_network": False, "available": True,
      "notes": "User-authorized hardcoded demo, NOT deployable: steers hand-designed side-lane waypoints using the simulator's "
               "ground-truth rover pose and waits for the scripted pedestrian by tick count. Never reads actor positions. "
               "Held-out 40 seeds @80 ticks: corridor 39/40, night 39/40, pothole 35/40, warehouse 35/40, 0 contacts. "
               "Not available for chicane_slalom (use P7.10: 40/40). P7.10 remains the frozen baseline."},
-    {"id": "malecns_v2_relaydn", "label": "MaleCNS RelayDN (E.7)", "validation_status": "diagnostic_only", "uses_biological_network": True,
+    {"id": "malecns_v2_relaydn", "label": "[RESEARCH] MaleCNS RelayDN (E.7)", "validation_status": "diagnostic_only", "operating_mode": "research", "uses_biological_network": True,
      "available": False, "notes": "Not promoted: E.7 Stage A and looming test are HOLD. Offline research only."},
 ]
 # Reset without an explicit seed cycles through development seeds base+0..base+39 (sealed 871072..871095 never used).
 DEV_SEED_SPAN = 40
+REPLAY_DIR = ROOT / "runs" / "demo-v1" / "replays"
 # 80 ticks (4 s) = the canonical frozen protocol: p710_matched_eval --max-steps default and p710_studio.py.
 # (120 is only used by the generalization / contact-replay stress runs.) Override with --max-steps.
 MAX_STEPS = 80
@@ -111,6 +122,15 @@ def _statics(sim) -> list:
     return out
 
 
+def _goal(scene_id: str):
+    """(goal_x, goal_y, tol, semantics): demo scenes use a goal point, frozen benchmark scenes the SCENARIO_SPECS goal line."""
+    if scene_id in DEMO:
+        gx, gy = DEMO[scene_id]["goal"]
+        return gx, gy, 0.15, "goal point: goal_reached when the rover centre is within goal_tol_m of goal_pb"
+    gx = SCENARIO_SPECS.get(scene_id, {"goal_x": 0.6})["goal_x"]
+    return gx, 0.0, 0.0, "goal line: goal_reached when rover x >= goal_pb[0] (SCENARIO_SPECS)"
+
+
 def _r(v, n=4):
     return None if v is None else round(float(v), n)
 
@@ -123,9 +143,9 @@ class Session:
         self.speed = speed
         self.session_id = f"vigil-pybullet-{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:4]}"
         self.git_commit = _git_commit()
-        self.scene_id = "warehouse_forklift_cross"
+        self.scene_id = "D01"
         self.seed = SCENES[self.scene_id]["seed"]
-        self.controller_id = "p710_baseline"
+        self.controller_id = "demo_executive"
         self.control_mode = "autonomous"
         self.status = "idle"
         self.tick = 0
@@ -183,6 +203,8 @@ class Session:
             self.status = "running"
         if self.control_mode == "manual":
             target = self._run_manual
+        elif self.controller_id == "demo_executive":
+            target = self._run_demo
         elif self.controller_id == "oracle_dodge_demo":
             target = self._run_oracle
         else:
@@ -209,6 +231,8 @@ class Session:
 
     # ---------------- world building ----------------
     def _build_world(self, scenario: str, seed: int):
+        if SCENES.get(scenario, {}).get("env_mode") == "demo":
+            return DemoEnv(DEMO[scenario], seed)
         if scenario in UNTOUCHED_WORLD_FAMILIES:
             return build_p69_world(scenario, seed)
         return build_scenario(scenario, seed, env_mode=SCENES[scenario]["env_mode"])
@@ -245,6 +269,47 @@ class Session:
         if self.last_frame is not None:
             self.publish({**self.last_frame, "status": self.status, "server_timestamp_ms": int(time.time() * 1000),
                           "action_reason": f"episode_end:goal={rec['collision_free_goal_completion']}"})
+
+    def _run_demo(self) -> dict:
+        from demo_controller.executive import DemoExecutive
+        cfg = DEMO[self.scene_id]
+        ex = DemoExecutive(cfg)
+        with self._factory()(self.scene_id, self.seed) as sim:
+            obs = sim.observe()
+            for _ in range(int((cfg.get("max_t", 30.0) + 1.0) * 20)):
+                obs = sim.step(ex.act(sim, obs))
+                if ex.done:
+                    break
+            ev = sim.evaluator()
+        col = int(ev["body_contact_events"])
+        goal = "GOAL_REACHED" in ex.states_visited
+        self.status = "collided" if col else "completed"
+        if self.last_frame is not None:
+            self.publish({**self.last_frame, "status": self.status, "server_timestamp_ms": int(time.time() * 1000),
+                          "action_reason": f"episode_end: {'GOAL_REACHED' if goal else 'FAILED'}, contacts={col} (demonstration mode)"})
+        return {"goal": goal, "contacts": col}
+
+    def run_tour(self, pause_s: float = 2.0) -> None:
+        """Automatic demonstration sequence D01..D15 with the deterministic executive (stops on any stop/reset/start)."""
+        def tour():
+            for s in DEMO_LIST:
+                if self.stop_flag:
+                    return
+                self.scene_id, self.seed, self.controller_id, self.control_mode = s["id"], SCENES[s["id"]]["seed"], "demo_executive", "autonomous"
+                self.preview()
+                with self.lock:
+                    self.status, self.tick = "running", 0
+                self._run_demo()
+                t_end = time.time() + pause_s
+                while time.time() < t_end:
+                    if self.stop_flag:
+                        return
+                    time.sleep(0.1)
+        self.stop()
+        with self.lock:
+            self.stop_flag, self.paused, self.step_budget = False, False, 0
+        self.thread = threading.Thread(target=self._guard, args=(tour,), daemon=True)
+        self.thread.start()
 
     def _run_oracle(self) -> None:
         from studio_backend.oracle_dodge import OracleDodge, default_params
@@ -309,9 +374,13 @@ class TapSim:
         self._sess.gate()
         t0 = time.perf_counter()
         obs = self._inner.step(action)
+        tel = getattr(action, "telemetry", None)
+        if tel is not None:  # demo executive command: report its true (v, w), state and candidates
+            tel = {**tel, "reason": f"{action.state}: {action.reason} [v={action.v:.2f} m/s, w={action.w:.2f} rad/s]"}
+            action = action.label
         phys_ms = (time.perf_counter() - t0) * 1000.0
         self._sess.tick += 1
-        self._emit(action, obs, ctrl_ms if self._sess.control_mode == "autonomous" else None, phys_ms, t0)
+        self._emit(action, obs, ctrl_ms if self._sess.control_mode == "autonomous" else None, phys_ms, t0, tel)
         wait = (1.0 / 20.0) / max(self._sess.speed, 1e-3) - (time.perf_counter() - t0)
         if wait > 0:
             time.sleep(wait)
@@ -320,6 +389,8 @@ class TapSim:
 
     # ---------------- contract payloads ----------------
     def _entity_kind(self, obj) -> str:
+        if getattr(obj, "kind", None) in ("pedestrian", "cart", "forklift"):
+            return obj.kind
         n = type(obj).__name__.lower()
         return "pedestrian" if "pedestrian" in n else ("forklift" if "fork" in n else "cart")
 
@@ -349,22 +420,31 @@ class TapSim:
             pos, q = pb.getBasePositionAndOrientation(bid, physicsClientId=c)
             shp = pb.getCollisionShapeData(bid, -1, physicsClientId=c)
             geom = {"shape": "box", "half_extents_m": [_r(float(v) / 2) for v in shp[0][3]]} if shp and shp[0][2] == pb.GEOM_BOX else {"shape": "cylinder"}
-            ms = None
-            if hasattr(o, "axis"):
+            ms = getattr(o, "motion_spec", None)
+            if getattr(o, "geometry", None):
+                geom = dict(o.geometry)
+            if ms is not None:
+                pass
+            elif hasattr(o, "axis"):
                 ms = {"kind": "linear_patrol", "axis": o.axis, "speed_m_s": _r(o.speed), "span_m": _r((o._max - o._min) / 2),
                       "direction": 1 if o.dir > 0 else -1}
             elif hasattr(o, "r"):
                 ms = {"kind": "lemniscate", "speed_m_s": _r(getattr(o, "speed", None)), "span_m": _r(o.r)}
             ents.append({"entity_id": f"actor_{i}", "kind": self._entity_kind(o), "label": type(o).__name__, "navigation_relevant": True,
                          "position_pb": [_r(v) for v in pos], "quaternion_pb": [_r(v, 6) for v in q], "geometry": geom, "motion_spec": ms})
-        goal_x = SCENARIO_SPECS.get(self._sess.scene_id, {"goal_x": 0.6})["goal_x"]
+        gx, gy, gtol, gsem = _goal(self._sess.scene_id)
+        demo = DEMO.get(self._sess.scene_id)
         return {"type": "environment_manifest", "scene_id": self._sess.scene_id, "display_name": SCENES[self._sess.scene_id]["display"],
-                "arena_bounds_pb": {"x_min": -0.5, "x_max": 3.0, "y_min": -1.5, "y_max": 1.5}, "terrain_bump_std_m": None,
-                "friction_mu": None, "ambient_lux": _r(getattr(sim, "_base_lux", None), 1), "goal_pb": [goal_x, 0.0],
-                "goal_tol_m": 0.0, "goal_semantics": "goal line: goal_reached when rover x >= goal_pb[0] (SCENARIO_SPECS)",
+                "arena_bounds_pb": ({"x_min": -1.2, "x_max": 4.2, "y_min": -2.0, "y_max": 2.0} if demo else {"x_min": -0.5, "x_max": 3.0, "y_min": -1.5, "y_max": 1.5}), "terrain_bump_std_m": None,
+                "friction_mu": None, "ambient_lux": _r(getattr(sim, "_base_lux", None), 1), "goal_pb": [gx, gy],
+                "goal_tol_m": gtol, "goal_semantics": gsem,
+                "operating_mode": "demonstration" if demo else "research_benchmark",
+                "demo": None if demo is None else {"id": demo["id"], "title": demo["title"], "capability": demo["capability"],
+                                                   "mechanism": demo["mechanism"], "scenario_version": SCENARIO_VERSION,
+                                                   "control_note": "simulator-state-assisted demonstration control"},
                 "entities": ents}
 
-    def _emit(self, action: str, obs: dict, ctrl_ms, phys_ms, t0) -> None:
+    def _emit(self, action: str, obs: dict, ctrl_ms, phys_ms, t0, tel: Optional[dict] = None) -> None:
         sim, c, sess = self._inner, self._inner.client, self._sess
         (x, y, z), yaw = sim.pose()
         lin, ang = pb.getBaseVelocity(sim.rover, physicsClientId=c)
@@ -394,7 +474,9 @@ class TapSim:
             ents.append({"entity_id": f"actor_{i}", "kind": self._entity_kind(o), "position_pb": [_r(v) for v in pos],
                          "quaternion_pb": [_r(v, 6) for v in q], "linear_velocity_pb": [_r(v) for v in vel], "angular_velocity_pb": [0.0, 0.0, 0.0],
                          "gait_phase_rad": _r(getattr(o, "t", None) * getattr(o, "speed", 0.0)) if hasattr(o, "t") else None})
-        goal_x = SCENARIO_SPECS.get(sess.scene_id, {"goal_x": 0.6})["goal_x"]
+        gx, gy, gtol, _ = _goal(sess.scene_id)
+        gdist = math.hypot(gx - x, gy - y) if gtol > 0 else max(0.0, gx - x)
+        greached = gdist <= gtol if gtol > 0 else bool(x >= gx)
         vo = self._neural
         health = "healthy" if obs.get("frame_valid") and (obs.get("frame_age_s") or 0.0) <= 0.15 else ("delayed" if obs.get("frame_valid") else "unavailable")
         total = None if ctrl_ms is None or phys_ms is None else ctrl_ms + phys_ms
@@ -405,8 +487,8 @@ class TapSim:
             "rover": {"entity_id": "rover_0", "kind": "rover", "position_pb": [_r(x), _r(y), _r(z)], "quaternion_pb": _quat_from_yaw(yaw),
                       "linear_velocity_pb": [_r(v) for v in lin], "angular_velocity_pb": [_r(v) for v in ang],
                       "wheel_angles_rad": None, "joint_angles_rad": None, "gait_phase_rad": None},
-            "goal_pb": [goal_x, 0.0], "goal_distance_m": _r(max(0.0, goal_x - x)), "goal_reached": bool(x >= goal_x),
-            "action_command": action, "action_reason": None, "body_contact_active": bool(ev["body_contact"]),
+            "goal_pb": [gx, gy], "goal_distance_m": _r(gdist), "goal_reached": bool(greached),
+            "action_command": action, "action_reason": tel["reason"] if tel else None, "executive_state": tel["executive_state"] if tel else None, "body_contact_active": bool(ev["body_contact"]),
             "total_contact_events": int(ev["body_contact_events"]), "recent_collisions": self._collisions[-5:], "entities": ents,
             "observation": {"frame_index": None if cap is None else int(round(cap * 10)), "capture_s": _r(cap, 3),
                             "delivery_s": _r(obs.get("delivery_s"), 3), "frame_valid": bool(obs.get("frame_valid")),
@@ -415,14 +497,15 @@ class TapSim:
                             "whisker_right": bool(obs.get("whisker_right")), "brightness": _r(obs.get("brightness")), "contrast": _r(obs.get("contrast")),
                             "imu_gyro_z_rad_s": _r(obs.get("imu_gyro_z")), "imu_gyro_y_rad_s": _r(obs.get("imu_gyro_y")),
                             "imu_accel_x_m_s2": _r(obs.get("imu_accel_x")), "encoder_speed_m_s": _r(obs.get("encoder_speed_m_s"))},
-            "occupancy": None, "predicted_trajectories": None,
+            "occupancy": None, "predicted_trajectories": (tel or {}).get("candidates") or None,
             "neural": None if vo is None else {
                 "model_id": "observer:DualPathwayT4T5Vision", "validation_status": "diagnostic_only",
                 "t4_t5_spatial_13": [_r(v) for v in vo.get("spatial_bio_13", [])] or None, "lc4_raw_looming": _r(vo.get("raw_lc4")),
                 "lplc2_residual_looming": _r(vo.get("residual_lplc2")), "cx_heading_rad": None, "cx_heading_uncertainty_rad": None,
                 "predictive_belief_threat": None, "ipm_clearance_m": None, "ipm_reliable": None, "safety_arbitrator_override": None,
                 "safety_reason": None, "malecns_summary": None,
-                "note": "computed by a separate observer instance from the same 128x96 onboard frames; not the controller's internal state"},
+                "note": ("SHADOW MODE: " if sess.controller_id != "p710_baseline" else "") + "real T4/T5 + LC4/LPLC2 observer computed from the same "
+                        "128x96 onboard frames; it does not drive this controller's decisions"},
             "timing": {"physics_step_ms": _r(phys_ms, 3), "camera_render_ms": _r(cam_ms, 3), "neural_inference_ms": None,
                        "planner_ms": _r(ctrl_ms, 3), "total_control_loop_ms": _r(total, 3), "deadline_budget_ms": 50.0,
                        "deadline_missed": None if total is None else bool(total > 50.0)},
@@ -450,7 +533,7 @@ def capabilities() -> dict:
     return {"contract_version": CONTRACT_VERSION, "pybullet_live": True, "gpu_cuda_available": gpu, "supported_scenes": list(SCENES),
             "supported_controllers": CONTROLLERS, "supports_manual_control": True, "supports_goal_reposition": False,
             "supports_obstacle_spawn": False, "supports_dynamic_config": False, "supports_occupancy_grid": False,
-            "supports_predicted_trajectories": False, "supports_neural_telemetry": True, "supports_malecns_activations": False,
+            "supports_predicted_trajectories": True, "supports_neural_telemetry": True, "supports_malecns_activations": False,
             "max_camera_fps": 10}
 
 
@@ -485,6 +568,8 @@ def create_app(speed: float = 1.0) -> FastAPI:
         def ack(msg=None):
             return {"type": "command_ack", "request_id": rid, "command": cmd, "ok": True, "tick": sess.tick, **({"message": msg} if msg else {})}
         if cmd == "start":
+            if sess.controller_id == "demo_executive" and sess.scene_id not in DEMO:
+                return err("CONTROLLER_UNAVAILABLE", "demo executive runs only on demonstration scenes D01..D15")
             if sess.controller_id == "oracle_dodge_demo" and sess.control_mode != "manual":
                 from studio_backend.oracle_dodge import default_params
                 if sess.scene_id not in SCENARIO_SPECS or default_params(sess.scene_id) is None:
@@ -560,8 +645,31 @@ def create_app(speed: float = 1.0) -> FastAPI:
 
     @app.get("/api/v1/scenes")
     def scenes():
-        return [{"scene_id": k, "display_name": v["display"], "default_seed": v["seed"],
-                 "goal_x": SCENARIO_SPECS.get(k, {}).get("goal_x")} for k, v in SCENES.items()]
+        out = []
+        for k, v in SCENES.items():
+            gx, gy, tol, sem = _goal(k)
+            d = DEMO.get(k)
+            out.append({"scene_id": k, "display_name": v["display"], "default_seed": v["seed"], "goal_pb": [gx, gy], "goal_tol_m": tol,
+                        "operating_mode": "demonstration" if d else "research_benchmark",
+                        "capability": d["capability"] if d else None, "mechanism": d["mechanism"] if d else None})
+        return out
+
+    @app.post("/api/v1/demo/tour")
+    def demo_tour():
+        sess.run_tour()
+        return {"ok": True, "message": "automatic demonstration sequence D01..D15 started (send stop/reset/start to end)"}
+
+    @app.get("/api/v1/replays")
+    def replays():
+        idx = REPLAY_DIR / "index.json"
+        return json.loads(idx.read_text()) if idx.exists() else []
+
+    @app.get("/api/v1/replays/{rid}")
+    def replay(rid: str):
+        f = REPLAY_DIR / f"{rid}.json"
+        if not rid.replace("_", "").isalnum() or not f.exists():
+            return {"ok": False, "error": "unknown replay id"}
+        return json.loads(f.read_text())
 
     @app.post("/api/v1/commands")
     def commands(req: Dict[str, Any]):
@@ -620,3 +728,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+

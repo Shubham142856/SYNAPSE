@@ -70,6 +70,39 @@ class TestOracleDemo(unittest.TestCase):
         self.assertFalse(any(871072 <= s <= 871095 for s in seeds))
 
 
+class TestDemoIntegration(unittest.TestCase):
+    def test_d03_through_studio(self):
+        sess = srv.Session(speed=1e6)
+        sess.scene_id, sess.seed, sess.controller_id = "D03", 7000, "demo_executive"
+        frames = []
+        sess.publish = lambda m: frames.append(m)  # noqa: E731
+        res = sess._run_demo()
+        self.assertTrue(res["goal"])
+        self.assertEqual(res["contacts"], 0)
+        man = next(m for m in frames if m["type"] == "environment_manifest")
+        self.assertEqual(man["operating_mode"], "demonstration")
+        self.assertEqual(man["goal_pb"], [2.8, 0.0])
+        tel = [m for m in frames if m["type"] == "telemetry_frame"]
+        states = {f.get("executive_state") for f in tel}
+        self.assertIn("ACTIVE_ESCAPE", states)
+        esc = next(f for f in tel if f.get("executive_state") == "ACTIVE_ESCAPE")
+        self.assertTrue(any(c["selected"] for c in esc["predicted_trajectories"]))
+        self.assertIn("v=", esc["action_reason"])
+        self.assertTrue(tel[-1]["goal_reached"])
+
+    def test_controller_scene_gating(self):
+        from fastapi.testclient import TestClient
+        app = srv.create_app(speed=50.0)
+        with TestClient(app) as client:
+            r = client.post("/api/v1/commands", json={"type": "command", "request_id": "a", "payload": {"command": "select_scene", "scene_id": "corridor_pedestrian"}})
+            self.assertTrue(r.json()["ok"])
+            r = client.post("/api/v1/commands", json={"type": "command", "request_id": "b", "payload": {"command": "start"}})
+            self.assertEqual(r.json()["code"], "CONTROLLER_UNAVAILABLE")  # demo executive is demo-scenes only
+            sc = client.get("/api/v1/scenes").json()
+            self.assertEqual(sum(s["operating_mode"] == "demonstration" for s in sc), 15)
+            app.state.sess.stop()
+
+
 class TestWebSocket(unittest.TestCase):
     def test_handshake_and_commands(self):
         from fastapi.testclient import TestClient
