@@ -12,32 +12,32 @@ const CHANNELS = [
     key: 't4t5' as const,
     title: 'T4/T5',
     subtitle: '(Motion)',
-    stroke: '#22d3ee',
-    fill: 'rgba(34, 211, 238, 0.14)',
-    textClass: 'text-cyan-300',
+    stroke: '#60A5FA',
+    fill: 'rgba(96, 165, 250, 0.14)',
+    textClass: 'text-[#8EC0FA]',
   },
   {
     key: 'looming' as const,
     title: 'LC4/LPLC2',
     subtitle: '(Looming)',
-    stroke: '#f59e0b',
-    fill: 'rgba(245, 158, 11, 0.14)',
-    textClass: 'text-amber-300',
+    stroke: '#E5A93C',
+    fill: 'rgba(229, 169, 60, 0.14)',
+    textClass: 'text-[#F0BF65]',
   },
   {
     key: 'cxHeading' as const,
     title: 'CX',
     subtitle: '(Heading)',
-    stroke: '#a78bfa',
-    fill: 'rgba(167, 139, 250, 0.14)',
-    textClass: 'text-violet-300',
+    stroke: '#94A3B8',
+    fill: 'rgba(148, 163, 184, 0.12)',
+    textClass: 'text-zinc-300',
   },
   {
     key: 'dnReadout' as const,
     title: 'DN',
     subtitle: '(Readout)',
-    stroke: '#f43f5e',
-    fill: 'rgba(244, 63, 94, 0.14)',
+    stroke: '#F87171',
+    fill: 'rgba(248, 113, 113, 0.14)',
     textClass: 'text-rose-400',
   },
 ];
@@ -74,14 +74,14 @@ export const NeuralActivityPanel: React.FC<NeuralActivityPanelProps> = ({
   };
 
   return (
-    <div className="flex h-full flex-col border border-slate-800/90 bg-[#0b1018] p-2.5">
+    <div className="flex h-full flex-col rounded-lg border border-white/[0.08] bg-[#101624]/85 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.35)]">
       <div className="mb-2 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-200">
-          <Activity className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-100">
+          <Activity className="h-3.5 w-3.5 text-sky-400 shrink-0" />
           <span>Circuit Activity</span>
           <span className="font-normal text-slate-400">(Real-Time)</span>
         </div>
-        <span className="font-mono-tabular text-[10px] text-slate-500">
+        <span className="font-mono-tabular text-[10px] text-slate-400">
           4-Circuit Drosophila Readout
         </span>
       </div>
@@ -93,7 +93,7 @@ export const NeuralActivityPanel: React.FC<NeuralActivityPanelProps> = ({
           return (
             <div
               key={ch.key}
-              className="flex flex-col justify-between border border-slate-800/80 bg-[#080c13] p-1.5 min-w-0"
+              className="flex flex-col justify-between rounded-md border border-white/[0.07] bg-[#080C16]/90 p-1.5 min-w-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
             >
               <div className="flex items-baseline justify-between gap-1">
                 <div className="truncate leading-tight">
@@ -102,7 +102,7 @@ export const NeuralActivityPanel: React.FC<NeuralActivityPanelProps> = ({
                   </div>
                   <div className="text-[9px] text-slate-500">{ch.subtitle}</div>
                 </div>
-                <span className="font-mono-tabular text-[10px] text-slate-200 shrink-0">
+                <span className="font-mono-tabular text-[10px] text-slate-100 shrink-0">
                   {curVal.toFixed(2)}
                 </span>
               </div>
@@ -112,8 +112,8 @@ export const NeuralActivityPanel: React.FC<NeuralActivityPanelProps> = ({
                 preserveAspectRatio="none"
                 className="mt-1 h-[62px] w-full"
               >
-                <line x1="0" y1="22" x2="120" y2="22" stroke="#1e293b" strokeDasharray="2 2" />
-                <line x1="0" y1="44" x2="120" y2="44" stroke="#1e293b" strokeDasharray="2 2" />
+                <line x1="0" y1="22" x2="120" y2="22" stroke="rgba(148,163,184,0.12)" strokeDasharray="2 2" />
+                <line x1="0" y1="44" x2="120" y2="44" stroke="rgba(148,163,184,0.12)" strokeDasharray="2 2" />
                 {area && <polygon points={area} fill={ch.fill} />}
                 {line && (
                   <polyline

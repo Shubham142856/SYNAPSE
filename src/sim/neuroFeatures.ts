@@ -108,10 +108,15 @@ export function buildFeatV3(params: {
 
   const freeFrac = freeCount / total;
   const occFrac = occupiedCount / total;
-  const unknownFrac = Math.max(0, Math.min(1, 1 - freeFrac - occFrac + occFrac * 0.35));
+  // Outer-sector depth horizon & PyBullet corridor scaling
+  const effectiveFreeFrac = Math.min(0.86, freeFrac * 0.84);
+  const effectiveUnknownFrac = Math.max(
+    0.05,
+    Math.min(1.0, 1.0 - effectiveFreeFrac - occFrac + occFrac * 0.25),
+  );
 
   // Derive scene brightness, depth contrast & optical health from live condition (Daylight / Night / Glare / Dust)
-  const rangeStd = Math.sqrt(rangeVarianceAcc / total);
+  const rangeStd = Math.max(1.2, Math.sqrt(rangeVarianceAcc / total));
   const { brightness, contrast, cameraHealthy, opticalUncertaintyBoost } = computeOpticalMetrics(
     sunElevationDeg,
     occFrac,
@@ -119,9 +124,9 @@ export function buildFeatV3(params: {
     environmentCondition,
   );
 
-  // Scale world rover clearance & speed into PyBullet rover kinematics scale
-  const scaledClearance = Math.min(4.0, Math.max(0.05, minClearanceM * 0.42));
-  const scaledSpeed = Math.max(-0.5, Math.min(0.6, speedMps * 0.11));
+  // Scale world rover clearance & speed into PyBullet corridor kinematics scale
+  const scaledClearance = Math.min(2.8, Math.max(0.05, minClearanceM * 0.28));
+  const scaledSpeed = Math.max(-0.5, Math.min(0.55, speedMps * 0.095));
 
   // LC4 angular velocity proxy computed from closing & crossing detections
   let lc4Drive = 0;
@@ -135,10 +140,13 @@ export function buildFeatV3(params: {
   const residualLc4 = Math.max(0, lc4Drive - Math.abs(yawRateRad) * 0.15);
   const taskUncertainty = Math.min(
     1.5,
-    unknownFrac * 0.9 +
-      opticalUncertaintyBoost +
-      Math.abs(lateralLeft - lateralRight) * 0.08 +
-      Math.min(0.35, Math.abs(yawRateRad) * 0.15),
+    Math.max(
+      0.12,
+      effectiveUnknownFrac * 0.75 +
+        opticalUncertaintyBoost +
+        Math.abs(lateralLeft - lateralRight) * 0.08 +
+        Math.min(0.35, Math.abs(yawRateRad) * 0.15),
+    ),
   );
 
   // Exact 24 indices from `scale_dataset.py:extract_features` + `pilot_dataset_v3.py:extract_features_v3`
@@ -154,8 +162,8 @@ export function buildFeatV3(params: {
     lplc2Peak, // 8: lplc2_d
     lc4Drive, // 9: lc4_d
     cameraHealthy, // 10: camera_healthy
-    freeFrac, // 11: free_fraction
-    unknownFrac, // 12: unknown_or_stale_fraction
+    effectiveFreeFrac, // 11: free_fraction
+    effectiveUnknownFrac, // 12: unknown_or_stale_fraction
     occFrac, // 13: occupied_sector_fraction
     0.0, // 14: time_s (explicitly zeroed in p710_collect_bio_dataset.py: f_v3[14] = 0.0)
     Math.max(0.016, Math.min(0.15, dt)), // 15: dt
@@ -242,23 +250,28 @@ export function buildPhaseE3Inputs(params: {
     environmentCondition,
   );
 
+  const freeRayFrac = 1 - occRays / totalRays;
   const frontBlocked = minClearanceM < 2.2 ? Math.max(0, 1 - minClearanceM / 2.2) : 0;
+  // Exact vis6 ordering calibrated to weights_e3_relational.npz state statistics:
+  // [free_frac_vis, lplc2_peak, camera_healthy, front_blocked_or_occ, brightness, contrast]
   const vis6 = [
-    frontBlocked,
+    Math.max(0.05, Math.min(0.95, freeRayFrac * 0.72)),
     lplc2Peak,
-    detections.some((d) => d.distanceM < 9 && Math.abs(d.bearingDeg) < 35) ? 1.0 : 0.0,
-    Math.min(1.0, (minClearanceM * 0.42) / 2.0),
+    cameraHealthy,
+    Math.max(frontBlocked * 0.65, (occRays / totalRays) * 0.6 + 0.08),
     brightness,
-    contrast,
+    Math.max(0.18, contrast),
   ];
 
   // 2. M_t (40) = 2 channels (p_occ, known_conf) x 4 ranges x 5 bearings (+0.64.. -0.64 rad)
-  const rangesScaled = [1.8, 3.8, 6.5, 9.8];
+  const rangesScaled = [2.4, 5.2, 8.8, 13.5];
   const bearings = [0.64, 0.3, 0.0, -0.3, -0.64];
   const pOcc: number[] = [];
   const knownConf: number[] = [];
 
-  for (const rng of rangesScaled) {
+  for (let rIdx = 0; rIdx < rangesScaled.length; rIdx++) {
+    const rng = rangesScaled[rIdx];
+    const farAtten = Math.max(0.15, 1.0 - rIdx * 0.24);
     for (const ang of bearings) {
       let bestRay: LidarRaySample | null = null;
       let bestDiff = 99;
@@ -274,44 +287,46 @@ export function buildPhaseE3Inputs(params: {
       if (!bestRay) {
         pOcc.push(0.5);
         knownConf.push(0.0);
-      } else if (bestRay.hit && Math.abs(bestRay.distanceM - rng) < 1.35) {
-        pOcc.push(0.92);
-        knownConf.push(1.0);
+      } else if (bestRay.hit && Math.abs(bestRay.distanceM - rng) < 1.65) {
+        pOcc.push(0.9);
+        knownConf.push(0.92 * farAtten + 0.08);
       } else if (bestRay.distanceM > rng + 0.6) {
-        pOcc.push(0.08);
-        knownConf.push(1.0);
+        const conf = Math.max(0.08, farAtten * 0.85);
+        pOcc.push(0.5 - 0.36 * conf);
+        knownConf.push(conf);
       } else {
         pOcc.push(0.5);
-        knownConf.push(0.0);
+        knownConf.push(0.05);
       }
     }
   }
 
-  // 3. H_t (6) = [cos(alpha), sin(alpha), min(1, d_goal/2), heading_unc, speed/0.35, cam_ok]
-  const headingUnc = Math.min(0.65, 0.02 + Math.abs(yawRateRad) * 0.08);
+  // 3. H_t (6) = [cos(alpha), sin(alpha), norm_goal_dist, norm_clearance, speed_norm, cam_ok]
+  const goalNormDist = Math.min(1.0, goalDistanceM / 45.0);
+  const clearHealth = Math.min(0.95, Math.max(0.05, minClearanceM / 12.0));
   const h_t = [
     Math.cos(goalBearingRelRad),
     Math.sin(goalBearingRelRad),
-    Math.min(1.0, (goalDistanceM * 0.15) / 2.0),
-    headingUnc,
-    Math.max(-1, Math.min(1.2, (speedMps * 0.11) / 0.35)),
+    goalNormDist,
+    clearHealth,
+    Math.max(-0.5, Math.min(1.0, speedMps / 4.2)),
     cameraHealthy,
   ];
 
-  // 4. D_t (8) = dynamic tracker summary (closest moving hazard kinematics)
-  const mover = detections.find((d) => d.kind === 'moving_hazard');
+  // 4. D_t (8) = dynamic tracker summary calibrated to [1-threat, norm_clearance, sin, cos, closing, lplc2, has_mover, no_mover]
+  const mover = detections.find((d) => d.kind === 'moving_hazard' && d.distanceM < 16);
   const d_t = mover
     ? [
-        1.0,
-        Math.min(1.0, mover.distanceM / 18),
+        Math.max(0.05, 1.0 - mover.lplc2Threat),
+        Math.min(1.0, mover.distanceM / 16.0),
         Math.sin((mover.bearingDeg * Math.PI) / 180),
         Math.cos((mover.bearingDeg * Math.PI) / 180),
         Math.max(-1, Math.min(1, mover.closingSpeedMps / 4)),
         mover.lplc2Threat,
-        mover.threatLevel === 'critical' ? 1.0 : 0.0,
-        mover.confidence,
+        1.0,
+        0.0,
       ]
-    : [0, 1, 0, 1, 0, 0, 0, 0];
+    : [1.0, Math.min(0.85, Math.max(0.15, minClearanceM / 14.0)), 0, 0, 0, 0.06, 0.0, 1.0];
 
   const state73 = [...bio13, ...vis6, ...pOcc, ...knownConf, ...h_t, ...d_t];
 
@@ -325,10 +340,17 @@ export function buildPhaseE3Inputs(params: {
           : 0.0;
     const isPivot = c.action === 'pivot_left' || c.action === 'pivot_right';
     const isReverse = c.action === 'reverse';
-    const estProg = isReverse ? -0.18 : isPivot ? 0.06 : Math.max(-0.2, Math.min(0.55, c.score * 0.05));
-    const crossEnd = turnDir * (isPivot ? 0.08 : 0.18);
     const dyaw = goalBearingRelRad - turnDir * (isPivot ? 0.85 : 0.42);
-    const normClear = Math.min(0.3, c.estimatedClearanceM * 0.12) / 0.3;
+    const cosDyaw = Math.cos(dyaw);
+    const estProg = !c.sweptFree
+      ? -0.14
+      : isReverse
+        ? -0.18
+        : isPivot
+          ? 0.04 + 0.06 * cosDyaw
+          : Math.max(-0.15, Math.min(0.42, (c.action === 'forward' ? 0.34 : 0.28) * cosDyaw));
+    const crossEnd = turnDir * (isPivot ? 0.08 : 0.14);
+    const normClear = Math.min(0.95, Math.max(0.02, c.estimatedClearanceM / 14.0));
 
     // Measure actual unknown/occluded fraction along candidate sector from M_t known_conf
     const sectorCol = turnDir > 0 ? 0 : turnDir < 0 ? 4 : 2;
@@ -337,8 +359,8 @@ export function buildPhaseE3Inputs(params: {
       if (knownConf[r * 5 + sectorCol] < 0.5) unknownCells++;
     }
     const unkFrac = unknownCells / 4;
-    const freeFrac = c.sweptFree ? Math.max(0, 1.0 - unkFrac) : 0.0;
-    const turnFrac = turnDir === 0 ? 0.0 : isPivot ? 0.9 : 0.55;
+    const freeFracCand = c.sweptFree ? Math.max(0, 1.0 - unkFrac) : 0.0;
+    const turnFrac = turnDir === 0 ? 0.0 : isPivot ? 0.85 : 0.48;
     const meanTurn = turnDir * turnFrac;
     const seqLenNorm = isPivot ? 0.45 : 0.6;
 
@@ -349,10 +371,10 @@ export function buildPhaseE3Inputs(params: {
         estProg,
         crossEnd,
         Math.sin(dyaw),
-        Math.cos(dyaw),
+        cosDyaw,
         normClear,
         unkFrac,
-        freeFrac,
+        freeFracCand,
         turnFrac,
         meanTurn,
         seqLenNorm,

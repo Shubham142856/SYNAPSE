@@ -9,6 +9,8 @@ import type {
   NeuroInferRequest,
   NeuroInferResponse,
   NeuroModelId,
+  OnlineLearnRequest,
+  OnlineLearningStats,
   PyBulletReplayDetail,
   PyBulletReplaySummary,
 } from '../shared/types.ts';
@@ -83,12 +85,74 @@ interface PortableRelationalWeights {
   headB2: Float32Array; // [4]
 }
 
+function logit(p: number): number {
+  const clipped = Math.max(1e-4, Math.min(1 - 1e-4, p));
+  return Math.log(clipped / (1 - clipped));
+}
+
+function clampVal(v: number, lo: number, hi: number): number {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function mapSimActionToP710Idx(action: string): number {
+  if (action === 'slow') return 1;
+  if (action === 'brake' || action === 'reverse') return 2;
+  if (action === 'left' || action === 'arc_left' || action === 'pivot_left') return 3;
+  if (action === 'right' || action === 'arc_right' || action === 'pivot_right') return 4;
+  return 0;
+}
+
+interface OnlinePlasticityState {
+  steps: number;
+  riskLossEma: number;
+  progLossEma: number;
+  weightDeltaNorm: number;
+  collisionCount: number;
+  nearMissCount: number;
+  safeProgressCount: number;
+  lastLesson: string;
+  lastUpdatedMs: number;
+  // P7.10 action-conditioned residual linear readout over 316-neuron FAFB latent vector z
+  p710DeltaWRisk: Float32Array;
+  p710DeltaBRisk: Float32Array;
+  p710DeltaWProg: Float32Array;
+  p710DeltaBProg: Float32Array;
+  // Phase E.3 residual linear readout over 43-dim [z(32), candidate(11)]
+  e3DeltaWRisk: Float32Array;
+  e3DeltaBRisk: number;
+  e3DeltaWProg: Float32Array;
+  e3DeltaBProg: number;
+}
+
+function createPlasticityState(): OnlinePlasticityState {
+  return {
+    steps: 0,
+    riskLossEma: 0,
+    progLossEma: 0,
+    weightDeltaNorm: 0,
+    collisionCount: 0,
+    nearMissCount: 0,
+    safeProgressCount: 0,
+    lastLesson: 'Awaiting live rover experience...',
+    lastUpdatedMs: Date.now(),
+    p710DeltaWRisk: new Float32Array(5 * 316),
+    p710DeltaBRisk: new Float32Array(5),
+    p710DeltaWProg: new Float32Array(5 * 316),
+    p710DeltaBProg: new Float32Array(5),
+    e3DeltaWRisk: new Float32Array(43),
+    e3DeltaBRisk: 0,
+    e3DeltaWProg: new Float32Array(43),
+    e3DeltaBProg: 0,
+  };
+}
+
 /**
  * Exact TypeScript runtime executing the real trained weights from
  * github.com/shubham142856/vigil-rover-x-neuroai:
  *  1. P7.10 BioModularCUDA 3-seed FAFB-v783 Connectome RNN (p710_weights.npz)
  *  2. Phase E.3 PortableRelationalModel (weights_e3_relational.npz + control ablations)
- *  3. Real PyBullet recorded traces and evaluation benchmark reports.
+ *  3. Online Continual Residual Synaptic Plasticity adapter updated from live closed-loop outcomes
+ *  4. Real PyBullet recorded traces and evaluation benchmark reports.
  */
 export class NeuroAiEngine {
   private p710FeatMean: Float32Array;
@@ -98,6 +162,13 @@ export class NeuroAiEngine {
   private replays: Map<string, PyBulletReplayDetail> = new Map();
   private benchmarks: NeuroBenchmarksPayload;
   private maleCns: MaleCnsPayload;
+  private onlineEnabled = true;
+  private plasticityByModel: Map<NeuroModelId, OnlinePlasticityState> = new Map([
+    ['p710_bio_modular', createPlasticityState()],
+    ['e3_relational', createPlasticityState()],
+    ['e3_conventional', createPlasticityState()],
+    ['e3_random_enc', createPlasticityState()],
+  ]);
 
   constructor() {
     // 1. Load P7.10 FAFB-v783 3-seed BioModular Connectome RNN
@@ -517,9 +588,54 @@ export class NeuroAiEngine {
     return this.replays.get(id) ?? null;
   }
 
+  private getOrCreatePlasticity(modelId: NeuroModelId): OnlinePlasticityState {
+    let st = this.plasticityByModel.get(modelId);
+    if (!st) {
+      st = createPlasticityState();
+      this.plasticityByModel.set(modelId, st);
+    }
+    return st;
+  }
+
+  getOnlineLearningStats(modelId: NeuroModelId): OnlineLearningStats {
+    const st = this.getOrCreatePlasticity(modelId);
+    return {
+      enabled: this.onlineEnabled,
+      steps: st.steps,
+      riskLossEma: Number(st.riskLossEma.toFixed(4)),
+      progLossEma: Number(st.progLossEma.toFixed(4)),
+      weightDeltaNorm: Number(st.weightDeltaNorm.toFixed(4)),
+      collisionCount: st.collisionCount,
+      nearMissCount: st.nearMissCount,
+      safeProgressCount: st.safeProgressCount,
+      lastLesson: st.lastLesson,
+      lastUpdatedMs: st.lastUpdatedMs,
+    };
+  }
+
+  setOnlineLearningEnabled(enabled: boolean): OnlineLearningStats {
+    this.onlineEnabled = enabled;
+    return this.getOnlineLearningStats('p710_bio_modular');
+  }
+
+  resetOnlineLearning(modelId?: NeuroModelId): OnlineLearningStats {
+    if (modelId) {
+      const fresh = createPlasticityState();
+      fresh.lastLesson = 'Plasticity weights reset to pretrained checkpoint';
+      this.plasticityByModel.set(modelId, fresh);
+      return this.getOnlineLearningStats(modelId);
+    }
+    for (const key of this.plasticityByModel.keys()) {
+      const fresh = createPlasticityState();
+      fresh.lastLesson = 'Plasticity weights reset to pretrained checkpoint';
+      this.plasticityByModel.set(key, fresh);
+    }
+    return this.getOnlineLearningStats('p710_bio_modular');
+  }
+
   /**
-   * Runs exact forward pass of P7.10 3-seed FAFB-v783 Bio-Modular Connectome RNN.
-   * Input: featHistory [T, 24] (1..24 timesteps of feat_v3 sensor features).
+   * Runs exact forward pass of P7.10 3-seed FAFB-v783 Bio-Modular Connectome RNN
+   * with optional online continual residual plasticity readout.
    */
   runP710BioModular(featHistory: number[][]): {
     actions: NeuroActionScore[];
@@ -531,11 +647,18 @@ export class NeuroAiEngine {
       peakActivation: number;
       topSample: number[];
     };
+    latentAggZ: Float64Array;
   } {
-    const T = Math.min(24, Math.max(1, featHistory.length));
+    const rawSeq = featHistory.slice(-24);
+    const minWarmup = 8;
+    const paddedRaw =
+      rawSeq.length >= minWarmup || rawSeq.length === 0
+        ? rawSeq
+        : [...Array.from({ length: minWarmup - rawSeq.length }, () => rawSeq[0]), ...rawSeq];
+    const T = Math.max(1, paddedRaw.length);
     const normSeq: Float32Array[] = [];
-    for (let t = featHistory.length - T; t < featHistory.length; t++) {
-      const row = featHistory[t];
+    for (let t = 0; t < T; t++) {
+      const row = paddedRaw[t] ?? [];
       const norm = new Float32Array(24);
       for (let c = 0; c < 24; c++) {
         const val = Number.isFinite(row[c]) ? row[c] : 0;
@@ -639,12 +762,29 @@ export class NeuroAiEngine {
       }
     }
 
+    // Apply live online continual plasticity residuals when enabled
+    const st = this.getOrCreatePlasticity('p710_bio_modular');
+    if (this.onlineEnabled && st.steps > 0) {
+      for (let a = 0; a < 5; a++) {
+        const wOff = a * 316;
+        let dRiskLogit = st.p710DeltaBRisk[a];
+        let dProg = st.p710DeltaBProg[a];
+        for (let n = 0; n < 316; n++) {
+          const zn = aggZ[n];
+          dRiskLogit += st.p710DeltaWRisk[wOff + n] * zn;
+          dProg += st.p710DeltaWProg[wOff + n] * zn;
+        }
+        aggRisk[a] = sigmoid(logit(aggRisk[a]) + clampVal(dRiskLogit, -3.5, 3.5));
+        aggProg[a] = clampVal(aggProg[a] + clampVal(dProg, -1.5, 1.5), -1.5, 2.5);
+      }
+    }
+
     // Compute biological population summaries (FAFB-v783 partition: 104 LC4, 210 LPLC2, 2 DNp01)
     let lc4Sum = 0;
     for (let i = 0; i < 104; i++) lc4Sum += Math.abs(aggZ[i]);
     let lplc2Sum = 0;
     for (let i = 104; i < 314; i++) lplc2Sum += Math.abs(aggZ[i]);
-    let dnp01Sum = Math.abs(aggZ[314]) + Math.abs(aggZ[315]);
+    const dnp01Sum = Math.abs(aggZ[314]) + Math.abs(aggZ[315]);
     let peakAct = 0;
     for (let i = 0; i < 316; i++) {
       const v = Math.abs(aggZ[i]);
@@ -689,11 +829,13 @@ export class NeuroAiEngine {
         peakActivation: Number(peakAct.toFixed(3)),
         topSample,
       },
+      latentAggZ: aggZ,
     };
   }
 
   /**
-   * Runs exact PortableRelationalModel forward pass (Phase E.3 weights_e3_*.npz).
+   * Runs exact PortableRelationalModel forward pass (Phase E.3 weights_e3_*.npz)
+   * with optional online residual synaptic plasticity readout.
    */
   runPhaseE3Relational(
     modelId: 'e3_relational' | 'e3_conventional' | 'e3_random_enc',
@@ -704,8 +846,10 @@ export class NeuroAiEngine {
     recommendedAction: string;
     latentNorm: number;
     latentSample: number[];
+    featureVectors43: Map<string, Float32Array>;
   } {
     const m = this.e3Models.get(modelId) ?? this.e3Models.get('e3_relational')!;
+    const st = this.getOrCreatePlasticity(modelId);
 
     // Apply exact ablation mask if running conventional control
     const s = new Float32Array(73);
@@ -743,12 +887,14 @@ export class NeuroAiEngine {
     const x = new Float32Array(43);
     x.set(z, 0);
     const hHead = new Float32Array(32);
+    const featureVectors43 = new Map<string, Float32Array>();
 
     const actions: NeuroActionScore[] = candidateRows11.map(({ action, features }) => {
       for (let k = 0; k < 11; k++) {
         const v = Number.isFinite(features[k]) ? features[k] : 0;
         x[32 + k] = (v - m.cMean[k]) / Math.max(m.cStd[k], 1e-6);
       }
+      featureVectors43.set(action, new Float32Array(x));
 
       for (let j = 0; j < 32; j++) {
         let acc = m.headB1[j];
@@ -763,6 +909,18 @@ export class NeuroAiEngine {
         raw[o] = acc;
       }
 
+      if (this.onlineEnabled && st.steps > 0) {
+        let dRisk = st.e3DeltaBRisk;
+        let dProg = st.e3DeltaBProg;
+        for (let i = 0; i < 43; i++) {
+          dRisk += st.e3DeltaWRisk[i] * x[i];
+          dProg += st.e3DeltaWProg[i] * x[i];
+        }
+        raw[0] += clampVal(dRisk, -3.5, 3.5);
+        raw[1] += clampVal(dProg, -1.5, 1.5);
+        raw[3] += clampVal(dProg * 0.65 - dRisk * 0.55, -2.5, 2.5);
+      }
+
       const pRisk = Number(sigmoid(raw[0]).toFixed(4));
       const predProg = Number(raw[1].toFixed(4));
       const predGain = Number(sigmoid(raw[2]).toFixed(4));
@@ -773,7 +931,7 @@ export class NeuroAiEngine {
         predProg,
         predGain,
         utility,
-        vetoed: pRisk >= 0.45,
+        vetoed: pRisk >= 0.62,
       };
     });
 
@@ -786,7 +944,157 @@ export class NeuroAiEngine {
       recommendedAction: best?.action ?? 'forward',
       latentNorm: Number(Math.sqrt(zSq).toFixed(3)),
       latentSample: Array.from(z.slice(0, 24)).map((v) => Number(v.toFixed(3))),
+      featureVectors43,
     };
+  }
+
+  /**
+   * Executes one real analytical SGD + L2 weight-decay continual-learning update on
+   * the active policy's residual synaptic readout weights from a live simulation outcome.
+   */
+  learnFromTransition(req: OnlineLearnRequest): OnlineLearningStats {
+    const modelId: NeuroModelId = req.modelId;
+    const st = this.getOrCreatePlasticity(modelId);
+    if (!this.onlineEnabled) {
+      st.lastLesson = 'Paused (Frozen baseline weights)';
+      st.lastUpdatedMs = Date.now();
+      return this.getOnlineLearningStats(modelId);
+    }
+
+    const yRisk = clampVal(req.observedRiskTarget, 0.01, 0.99);
+    const yProg = clampVal(req.observedProgTarget, -1.0, 1.5);
+    let predRisk = 0.25;
+    let predProg = 0.1;
+
+    if (modelId === 'p710_bio_modular') {
+      const fwd = this.runP710BioModular(req.featHistory24);
+      const aIdx = mapSimActionToP710Idx(req.action);
+      const actScore = fwd.actions[aIdx] ?? fwd.actions[0];
+      predRisk = clampVal(actScore.pRisk, 1e-4, 1 - 1e-4);
+      predProg = actScore.predProg;
+
+      const z = fwd.latentAggZ;
+      let zNormSq = 0;
+      for (let n = 0; n < 316; n++) zNormSq += z[n] * z[n];
+
+      const errRisk = clampVal(predRisk - yRisk, -0.95, 0.95);
+      const errProg = clampVal(predProg - yProg, -1.2, 1.2);
+      const scale = 1.0 / (1.0 + 0.04 * zNormSq);
+      const lrRisk = 0.085 * scale;
+      const lrProg = 0.055 * scale;
+      const decay = 0.9985;
+      const wOff = aIdx * 316;
+
+      st.p710DeltaBRisk[aIdx] = clampVal(
+        st.p710DeltaBRisk[aIdx] * decay - 0.09 * errRisk,
+        -2.2,
+        2.2,
+      );
+      st.p710DeltaBProg[aIdx] = clampVal(
+        st.p710DeltaBProg[aIdx] * decay - 0.06 * errProg,
+        -1.5,
+        1.5,
+      );
+
+      for (let n = 0; n < 316; n++) {
+        st.p710DeltaWRisk[wOff + n] = clampVal(
+          st.p710DeltaWRisk[wOff + n] * decay - lrRisk * errRisk * z[n],
+          -1.2,
+          1.2,
+        );
+        st.p710DeltaWProg[wOff + n] = clampVal(
+          st.p710DeltaWProg[wOff + n] * decay - lrProg * errProg * z[n],
+          -1.2,
+          1.2,
+        );
+      }
+
+      let sq = 0;
+      for (let i = 0; i < 5; i++) {
+        sq += st.p710DeltaBRisk[i] ** 2 + st.p710DeltaBProg[i] ** 2;
+      }
+      for (let i = 0; i < st.p710DeltaWRisk.length; i++) {
+        sq += st.p710DeltaWRisk[i] ** 2 + st.p710DeltaWProg[i] ** 2;
+      }
+      st.weightDeltaNorm = Math.sqrt(sq);
+    } else {
+      const e3Id =
+        modelId === 'e3_conventional'
+          ? 'e3_conventional'
+          : modelId === 'e3_random_enc'
+            ? 'e3_random_enc'
+            : 'e3_relational';
+      const candFeats =
+        Array.isArray(req.candidateFeatures11) && req.candidateFeatures11.length === 11
+          ? req.candidateFeatures11
+          : new Array<number>(11).fill(0);
+      const fwd = this.runPhaseE3Relational(e3Id, req.state73, [
+        { action: req.action, features: candFeats },
+      ]);
+      const actScore = fwd.actions[0];
+      predRisk = clampVal(actScore?.pRisk ?? 0.25, 1e-4, 1 - 1e-4);
+      predProg = actScore?.predProg ?? 0.1;
+
+      const x = fwd.featureVectors43.get(req.action) ?? new Float32Array(43);
+      let xNormSq = 0;
+      for (let i = 0; i < 43; i++) xNormSq += x[i] * x[i];
+
+      const errRisk = clampVal(predRisk - yRisk, -0.95, 0.95);
+      const errProg = clampVal(predProg - yProg, -1.2, 1.2);
+      const scale = 1.0 / (1.0 + 0.04 * xNormSq);
+      const lrRisk = 0.085 * scale;
+      const lrProg = 0.055 * scale;
+      const decay = 0.9985;
+
+      st.e3DeltaBRisk = clampVal(st.e3DeltaBRisk * decay - 0.08 * errRisk, -2.2, 2.2);
+      st.e3DeltaBProg = clampVal(st.e3DeltaBProg * decay - 0.05 * errProg, -1.5, 1.5);
+
+      let sq = st.e3DeltaBRisk ** 2 + st.e3DeltaBProg ** 2;
+      for (let i = 0; i < 43; i++) {
+        st.e3DeltaWRisk[i] = clampVal(
+          st.e3DeltaWRisk[i] * decay - lrRisk * errRisk * x[i],
+          -1.2,
+          1.2,
+        );
+        st.e3DeltaWProg[i] = clampVal(
+          st.e3DeltaWProg[i] * decay - lrProg * errProg * x[i],
+          -1.2,
+          1.2,
+        );
+        sq += st.e3DeltaWRisk[i] ** 2 + st.e3DeltaWProg[i] ** 2;
+      }
+      st.weightDeltaNorm = Math.sqrt(sq);
+    }
+
+    const bceLoss = -(
+      yRisk * Math.log(Math.max(1e-5, predRisk)) +
+      (1 - yRisk) * Math.log(Math.max(1e-5, 1 - predRisk))
+    );
+    const mseProgLoss = 0.5 * (predProg - yProg) ** 2;
+    const alphaEma = st.steps === 0 ? 1.0 : 0.2;
+    st.riskLossEma = st.riskLossEma * (1 - alphaEma) + bceLoss * alphaEma;
+    st.progLossEma = st.progLossEma * (1 - alphaEma) + mseProgLoss * alphaEma;
+    st.steps += 1;
+    st.lastUpdatedMs = Date.now();
+
+    if (req.eventType === 'collision') {
+      st.collisionCount += 1;
+      st.lastLesson = `Raised ${req.action} risk after obstacle contact`;
+    } else if (req.eventType === 'near_miss') {
+      st.nearMissCount += 1;
+      st.lastLesson = `Tightened clearance penalty on ${req.action}`;
+    } else if (req.eventType === 'evade_success') {
+      st.safeProgressCount += 1;
+      st.lastLesson = `Reinforced ${req.action} threat evasion`;
+    } else if (req.eventType === 'waypoint_progress') {
+      st.safeProgressCount += 1;
+      st.lastLesson = `Rewarded waypoint arrival (${req.action})`;
+    } else {
+      st.safeProgressCount += 1;
+      st.lastLesson = `Calibrated safe ${req.action} cruise margin`;
+    }
+
+    return this.getOnlineLearningStats(modelId);
   }
 
   infer(req: NeuroInferRequest): NeuroInferResponse {
@@ -802,6 +1110,7 @@ export class NeuroAiEngine {
         recommendedAction: out.recommendedAction,
         actions: out.actions,
         connectomeActivity: out.connectomeActivity,
+        onlineLearning: this.getOnlineLearningStats(modelId),
       };
     }
 
@@ -828,6 +1137,7 @@ export class NeuroAiEngine {
       actions: out.actions,
       latentNorm: out.latentNorm,
       latentSample: out.latentSample,
+      onlineLearning: this.getOnlineLearningStats(modelId),
     };
   }
 }

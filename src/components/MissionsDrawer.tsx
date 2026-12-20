@@ -81,14 +81,14 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-x-4 top-16 bottom-24 z-30 mx-auto flex max-w-6xl flex-col border border-slate-800 bg-[#0b0f17] text-slate-100 shadow-2xl"
+      className="fixed inset-x-4 top-16 bottom-24 z-30 mx-auto flex max-w-6xl flex-col rounded-xl border border-white/[0.1] bg-[#0B101B]/95 text-slate-100 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)]"
       role="dialog"
       aria-label="PyBullet Replays, Model Benchmarks and Mission Archive"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-6 py-4">
         <div>
           <h2 className="font-display text-lg font-semibold tracking-tight text-slate-100">
-            Trained Benchmarks, PyBullet Replays & Mission Archive
+            Trained Benchmarks, PyBullet Replays &amp; Mission Archive
           </h2>
           <p className="mt-0.5 text-xs text-slate-400">
             Real recorded PyBullet Phase E.3 traces, GPU evaluation outputs, FAFB-v783 connectome provenance, and saved sessions
@@ -97,7 +97,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center gap-1.5 border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition-all hover:border-white/[0.2] hover:bg-white/[0.08] hover:text-white whitespace-nowrap shrink-0"
         >
           <X className="h-3.5 w-3.5" />
           Return to 3D
@@ -105,7 +105,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
       </div>
 
       {/* Clean Segmented Sub-Navigation */}
-      <div className="flex items-center gap-6 border-b border-slate-800 bg-[#090d14] px-6 text-xs font-medium">
+      <div className="flex items-center gap-6 border-b border-white/[0.08] bg-[#080C16]/85 px-6 text-xs font-medium">
         {(
           [
             { id: 'replays', label: `PyBullet Replays (${replays.length})` },
@@ -119,7 +119,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
             onClick={() => setTab(item.id)}
             className={`relative py-3 transition-colors whitespace-nowrap ${
               tab === item.id
-                ? 'text-cyan-300 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-cyan-400'
+                ? 'text-sky-100 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-sky-400 after:shadow-[0_0_10px_rgba(56,189,248,0.6)]'
                 : 'text-slate-400 hover:text-slate-100'
             }`}
           >
@@ -135,13 +135,13 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <span>
                 Recorded closed-loop PyBullet trajectories from{' '}
-                <code className="text-cyan-300">runs/p712-phase-e3/replays/*_trace.json</code> — play any trace directly on the 3D rover with live 13-channel T4/T5 <code className="text-slate-200">bio13</code> vectors.
+                <code className="text-sky-300">runs/p712-phase-e3/replays/*_trace.json</code> — play any trace directly on the 3D rover with live 13-channel T4/T5 <code className="text-slate-200">bio13</code> vectors.
               </span>
               {activeReplayId && (
                 <button
                   type="button"
                   onClick={onStopReplay}
-                  className="inline-flex items-center gap-1.5 border border-amber-600/70 bg-amber-950/50 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-900/60"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-500/25"
                 >
                   <Square className="h-3 w-3" />
                   Stop Active Replay
@@ -149,11 +149,11 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
               )}
             </div>
 
-            <div className="overflow-x-auto border border-slate-800 bg-[#090d14]">
+            <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#080C16]/90">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-800 text-slate-400">
-                    <th className="px-3 py-2.5 font-medium">Scenario Family & Seed</th>
+                  <tr className="border-b border-white/[0.07] text-slate-400">
+                    <th className="px-3 py-2.5 font-medium">Scenario Family &amp; Seed</th>
                     <th className="px-3 py-2.5 font-medium">Model / Arm</th>
                     <th className="px-3 py-2.5 font-medium text-right">Goal</th>
                     <th className="px-3 py-2.5 font-medium text-right">Collisions</th>
@@ -164,29 +164,29 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                     <th className="px-3 py-2.5 font-medium text-right">3D Playback</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/80 font-mono-tabular">
+                <tbody className="divide-y divide-white/[0.06] font-mono-tabular">
                   {replays.map((rp) => {
                     const isPlaying = activeReplayId === rp.id;
                     return (
                       <tr
                         key={rp.id}
-                        className={isPlaying ? 'bg-cyan-950/35' : 'hover:bg-slate-900/60'}
+                        className={isPlaying ? 'bg-sky-500/12' : 'hover:bg-white/[0.03]'}
                       >
                         <td className="px-3 py-2.5 font-sans">
-                          <div className="font-medium text-slate-100">{rp.family}</div>
-                          <div className="font-mono-tabular text-[11px] text-slate-400">
+                          <div className="font-medium text-zinc-100">{rp.family}</div>
+                          <div className="font-mono-tabular text-[11px] text-zinc-400">
                             seed {rp.seed} · variant {rp.variant} · {rp.pair_id}
                           </div>
                         </td>
                         <td className="px-3 py-2.5 font-sans">
-                          <div className="text-slate-200">{rp.model}</div>
-                          <div className="text-[11px] text-slate-400">cf_arm: {rp.cf_arm}</div>
+                          <div className="text-zinc-200">{rp.model}</div>
+                          <div className="text-[11px] text-zinc-400">cf_arm: {rp.cf_arm}</div>
                         </td>
                         <td className="px-3 py-2.5 text-right font-sans">
                           {rp.goal ? (
                             <span className="text-emerald-400 font-medium">Reached</span>
                           ) : (
-                            <span className="text-amber-300">In Progress</span>
+                            <span className="text-[#E5A93C]">In Progress</span>
                           )}
                         </td>
                         <td
@@ -196,16 +196,16 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                         >
                           {rp.collisions}
                         </td>
-                        <td className="px-3 py-2.5 text-right text-slate-200">
+                        <td className="px-3 py-2.5 text-right text-zinc-200">
                           {rp.along_goal_m.toFixed(3)} m
                         </td>
-                        <td className="px-3 py-2.5 text-right text-cyan-300">
+                        <td className="px-3 py-2.5 text-right text-[#8EC0FA]">
                           {rp.delta_u_roi >= 0 ? `+${rp.delta_u_roi.toFixed(3)}` : rp.delta_u_roi.toFixed(3)}
                         </td>
-                        <td className="px-3 py-2.5 text-right text-slate-200">
+                        <td className="px-3 py-2.5 text-right text-zinc-200">
                           {rp.p95_ms.toFixed(2)} ms
                         </td>
-                        <td className="px-3 py-2.5 text-right text-slate-400">
+                        <td className="px-3 py-2.5 text-right text-zinc-400">
                           {rp.traceFrames}
                         </td>
                         <td className="px-3 py-2.5 text-right font-sans">
@@ -213,7 +213,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                             <button
                               type="button"
                               onClick={onStopReplay}
-                              className="inline-flex items-center gap-1 border border-amber-500/70 bg-amber-950/60 px-2.5 py-1 text-[11px] font-medium text-amber-200 hover:bg-amber-900/60"
+                              className="inline-flex items-center gap-1 rounded-md border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 text-[11px] font-medium text-amber-200 hover:bg-amber-500/25"
                             >
                               <Square className="h-3 w-3" />
                               Stop
@@ -223,7 +223,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                               type="button"
                               disabled={loadingReplayId === rp.id}
                               onClick={() => handleTriggerReplay(rp.id)}
-                              className="inline-flex items-center gap-1 bg-cyan-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950 hover:bg-cyan-400 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded-md bg-gradient-to-b from-sky-400 to-blue-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950 shadow-[0_0_16px_rgba(56,189,248,0.28)] hover:from-sky-300 hover:to-blue-400 disabled:opacity-50 transition-all"
                             >
                               <Play className="h-3 w-3" />
                               {loadingReplayId === rp.id ? 'Loading...' : 'Play in 3D'}
@@ -235,7 +235,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                   })}
                   {replays.length === 0 && (
                     <tr>
-                      <td colSpan={9} className="px-4 py-8 text-center font-sans text-slate-500">
+                      <td colSpan={9} className="px-4 py-8 text-center font-sans text-zinc-500">
                         Loading PyBullet replay traces from backend...
                       </td>
                     </tr>
@@ -252,10 +252,10 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
             {/* Loaded .npz Model Registry */}
             <div>
               <div className="mb-2 flex items-center justify-between text-xs">
-                <span className="font-medium text-slate-200">
+                <span className="font-medium text-zinc-200">
                   Loaded .npz Policy Models (Active in Inference Engine)
                 </span>
-                <span className="font-mono-tabular text-[11px] text-slate-400">
+                <span className="font-mono-tabular text-[11px] text-zinc-400">
                   Verified Weight Registry
                 </span>
               </div>
@@ -263,17 +263,17 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                 {benchmarks.loadedModels.map((m) => (
                   <div
                     key={m.id}
-                    className="border border-slate-800 bg-[#090d14] p-3.5 text-xs"
+                    className="rounded-lg border border-white/[0.08] bg-[#101624]/85 p-3.5 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold text-slate-100">{m.name}</span>
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                     </div>
-                    <div className="mt-1 font-mono-tabular text-[11px] text-cyan-300">
+                    <div className="mt-1 font-mono-tabular text-[11px] text-sky-300">
                       {m.weightFile}
                     </div>
                     <div className="mt-1.5 text-[11px] text-slate-400">{m.architecture}</div>
-                    <div className="mt-2 flex items-center justify-between border-t border-slate-800/80 pt-2 font-mono-tabular text-[11px]">
+                    <div className="mt-2 flex items-center justify-between border-t border-white/[0.07] pt-2 font-mono-tabular text-[11px]">
                       <span className="text-slate-400">{m.deviceTrained}</span>
                       <span className="text-emerald-400">{m.headlineMetric}</span>
                     </div>
@@ -286,17 +286,17 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <div className="mb-2 flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-200">
+                  <span className="font-medium text-zinc-200">
                     P7.10 Bio-Modular 316n Matched Evaluation ({benchmarks.p710Metrics.cuda_name})
                   </span>
-                  <span className="font-mono-tabular text-[11px] text-slate-400">
+                  <span className="font-mono-tabular text-[11px] text-zinc-400">
                     train {benchmarks.p710Metrics.train_n} · val {benchmarks.p710Metrics.val_n} · test {benchmarks.p710Metrics.test_n}
                   </span>
                 </div>
-                <div className="overflow-x-auto border border-slate-800 bg-[#090d14]">
+                <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#080C16]/90">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-800 text-slate-400">
+                      <tr className="border-b border-white/[0.07] text-slate-400">
                         <th className="px-3 py-2 font-medium">Evaluation Suite</th>
                         <th className="px-3 py-2 font-medium text-right">Trials</th>
                         <th className="px-3 py-2 font-medium text-right">Collisions</th>
@@ -305,19 +305,19 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                         <th className="px-3 py-2 font-medium text-right">Max p95</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+                    <tbody className="divide-y divide-white/[0.06] font-mono-tabular">
                       {Object.entries(benchmarks.p710MatchedEval).map(([suite, r]) => (
-                        <tr key={suite} className="hover:bg-slate-900/50">
+                        <tr key={suite} className="hover:bg-white/[0.03]">
                           <td className="px-3 py-2 font-sans text-slate-200">{suite}</td>
                           <td className="px-3 py-2 text-right text-slate-300">{r.n}</td>
                           <td
                             className={`px-3 py-2 text-right font-semibold ${
-                              r.body_collisions === 0 ? 'text-emerald-400' : 'text-red-400'
+                              r.body_collisions === 0 ? 'text-emerald-400' : 'text-rose-400'
                             }`}
                           >
                             {r.body_collisions}
                           </td>
-                          <td className="px-3 py-2 text-right text-cyan-300">
+                          <td className="px-3 py-2 text-right text-sky-300">
                             {r.collision_free_goals}/{r.n}
                           </td>
                           <td className="px-3 py-2 text-right text-slate-300">
@@ -343,10 +343,10 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                     {benchmarks.p710Metrics.elapsed_s.toFixed(0)}s GPU train
                   </span>
                 </div>
-                <div className="overflow-x-auto border border-slate-800 bg-[#090d14]">
+                <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#080C16]/90">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-800 text-slate-400">
+                      <tr className="border-b border-white/[0.07] text-slate-400">
                         <th className="px-2.5 py-2 font-medium">Seed</th>
                         <th className="px-2.5 py-2 font-medium text-right">Risk Acc</th>
                         <th className="px-2.5 py-2 font-medium text-right">Brier</th>
@@ -354,7 +354,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                         <th className="px-2.5 py-2 font-medium text-right">dU MAE</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+                    <tbody className="divide-y divide-white/[0.06] font-mono-tabular">
                       {Object.entries(benchmarks.p710Metrics.seeds).map(([seed, s]) => (
                         <tr key={seed}>
                           <td className="px-2.5 py-2 text-slate-200">seed {seed}</td>
@@ -388,10 +388,10 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                   {benchmarks.e3TrainSummary.elapsed_s.toFixed(1)}s GPU train
                 </span>
               </div>
-              <div className="overflow-x-auto border border-slate-800 bg-[#090d14]">
+              <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#080C16]/90">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 text-slate-400">
+                    <tr className="border-b border-white/[0.07] text-slate-400">
                       <th className="px-3 py-2 font-medium">Model Variant</th>
                       <th className="px-3 py-2 font-medium text-right">Val Loss</th>
                       <th className="px-3 py-2 font-medium text-right">Risk AP</th>
@@ -401,13 +401,13 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                       <th className="px-3 py-2 font-medium text-right">Mirror Diff</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+                  <tbody className="divide-y divide-white/[0.06] font-mono-tabular">
                     {benchmarks.e3TrainSummary.models.map((m) => (
-                      <tr key={m.mode} className="hover:bg-slate-900/50">
+                      <tr key={m.mode} className="hover:bg-white/[0.03]">
                         <td className="px-3 py-2 font-sans text-slate-200">{m.mode}</td>
                         <td className="px-3 py-2 text-right text-slate-300">{m.val_loss.toFixed(4)}</td>
                         <td className="px-3 py-2 text-right text-emerald-400">{m.val_risk_ap.toFixed(4)}</td>
-                        <td className="px-3 py-2 text-right text-cyan-300">{m.val_prog_pearson.toFixed(4)}</td>
+                        <td className="px-3 py-2 text-right text-sky-300">{m.val_prog_pearson.toFixed(4)}</td>
                         <td className="px-3 py-2 text-right text-slate-200">{m.val_gain_pearson.toFixed(4)}</td>
                         <td className="px-3 py-2 text-right text-slate-200">{m.val_util_pearson.toFixed(4)}</td>
                         <td className="px-3 py-2 text-right text-slate-400">
@@ -426,10 +426,13 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                 { title: 'Escape Looming Circuit (FAFB-v783)', data: benchmarks.connectome.escape },
                 { title: 'Heading Compass Ring (FAFB-v783)', data: benchmarks.connectome.compass },
               ].map((circuit) => (
-                <div key={circuit.title} className="border border-slate-800 bg-[#090d14] p-4 text-xs">
+                <div
+                  key={circuit.title}
+                  className="rounded-lg border border-white/[0.08] bg-[#101624]/85 p-4 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                >
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-100">{circuit.title}</span>
-                    <span className="font-mono-tabular text-cyan-300">
+                    <span className="font-mono-tabular text-sky-300">
                       {circuit.data.selected_nodes}n / {circuit.data.retained_edges.toLocaleString()} edges
                     </span>
                   </div>
@@ -440,7 +443,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                       </span>
                     ))}
                   </div>
-                  <div className="mt-2.5 border-t border-slate-800/80 pt-2 font-mono-tabular text-[10px] text-slate-500 break-all">
+                  <div className="mt-2.5 border-t border-white/[0.07] pt-2 font-mono-tabular text-[10px] text-slate-500 break-all">
                     SHA-256: {circuit.data.connection_sha256}
                   </div>
                 </div>
@@ -454,7 +457,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
           <div className="space-y-6">
             <form
               onSubmit={handleSave}
-              className="grid grid-cols-1 gap-3 border-b border-slate-800 pb-6 md:grid-cols-12"
+              className="grid grid-cols-1 gap-3 border-b border-white/[0.07] pb-6 md:grid-cols-12"
             >
               <div className="md:col-span-4">
                 <label htmlFor="mission-name" className="block text-xs text-slate-400">
@@ -467,7 +470,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                   value={runName}
                   onChange={(e) => setRunName(e.target.value)}
                   placeholder="e.g., P7.10 Chicane Clearance Pass 01"
-                  className="mt-1 w-full border border-slate-700 bg-[#090d14] px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-white/[0.09] bg-[#080C16] px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </div>
               <div className="md:col-span-5">
@@ -481,14 +484,14 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                   value={runNotes}
                   onChange={(e) => setRunNotes(e.target.value)}
                   placeholder="Optional observation on policy risk veto or obstacle clearance"
-                  className="mt-1 w-full border border-slate-700 bg-[#090d14] px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-white/[0.09] bg-[#080C16] px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </div>
               <div className="flex items-end md:col-span-3">
                 <button
                   type="submit"
                   disabled={saving || !telemetry}
-                  className="inline-flex w-full items-center justify-center gap-1.5 bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-cyan-400 disabled:opacity-50 whitespace-nowrap"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-gradient-to-b from-sky-400 to-blue-500 px-4 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.28)] transition-all hover:from-sky-300 hover:to-blue-400 disabled:opacity-50 whitespace-nowrap"
                 >
                   <Save className="h-3.5 w-3.5" />
                   {saving ? 'Saving...' : 'Save Live Snapshot'}
@@ -497,7 +500,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
             </form>
 
             {error && (
-              <div className="border border-red-900 bg-red-950/50 px-4 py-2.5 text-xs text-red-300">
+              <div className="rounded-lg border border-rose-500/40 bg-rose-950/50 px-4 py-2.5 text-xs text-rose-300">
                 {error}
               </div>
             )}
@@ -508,10 +511,10 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                 <span className="font-mono-tabular">{missions.length} records</span>
               </div>
 
-              <div className="overflow-x-auto border border-slate-800 bg-[#090d14]">
+              <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#080C16]/90">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 text-slate-400">
+                    <tr className="border-b border-white/[0.07] text-slate-400">
                       <th className="px-3 py-2.5 font-medium">Run Name</th>
                       <th className="px-3 py-2.5 font-medium">Scenario</th>
                       <th className="px-3 py-2.5 font-medium text-right">Distance</th>
@@ -521,7 +524,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                       <th className="px-3 py-2.5 font-medium text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/80">
+                  <tbody className="divide-y divide-white/[0.06]">
                     {loading && missions.length === 0 ? (
                       <tr>
                         <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
@@ -536,7 +539,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                       </tr>
                     ) : (
                       missions.map((run) => (
-                        <tr key={run.id} className="hover:bg-slate-900/60">
+                        <tr key={run.id} className="hover:bg-white/[0.03]">
                           <td className="px-3 py-2.5">
                             <div className="font-medium text-slate-100">{run.name}</div>
                             <div className="mt-0.5 text-[11px] text-slate-400">
@@ -567,7 +570,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                                   onClose();
                                 }}
                                 title="Load scenario"
-                                className="inline-flex items-center gap-1 border border-slate-700 px-2 py-1 text-[11px] text-slate-200 hover:border-cyan-500 hover:text-cyan-300"
+                                className="inline-flex items-center gap-1 rounded border border-white/[0.09] px-2 py-1 text-[11px] text-slate-200 hover:border-sky-400/60 hover:text-white"
                               >
                                 <Play className="h-3 w-3" />
                                 Load
@@ -576,7 +579,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                                 type="button"
                                 onClick={() => handleExportJson(run)}
                                 title="Download JSON telemetry log"
-                                className="inline-flex items-center border border-slate-700 p-1 text-slate-300 hover:border-slate-500 hover:text-white"
+                                className="inline-flex items-center rounded border border-white/[0.09] p-1 text-slate-300 hover:border-white/[0.2] hover:text-white"
                               >
                                 <Download className="h-3.5 w-3.5" />
                               </button>
@@ -584,7 +587,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                                 type="button"
                                 onClick={() => onDeleteMission(run.id)}
                                 title="Delete mission run"
-                                className="inline-flex items-center border border-slate-700 p-1 text-slate-400 hover:border-red-700 hover:text-red-400"
+                                className="inline-flex items-center rounded border border-white/[0.09] p-1 text-slate-400 hover:border-rose-500/60 hover:text-rose-400"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>

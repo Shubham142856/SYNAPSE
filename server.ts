@@ -12,10 +12,17 @@ import {
   type ActiveObstacle,
 } from './src/shared/navigation.ts';
 import { NeuroAiEngine } from './src/server/neuroAiEngine.ts';
+import {
+  getVoiceoverStatus,
+  isValidVoiceName,
+  synthesizeVoiceoverAudio,
+} from './src/server/voiceoverService.ts';
 import type {
   MissionRunSummary,
   NeuroInferRequest,
   NeuroModelId,
+  OnlineLearnRequest,
+  OnlineLearningEventType,
   PlannerEvaluateRequest,
   PlannerEvaluateResponse,
   ScenarioId,
@@ -51,6 +58,16 @@ function isValidNeuroModelId(val: unknown): val is NeuroModelId {
 
 function isFiniteNumber(val: unknown): val is number {
   return typeof val === 'number' && Number.isFinite(val);
+}
+
+function isValidLearningEventType(val: unknown): val is OnlineLearningEventType {
+  return (
+    val === 'collision' ||
+    val === 'near_miss' ||
+    val === 'evade_success' ||
+    val === 'waypoint_progress' ||
+    val === 'steady_cruise'
+  );
 }
 
 async function createApp() {
@@ -104,6 +121,37 @@ async function createApp() {
     return res.json(replay);
   });
 
+  // 1c2. Studio Documentary Voiceover TTS Status & Synthesis (Gemini 3.8 TTS or Built-In Neural Voice)
+  app.get('/api/voiceover/status', (_req: Request, res: Response) => {
+    return res.json(getVoiceoverStatus());
+  });
+
+  app.post('/api/voiceover/synthesize', async (req: Request, res: Response) => {
+    const body = req.body as { text?: unknown; voiceName?: unknown; style?: unknown };
+    if (typeof body.text !== 'string' || body.text.trim().length < 2 || body.text.length > 800) {
+      return res.status(400).json({ error: 'Voiceover text must be between 2 and 800 characters.' });
+    }
+    const voiceName = isValidVoiceName(body.voiceName) ? body.voiceName : 'Kore';
+    const style = typeof body.style === 'string' ? body.style.slice(0, 360) : undefined;
+
+    try {
+      const audio = await synthesizeVoiceoverAudio({
+        text: body.text,
+        voiceName,
+        style,
+      });
+      res.setHeader('Content-Type', audio.mimeType);
+      res.setHeader('X-Voiceover-Provider', audio.provider);
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.status(200).send(audio.buffer);
+    } catch (err) {
+      const status = (err as Error & { statusCode?: number }).statusCode || 502;
+      const msg = err instanceof Error ? err.message : 'Voiceover synthesis failed.';
+      console.error('[Voiceover TTS Error]', msg);
+      return res.status(status).json({ error: msg });
+    }
+  });
+
   // 1d. Live Trained Neural Network Forward Pass (P7.10 Bio-Modular 316n FAFB-v783 & Phase E.3 Relational)
   app.post('/api/neuroai/infer', (req: Request, res: Response) => {
     const body = req.body as Partial<NeuroInferRequest>;
@@ -145,6 +193,77 @@ async function createApp() {
       candidates11: safeCands,
     });
     return res.json(out);
+  });
+
+  // 1e. Live Online Synaptic Plasticity Learning Endpoints (Closed-Loop Continual Adaptation)
+  app.get('/api/neuroai/learn/stats', (req: Request, res: Response) => {
+    const modelId = isValidNeuroModelId(req.query.modelId)
+      ? req.query.modelId
+      : 'p710_bio_modular';
+    return res.json({ onlineLearning: neuroEngine.getOnlineLearningStats(modelId) });
+  });
+
+  app.post('/api/neuroai/learn/mode', (req: Request, res: Response) => {
+    const body = req.body as { enabled?: unknown; modelId?: unknown };
+    if (typeof body.enabled !== 'boolean') {
+      return res.status(400).json({ error: 'enabled boolean is required' });
+    }
+    neuroEngine.setOnlineLearningEnabled(body.enabled);
+    const modelId = isValidNeuroModelId(body.modelId) ? body.modelId : 'p710_bio_modular';
+    return res.json({ onlineLearning: neuroEngine.getOnlineLearningStats(modelId) });
+  });
+
+  app.post('/api/neuroai/learn/reset', (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as { modelId?: unknown };
+    const modelId = isValidNeuroModelId(body.modelId) ? body.modelId : undefined;
+    const stats = neuroEngine.resetOnlineLearning(modelId);
+    return res.json({ onlineLearning: stats });
+  });
+
+  app.post('/api/neuroai/learn', (req: Request, res: Response) => {
+    const body = req.body as Partial<OnlineLearnRequest>;
+    if (
+      !isValidNeuroModelId(body.modelId) ||
+      typeof body.action !== 'string' ||
+      !isValidLearningEventType(body.eventType) ||
+      !isFiniteNumber(body.observedRiskTarget) ||
+      !isFiniteNumber(body.observedProgTarget) ||
+      !Array.isArray(body.featHistory24) ||
+      body.featHistory24.length === 0 ||
+      body.featHistory24.length > 24 ||
+      !Array.isArray(body.state73) ||
+      body.state73.length !== 73
+    ) {
+      return res.status(400).json({ error: 'Invalid online learning transition payload' });
+    }
+
+    const safeFeatHistory: number[][] = body.featHistory24.map((row) =>
+      Array.isArray(row) && row.length === 24
+        ? row.map((v) => (isFiniteNumber(v) ? Math.max(-50, Math.min(50, v)) : 0))
+        : new Array<number>(24).fill(0),
+    );
+    const safeState73 = body.state73.map((v) =>
+      isFiniteNumber(v) ? Math.max(-50, Math.min(50, v)) : 0,
+    );
+    const safeCandFeatures =
+      Array.isArray(body.candidateFeatures11) && body.candidateFeatures11.length === 11
+        ? body.candidateFeatures11.map((v) =>
+            isFiniteNumber(v) ? Math.max(-50, Math.min(50, v)) : 0,
+          )
+        : undefined;
+
+    const stats = neuroEngine.learnFromTransition({
+      modelId: body.modelId,
+      action: body.action.slice(0, 32),
+      featHistory24: safeFeatHistory,
+      state73: safeState73,
+      candidateFeatures11: safeCandFeatures,
+      eventType: body.eventType,
+      observedRiskTarget: Math.max(0.01, Math.min(0.99, body.observedRiskTarget)),
+      observedProgTarget: Math.max(-1.0, Math.min(1.5, body.observedProgTarget)),
+    });
+
+    return res.json({ onlineLearning: stats });
   });
 
   // 2. Scenario catalog
@@ -282,7 +401,11 @@ async function createApp() {
       return res.status(400).json({ error: 'Invalid telemetry frame' });
     }
     latestLiveTelemetry = frame as TelemetryFrame;
-    return res.json({ received: true, serverTimestampMs: Date.now() });
+    return res.json({
+      received: true,
+      serverTimestampMs: Date.now(),
+      onlineLearning: neuroEngine.getOnlineLearningStats('p710_bio_modular'),
+    });
   });
 
   app.get('/api/telemetry/live', (_req: Request, res: Response) => {

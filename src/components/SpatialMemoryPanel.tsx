@@ -64,11 +64,11 @@ function renderSpatialMemoryScene(params: {
   const w = cssW;
   const h = cssH;
 
-  // Deep tactical gradient backdrop
+  // Deep graphite topographic backdrop
   const bg = ctx.createRadialGradient(w * 0.5, h * 0.52, 12, w * 0.5, h * 0.5, w * 0.72);
-  bg.addColorStop(0, '#0c1526');
-  bg.addColorStop(0.65, '#070c16');
-  bg.addColorStop(1, '#050810');
+  bg.addColorStop(0, '#13171F');
+  bg.addColorStop(0.65, '#0C0F14');
+  bg.addColorStop(1, '#080A0E');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
@@ -590,12 +590,12 @@ export const SpatialMemoryPanel: React.FC<SpatialMemoryPanelProps> = ({ telemetr
 
   return (
     <>
-      <div className="flex h-full flex-col border border-slate-800/90 bg-[#0b1018] p-2.5">
+      <div className="flex h-full flex-col rounded-lg border border-white/[0.08] bg-[#101624]/85 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.35)]">
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-200 min-w-0">
-            <Layers className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-100 min-w-0">
+            <Layers className="h-3.5 w-3.5 text-sky-400 shrink-0" />
             <span className="truncate">Spatial Memory</span>
-            <span className="font-mono-tabular text-[10px] font-normal text-cyan-300/90 shrink-0">
+            <span className="font-mono-tabular text-[10px] font-normal text-slate-400 shrink-0">
               ({stats.landmarks} nodes)
             </span>
           </div>
@@ -604,7 +604,7 @@ export const SpatialMemoryPanel: React.FC<SpatialMemoryPanelProps> = ({ telemetr
             <button
               type="button"
               onClick={() => setViewMode((m) => (m === 'iso' ? 'top' : 'iso'))}
-              className="border border-slate-700/80 bg-[#080c13] px-1.5 py-0.5 text-[9.5px] font-medium text-slate-300 hover:border-cyan-500/70 hover:text-cyan-200 transition-colors"
+              className="rounded border border-white/[0.1] bg-[#070A12] px-1.5 py-0.5 text-[9.5px] font-medium text-slate-300 hover:border-sky-400/40 hover:text-white transition-colors"
               title="Toggle 2.5D Isometric vs Top-Down Atlas"
             >
               {viewMode === 'iso' ? '2.5D Iso' : 'Top Map'}
@@ -612,7 +612,7 @@ export const SpatialMemoryPanel: React.FC<SpatialMemoryPanelProps> = ({ telemetr
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="inline-flex items-center gap-1 text-[10px] font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+              className="inline-flex items-center gap-1 text-[10px] font-medium text-sky-400 hover:text-sky-300 transition-colors"
               title="Expand Full Spatial Memory Atlas"
             >
               <Maximize2 className="h-3 w-3" />
@@ -623,23 +623,23 @@ export const SpatialMemoryPanel: React.FC<SpatialMemoryPanelProps> = ({ telemetr
         <div
           ref={inlineBoxRef}
           onClick={() => setExpanded(true)}
-          className="relative flex-1 cursor-pointer overflow-hidden border border-slate-800/90 bg-[#060a12] hover:border-cyan-500/50 transition-colors min-h-0"
+          className="relative flex-1 cursor-pointer overflow-hidden rounded-md border border-white/[0.07] bg-[#070A12] hover:border-sky-400/40 transition-colors min-h-0"
           title="Click to inspect full-size Spatial Memory Atlas"
         >
           <canvas ref={inlineCanvasRef} className="absolute inset-0 block h-full w-full" />
 
           {/* Bottom-right micro legend */}
-          <div className="pointer-events-none absolute right-1.5 bottom-1 flex items-center gap-2 bg-[#060a12]/80 px-1.5 py-0.5 text-[9px] text-slate-300">
+          <div className="pointer-events-none absolute right-1.5 bottom-1 flex items-center gap-2 rounded bg-[#070A12]/85 px-1.5 py-0.5 text-[9px] text-slate-300">
             <span className="inline-flex items-center gap-1">
-              <span className="h-1.5 w-1.5 bg-teal-400" />
+              <span className="h-1.5 w-1.5 rounded-[1px] bg-emerald-400" />
               Trail
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-1.5 w-1.5 bg-amber-400" />
+              <span className="h-1.5 w-1.5 rounded-[1px] bg-amber-400" />
               Memorized
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-1.5 w-1.5 bg-red-500" />
+              <span className="h-1.5 w-1.5 rounded-[1px] bg-rose-500" />
               Dynamic
             </span>
           </div>
@@ -649,11 +649,11 @@ export const SpatialMemoryPanel: React.FC<SpatialMemoryPanelProps> = ({ telemetr
       {/* Expanded Full-Screen Spatial Memory Atlas Modal */}
       {expanded && (
         <div
-          className="fixed inset-x-6 top-14 bottom-6 z-40 mx-auto flex max-w-5xl flex-col border border-slate-700 bg-[#0a0f18] text-slate-100 shadow-2xl"
+          className="fixed inset-x-6 top-14 bottom-6 z-40 mx-auto flex max-w-5xl flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0B101B]/95 text-slate-100 shadow-[0_24px_80px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
           role="dialog"
           aria-label="SYNAPSE Spatial Memory Topographic Atlas"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5">
             <div>
               <h2 className="font-display text-base font-semibold tracking-tight text-slate-100">
                 SYNAPSE · Persistent Spatial Memory Atlas
@@ -667,14 +667,14 @@ export const SpatialMemoryPanel: React.FC<SpatialMemoryPanelProps> = ({ telemetr
               <button
                 type="button"
                 onClick={() => setViewMode((m) => (m === 'iso' ? 'top' : 'iso'))}
-                className="border border-cyan-600/70 bg-cyan-950/40 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:bg-cyan-900/50"
+                className="rounded-md border border-sky-400/50 bg-sky-500/15 px-3 py-1.5 text-xs font-medium text-sky-100 shadow-[0_0_14px_rgba(56,189,248,0.16)] hover:bg-sky-500/25 transition-all"
               >
                 View: {viewMode === 'iso' ? '2.5D Isometric' : 'Top-Down Atlas'}
               </button>
               <button
                 type="button"
                 onClick={() => setExpanded(false)}
-                className="inline-flex items-center gap-1.5 border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-500 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#101624] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-400/40 hover:text-white transition-colors"
               >
                 <X className="h-3.5 w-3.5" />
                 Close
@@ -682,7 +682,7 @@ export const SpatialMemoryPanel: React.FC<SpatialMemoryPanelProps> = ({ telemetr
             </div>
           </div>
 
-          <div className="relative flex-1 m-3 border border-slate-800 bg-[#060a12] min-h-0 overflow-hidden">
+          <div className="relative flex-1 m-3 overflow-hidden rounded-lg border border-white/[0.08] bg-[#070A12] min-h-0">
             <canvas
               ref={modalCanvasRef}
               className="absolute inset-0 block h-full w-full"

@@ -3,7 +3,7 @@
 
 @layer base {
   :root {
-    --font-display: 'Chakra Petch', sans-serif;
+    --font-display: 'IBM Plex Sans', 'Plus Jakarta Sans', sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   }
@@ -15,8 +15,8 @@
     width: 100%;
     margin: 0;
     padding: 0;
-    background-color: #090c12;
-    color: #f1f5f9;
+    background-color: #070a12;
+    color: #eef2ff;
     font-family: var(--font-sans);
   }
 }
@@ -30,21 +30,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom hairline scrollbars for drawers */
+/* Custom hairline scrollbars for luminous dark SaaS panels */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f17;
+  background: #070a12;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #273449;
-  border-radius: 3px;
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b4f6e;
+  background: rgba(56, 189, 248, 0.42);
 }

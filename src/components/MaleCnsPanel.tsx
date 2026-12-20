@@ -98,7 +98,7 @@ function renderRealConnectome(params: {
 
   const w = canvas.width;
   const h = canvas.height;
-  ctx.fillStyle = '#060a11';
+  ctx.fillStyle = '#0A0C10';
   ctx.fillRect(0, 0, w, h);
 
   const nodes = variant.nodes;
@@ -226,17 +226,17 @@ export const MaleCnsPanel: React.FC<MaleCnsPanelProps> = ({
   const readoutDn = mode3?.n_readout ?? 731;
 
   return (
-    <div className="flex h-full flex-col border border-slate-800/90 bg-[#0a0f17] p-2.5">
+    <div className="flex h-full flex-col rounded-lg border border-white/[0.08] bg-[#101624]/85 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.35)]">
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-200 min-w-0">
-          <Network className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-100 min-w-0">
+          <Network className="h-3.5 w-3.5 text-sky-400 shrink-0" />
           <span className="truncate">MaleCNS Connectome</span>
           <span className="font-normal text-slate-400 shrink-0">(Mode 3)</span>
         </div>
         <button
           type="button"
           onClick={onExpandConnectome}
-          className="text-[10px] font-medium text-cyan-400 hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0"
+          className="text-[10px] font-medium text-sky-400 hover:text-sky-300 transition-colors whitespace-nowrap shrink-0"
         >
           Inspect Graph
         </button>
@@ -248,7 +248,7 @@ export const MaleCnsPanel: React.FC<MaleCnsPanelProps> = ({
           type="button"
           onClick={onExpandConnectome}
           title="Click to open interactive MaleCNS neuron & synapse explorer"
-          className="col-span-8 relative flex items-center justify-center overflow-hidden border border-slate-800/90 bg-[#050911] hover:border-cyan-500/50 transition-colors"
+          className="col-span-8 relative flex items-center justify-center overflow-hidden rounded-md border border-white/[0.07] bg-[#070A12] hover:border-sky-400/40 transition-colors"
         >
           <img
             src="/assets/malecns_mode3_anatomical.svg"
@@ -256,21 +256,21 @@ export const MaleCnsPanel: React.FC<MaleCnsPanelProps> = ({
             className="h-full w-full object-contain"
           />
           {/* Subtle live circuit firing bar strip along bottom edge */}
-          <div className="pointer-events-none absolute inset-x-1.5 bottom-1 flex items-center gap-1.5 bg-[#050911]/85 px-1.5 py-0.5 text-[9px] font-mono-tabular text-slate-300">
-            <span className="inline-flex items-center gap-1 text-cyan-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+          <div className="pointer-events-none absolute inset-x-1.5 bottom-1 flex items-center gap-1.5 rounded bg-[#070A12]/90 px-1.5 py-0.5 text-[9px] font-mono-tabular text-slate-300">
+            <span className="inline-flex items-center gap-1 text-sky-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
               M {(telemetry?.t4t5MotionActivity ?? 0).toFixed(2)}
             </span>
-            <span className="inline-flex items-center gap-1 text-indigo-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+            <span className="inline-flex items-center gap-1 text-amber-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
               L {(telemetry?.loomingActivity ?? 0).toFixed(2)}
             </span>
-            <span className="inline-flex items-center gap-1 text-fuchsia-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-400" />
+            <span className="inline-flex items-center gap-1 text-slate-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
               CX {(telemetry?.cxHeadingActivity ?? 0).toFixed(2)}
             </span>
-            <span className="inline-flex items-center gap-1 text-teal-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+            <span className="inline-flex items-center gap-1 text-rose-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
               DN {(telemetry?.dnReadoutActivity ?? 0).toFixed(2)}
             </span>
           </div>
@@ -278,21 +278,21 @@ export const MaleCnsPanel: React.FC<MaleCnsPanelProps> = ({
 
         {/* Exact Anatomical Statistics */}
         <div className="col-span-4 flex flex-col justify-center space-y-1.5 text-[10.5px] font-mono-tabular">
-          <div className="flex items-center justify-between border-b border-slate-800/70 pb-1">
+          <div className="flex items-center justify-between border-b border-white/[0.06] pb-1">
             <span className="font-sans text-slate-400">Neurons</span>
             <span className="font-semibold text-slate-100">{neurons.toLocaleString()}</span>
           </div>
-          <div className="flex items-center justify-between border-b border-slate-800/70 pb-1">
+          <div className="flex items-center justify-between border-b border-white/[0.06] pb-1">
             <span className="font-sans text-slate-400">Edges</span>
-            <span className="font-semibold text-cyan-300">{directedEdges.toLocaleString()}</span>
+            <span className="font-semibold text-sky-300">{directedEdges.toLocaleString()}</span>
           </div>
-          <div className="flex items-center justify-between border-b border-slate-800/70 pb-1">
+          <div className="flex items-center justify-between border-b border-white/[0.06] pb-1">
             <span className="font-sans text-slate-400">T4/T5</span>
-            <span className="font-semibold text-teal-300">{t4t5Count.toLocaleString()}</span>
+            <span className="font-semibold text-emerald-400">{t4t5Count.toLocaleString()}</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="font-sans text-slate-400">DN Readout</span>
-            <span className="font-semibold text-fuchsia-300">{readoutDn.toLocaleString()}</span>
+            <span className="font-semibold text-amber-300">{readoutDn.toLocaleString()}</span>
           </div>
         </div>
       </div>
@@ -393,23 +393,23 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-x-4 top-14 bottom-4 z-30 mx-auto flex max-w-6xl flex-col border border-slate-800 bg-[#0b0f17] text-slate-100 shadow-2xl"
+      className="fixed inset-x-4 top-14 bottom-4 z-30 mx-auto flex max-w-6xl flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0B101B]/95 text-slate-100 shadow-[0_24px_80px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
       role="dialog"
       aria-label="SYNAPSE MaleCNS v1.0 Anatomical Connectome Explorer"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-6 py-4">
         <div>
           <h2 className="font-display text-lg font-semibold tracking-tight text-slate-100">
             SYNAPSE · MaleCNS v1.0 Anatomical Connectome
           </h2>
           <p className="mt-0.5 text-xs text-slate-400">
             Rendered directly from real neuron body IDs and directed synaptic edges in{' '}
-            <span className="font-mono text-cyan-300">malecns_graphs.json</span> ({maleCns?.source ?? 'male-cns:v1.0'})
+            <span className="font-mono text-sky-300">malecns_graphs.json</span> ({maleCns?.source ?? 'male-cns:v1.0'})
           </p>
         </div>
         <div className="flex items-center gap-2">
           {/* Interactive Real Graph Variant Switcher */}
-          <div className="flex items-center border border-slate-800 bg-[#080c13] p-0.5 text-[11px]">
+          <div className="flex items-center rounded-lg border border-white/[0.08] bg-[#070A12] p-0.5 text-[11px]">
             {(
               [
                 { key: 'mode3', label: 'Mode 3 (1,674n)' },
@@ -421,9 +421,9 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
                 key={v.key}
                 type="button"
                 onClick={() => setSelectedVariantKey(v.key)}
-                className={`px-2.5 py-1 font-medium transition-colors ${
+                className={`rounded-md px-2.5 py-1 font-medium transition-all ${
                   selectedVariantKey === v.key
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50'
+                    ? 'bg-sky-500/15 text-sky-100 border border-sky-400/50 shadow-[0_0_14px_rgba(56,189,248,0.16)]'
                     : 'text-slate-400 hover:text-slate-200 border border-transparent'
                 }`}
               >
@@ -435,7 +435,7 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-500 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#101624] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-400/40 hover:text-white transition-colors"
           >
             <X className="h-3.5 w-3.5" />
             Return to 3D
@@ -458,7 +458,7 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
                 </span>
               </div>
 
-              <div className="relative border border-slate-800 bg-[#060a11] p-2">
+              <div className="relative rounded-lg border border-white/[0.08] bg-[#070A12] p-2">
                 <canvas
                   ref={fullCanvasRef}
                   width={820}
@@ -468,7 +468,7 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
                 />
                 <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-400 px-1">
                   <span className="inline-flex items-center gap-1.5">
-                    <Crosshair className="h-3 w-3 text-cyan-400" />
+                    <Crosshair className="h-3 w-3 text-sky-400" />
                     Click any neuron to inspect real MaleCNS Body ID &amp; synaptic pathways
                   </span>
                   <span>
@@ -480,29 +480,29 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
 
               {/* Selected Neuron Real Inspector Bar */}
               {inspectedNeuron && (
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 border border-cyan-500/40 bg-cyan-950/20 px-3.5 py-2 text-xs font-mono-tabular">
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-400/50 bg-sky-500/12 px-3.5 py-2 text-xs font-mono-tabular shadow-[0_0_16px_rgba(56,189,248,0.14)]">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <span className="font-semibold text-cyan-300">
+                    <span className="font-semibold text-[#8EC0FA]">
                       Neuron Body ID #{inspectedNeuron.node.id}
                     </span>
-                    <span className="font-sans text-slate-200">
+                    <span className="font-sans text-zinc-200">
                       {maleCns.groupMeta[inspectedNeuron.node.g]?.label ?? inspectedNeuron.node.g}
                     </span>
-                    <span className="text-slate-400">
+                    <span className="text-zinc-400">
                       3D Pos: ({inspectedNeuron.node.p[0].toFixed(2)}, {inspectedNeuron.node.p[1].toFixed(2)},{' '}
                       {inspectedNeuron.node.p[2].toFixed(2)})
                     </span>
                   </div>
                   <div className="flex items-center gap-3 text-[11px]">
                     <span className="text-emerald-300">Out: {inspectedNeuron.outEdges}</span>
-                    <span className="text-sky-300">In: {inspectedNeuron.inEdges}</span>
-                    <span className="text-amber-300">
+                    <span className="text-[#8EC0FA]">In: {inspectedNeuron.inEdges}</span>
+                    <span className="text-[#E5A93C]">
                       Sampled Synapses: {inspectedNeuron.totalSynWeight.toLocaleString()}
                     </span>
                     <button
                       type="button"
                       onClick={() => setSelectedNodeIdx(null)}
-                      className="text-slate-400 hover:text-white underline font-sans"
+                      className="text-zinc-400 hover:text-white underline font-sans"
                     >
                       Clear
                     </button>
@@ -511,10 +511,10 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
               )}
 
               {/* Circuit Group Breakdown */}
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-300">
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-zinc-300">
                 {Object.entries(activeVariant.group_counts).map(([gk, cnt]) => {
                   const meta = maleCns.groupMeta[gk];
-                  const swatch = CIRCUIT_PALETTE[gk] ?? meta?.color ?? '#38bdf8';
+                  const swatch = CIRCUIT_PALETTE[gk] ?? meta?.color ?? '#60a5fa';
                   return (
                     <span key={gk} className="inline-flex items-center gap-1.5">
                       <span
@@ -522,7 +522,7 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
                         style={{ backgroundColor: swatch }}
                       />
                       <span>{meta?.label ?? gk}:</span>
-                      <strong className="font-mono-tabular text-slate-100">{cnt.toLocaleString()}</strong>
+                      <strong className="font-mono-tabular text-zinc-100">{cnt.toLocaleString()}</strong>
                     </span>
                   );
                 })}
@@ -532,27 +532,27 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
             {/* Right Stats Column */}
             <div className="lg:col-span-4 space-y-4">
               {/* Anatomical Dataset Reference Table */}
-              <div className="border border-slate-800 bg-[#090d14] p-4 text-xs">
+              <div className="rounded-lg border border-white/[0.08] bg-[#101624]/85 p-4 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                 <div className="mb-2.5 flex items-center gap-1.5 font-semibold text-slate-100">
-                  <Layers className="h-3.5 w-3.5 text-cyan-400" />
+                  <Layers className="h-3.5 w-3.5 text-sky-400" />
                   <span>Anatomical Dataset Overview</span>
                 </div>
                 <table className="w-full border-collapse text-left text-[11px]">
                   <thead>
-                    <tr className="border-b border-slate-800 text-slate-400">
+                    <tr className="border-b border-white/[0.08] text-slate-400">
                       <th className="pb-1.5 font-medium">Network</th>
                       <th className="pb-1.5 text-right font-medium">Neurons</th>
                       <th className="pb-1.5 text-right font-medium">Directed Edges</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+                  <tbody className="divide-y divide-white/[0.06] font-mono-tabular">
                     {(maleCns.anatomicalDatasets ?? []).map((row) => (
                       <tr key={row.id}>
                         <td className="py-1.5 font-sans text-slate-200">{row.network}</td>
                         <td className="py-1.5 text-right text-slate-100">
                           {row.neurons.toLocaleString()}
                         </td>
-                        <td className="py-1.5 text-right text-cyan-300">
+                        <td className="py-1.5 text-right text-sky-300">
                           {row.directedEdges >= 1_000_000
                             ? `${(row.directedEdges / 1_000_000).toFixed(2)}M`
                             : row.directedEdges.toLocaleString()}
@@ -569,19 +569,19 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
               </div>
 
               {/* Active Variant Calibration Summary */}
-              <div className="border border-slate-800 bg-[#090d14] p-4 text-xs">
+              <div className="rounded-lg border border-white/[0.08] bg-[#101624]/85 p-4 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                 <div className="mb-2.5 flex items-center gap-1.5 font-semibold text-slate-100">
-                  <Cpu className="h-3.5 w-3.5 text-cyan-400" />
+                  <Cpu className="h-3.5 w-3.5 text-sky-400" />
                   <span>{activeVariant.label} Calibration</span>
                 </div>
                 <div className="space-y-2 font-mono-tabular">
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-400">Sensory Inputs</span>
-                    <span>{activeVariant.n_sensory.toLocaleString()}</span>
+                    <span className="text-slate-100">{activeVariant.n_sensory.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-400">Readout (DN + VNC)</span>
-                    <span className="text-fuchsia-300">{activeVariant.n_readout.toLocaleString()}</span>
+                    <span className="text-amber-300">{activeVariant.n_readout.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-400">Best Val Loss</span>
@@ -593,38 +593,38 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
                   </div>
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-400">Calibrated Brier</span>
-                    <span className="text-cyan-300">
+                    <span className="text-sky-300">
                       {activeVariant.val_brier_cal > 0 ? activeVariant.val_brier_cal.toFixed(4) : '—'}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-400">Calibrated ECE</span>
-                    <span>
+                    <span className="text-slate-200">
                       {activeVariant.val_ece_cal > 0 ? activeVariant.val_ece_cal.toFixed(4) : '—'}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-400">Mean Synaptic Gain g_ij</span>
-                    <span>{activeVariant.g_ij_mean.toFixed(4)}</span>
+                    <span className="text-slate-200">{activeVariant.g_ij_mean.toFixed(4)}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="border border-slate-800 bg-[#090d14] p-4 text-xs">
+              <div className="rounded-lg border border-white/[0.08] bg-[#101624]/85 p-4 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                 <div className="mb-2 flex items-center gap-1.5 font-semibold text-slate-100">
-                  <Activity className="h-3.5 w-3.5 text-cyan-400" />
+                  <Activity className="h-3.5 w-3.5 text-amber-400" />
                   <span>E.6 Motion Transmission Audit</span>
                 </div>
                 <div className="space-y-1.5 font-mono-tabular text-[11px]">
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-400">T4/T5 Path Gain Ratio</span>
-                    <span className="text-cyan-300">
+                    <span className="text-sky-300">
                       {maleCns.fullTraced.e6_findings.variant_path_gain_ratio_t4t5}×
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-400">Mode 3 Dir. Readability</span>
-                    <span>{maleCns.fullTraced.e6_findings.directional_readability_mode3}</span>
+                    <span className="text-slate-200">{maleCns.fullTraced.e6_findings.directional_readability_mode3}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-400">Relay-Restored Readability</span>
@@ -642,10 +642,10 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
             <div className="mb-2 text-xs font-medium text-slate-200">
               MaleCNS V2 Stage 5 Closed-Loop Ablations (Seed 71203 · Trained Results)
             </div>
-            <div className="overflow-x-auto border border-slate-800 bg-[#090d14]">
+            <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#070A12]">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-800 text-slate-400">
+                  <tr className="border-b border-white/[0.08] text-slate-400">
                     <th className="px-3 py-2 font-medium">Experiment Arm</th>
                     <th className="px-3 py-2 font-medium text-right">Best Epoch</th>
                     <th className="px-3 py-2 font-medium text-right">Train Time</th>
@@ -653,9 +653,9 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
                     <th className="px-3 py-2 font-medium text-right">Peak Pair Rate</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70 font-mono-tabular">
+                <tbody className="divide-y divide-white/[0.06] font-mono-tabular">
                   {maleCns.v2Ablations.map((arm) => (
-                    <tr key={arm.arm} className="hover:bg-slate-900/50">
+                    <tr key={arm.arm} className="hover:bg-white/[0.03]">
                       <td className="px-3 py-2 font-sans text-slate-100">{arm.arm}</td>
                       <td className="px-3 py-2 text-right text-slate-300">{arm.best_epoch}</td>
                       <td className="px-3 py-2 text-right text-slate-300">
@@ -664,7 +664,7 @@ export const MaleCnsDrawer: React.FC<MaleCnsDrawerProps> = ({
                       <td className="px-3 py-2 text-right text-emerald-400">
                         {(arm.best_sel_goal_rate * 100).toFixed(1)}%
                       </td>
-                      <td className="px-3 py-2 text-right text-cyan-300">
+                      <td className="px-3 py-2 text-right text-sky-300">
                         {(arm.best_sel_pair_rate * 100).toFixed(1)}%
                       </td>
                     </tr>

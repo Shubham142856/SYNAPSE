@@ -7,59 +7,42 @@ interface SynapseLogoProps {
 export const SynapseLogo: React.FC<SynapseLogoProps> = ({ className = '' }) => {
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      {/* Custom Geometric Synaptic Connectome Emblem */}
-      <svg
-        width="26"
-        height="26"
-        viewBox="0 0 28 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <rect
-          x="1"
-          y="1"
-          width="26"
-          height="26"
-          rx="4"
-          fill="#07121e"
-          stroke="#0ea5e9"
-          strokeOpacity="0.45"
-        />
-        {/* Synaptic pathways */}
-        <path
-          d="M7 9.5C11 9.5 12 14 14 14C16 14 17 9.5 21 9.5"
-          stroke="#22d3ee"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M7 18.5C11 18.5 12 14 14 14C16 14 17 18.5 21 18.5"
-          stroke="#818cf8"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M14 6.5V21.5"
-          stroke="#2dd4bf"
-          strokeWidth="1.2"
-          strokeOpacity="0.65"
-          strokeLinecap="round"
-        />
-        {/* Anatomical nodes */}
-        <circle cx="7" cy="9.5" r="2" fill="#22d3ee" />
-        <circle cx="21" cy="9.5" r="2" fill="#e879f9" />
-        <circle cx="7" cy="18.5" r="2" fill="#818cf8" />
-        <circle cx="21" cy="18.5" r="2" fill="#2dd4bf" />
-        <circle cx="14" cy="14" r="2.7" fill="#38bdf8" />
-        <circle cx="14" cy="14" r="1.2" fill="#e0f2fe" />
-      </svg>
+      {/* Luminous Sapphire Glass Emblem Container */}
+      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-sky-400/35 bg-gradient-to-b from-sky-400/20 to-blue-600/10 shadow-[0_0_16px_rgba(56,189,248,0.22),inset_0_1px_0_rgba(255,255,255,0.2)]">
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2.25L20.5 7.15V16.85L12 21.75L3.5 16.85V7.15L12 2.25Z"
+            stroke="#7DD3FC"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M6.5 9.25H10.1L12 12L13.9 9.25H17.5"
+            stroke="#F8FAFC"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M6.5 14.75H10.1L12 12L13.9 14.75H17.5"
+            stroke="#60A5FA"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="12" cy="12" r="1.45" fill="#38BDF8" />
+        </svg>
+      </span>
 
-      {/* Stylized SYNAPSE/ Wordmark */}
-      <span className="font-display text-[15px] font-bold tracking-[0.14em] text-white inline-flex items-center">
+      {/* Clean Architectural Engineering Wordmark */}
+      <span className="font-display text-[14px] font-semibold tracking-[0.14em] text-slate-100 whitespace-nowrap">
         SYNAPSE
-        <span className="ml-0.5 inline-block -skew-x-12 text-cyan-400 font-extrabold">/</span>
       </span>
     </div>
   );

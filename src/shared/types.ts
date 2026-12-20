@@ -270,6 +270,37 @@ export interface NeuroInferRequest {
   candidates11: Array<{ action: string; features: number[] }>;
 }
 
+export type OnlineLearningEventType =
+  | 'collision'
+  | 'near_miss'
+  | 'evade_success'
+  | 'waypoint_progress'
+  | 'steady_cruise';
+
+export interface OnlineLearningStats {
+  enabled: boolean;
+  steps: number;
+  riskLossEma: number;
+  progLossEma: number;
+  weightDeltaNorm: number;
+  collisionCount: number;
+  nearMissCount: number;
+  safeProgressCount: number;
+  lastLesson: string;
+  lastUpdatedMs: number;
+}
+
+export interface OnlineLearnRequest {
+  modelId: NeuroModelId;
+  action: string;
+  featHistory24: number[][];
+  state73: number[];
+  candidateFeatures11?: number[];
+  eventType: OnlineLearningEventType;
+  observedRiskTarget: number;
+  observedProgTarget: number;
+}
+
 export interface NeuroInferResponse {
   modelId: NeuroModelId;
   weightFile: string;
@@ -285,6 +316,7 @@ export interface NeuroInferResponse {
   };
   latentNorm?: number;
   latentSample?: number[];
+  onlineLearning?: OnlineLearningStats;
 }
 
 export interface PyBulletTraceFrame {

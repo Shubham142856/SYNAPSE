@@ -52,7 +52,7 @@ export const RightInstrumentRail: React.FC<RightInstrumentRailProps> = ({
 
     const w = canvas.width;
     const h = canvas.height;
-    ctx.fillStyle = '#060a11';
+    ctx.fillStyle = '#0A0C10';
     ctx.fillRect(0, 0, w, h);
 
     const cx = w * 0.5;
@@ -195,10 +195,10 @@ export const RightInstrumentRail: React.FC<RightInstrumentRailProps> = ({
 
     const w = canvas.width;
     const h = canvas.height;
-    ctx.fillStyle = '#060a11';
+    ctx.fillStyle = '#0A0C10';
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = '#1e293b';
+    ctx.strokeStyle = '#242A35';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(w * 0.5, 6);
@@ -267,12 +267,12 @@ export const RightInstrumentRail: React.FC<RightInstrumentRailProps> = ({
   const optPct = Math.round((telemetry?.opticalConfidence ?? 0.96) * 100);
 
   return (
-    <aside className="flex h-full w-[268px] shrink-0 flex-col gap-2.5 border-l border-slate-800/90 bg-[#0a0e16] p-2.5 overflow-y-auto">
+    <aside className="flex h-full w-[268px] shrink-0 flex-col gap-2.5 border-l border-white/[0.08] bg-[#0C111C]/90 p-2.5 overflow-y-auto backdrop-blur-md">
       {/* 1. Live 360° LiDAR & Threat Radar (Instantaneous Sensor View) */}
-      <section className="border border-slate-800/90 bg-[#0b1018] p-2.5">
-        <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-200">
+      <section className="rounded-lg border border-white/[0.08] bg-[#101624]/85 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.35)]">
+        <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-100">
           <span className="inline-flex items-center gap-1.5">
-            <Radar className="h-3.5 w-3.5 text-cyan-400" />
+            <Radar className="h-3.5 w-3.5 text-sky-400" />
             LiDAR &amp; Threat Radar
           </span>
           <span className="font-mono-tabular text-[10px] text-slate-400">
@@ -281,51 +281,51 @@ export const RightInstrumentRail: React.FC<RightInstrumentRailProps> = ({
               : '360° live'}
           </span>
         </div>
-        <div className="border border-slate-800/80 bg-[#060a11]">
+        <div className="overflow-hidden rounded-md border border-white/[0.07] bg-[#070A12]">
           <canvas ref={radarCanvasRef} width={240} height={154} className="w-full h-[150px] block" />
         </div>
         <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-400">
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 bg-emerald-400/70" />
+            <span className="h-2 w-2 rounded-[2px] bg-emerald-400/80" />
             Clear
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 bg-amber-400" />
+            <span className="h-2 w-2 rounded-[2px] bg-amber-400" />
             LiDAR Hit
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 bg-red-500" />
+            <span className="h-2 w-2 rounded-[2px] bg-rose-500" />
             Looming
           </span>
         </div>
       </section>
 
       {/* 2. Predicted Trajectories */}
-      <section className="border border-slate-800/90 bg-[#0b1018] p-2.5">
-        <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-200">
+      <section className="rounded-lg border border-white/[0.08] bg-[#101624]/85 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.35)]">
+        <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-100">
           <span className="inline-flex items-center gap-1.5">
-            <GitBranch className="h-3.5 w-3.5 text-cyan-400" />
+            <GitBranch className="h-3.5 w-3.5 text-sky-400" />
             Predicted Trajectories
           </span>
           <span className="font-mono-tabular text-[10px] text-emerald-400 truncate max-w-[96px]">
             {telemetry?.selectedAction ?? '—'}
           </span>
         </div>
-        <div className="border border-slate-800/80 bg-[#060a11]">
+        <div className="overflow-hidden rounded-md border border-white/[0.07] bg-[#070A12]">
           <canvas ref={trajCanvasRef} width={240} height={88} className="w-full h-[84px] block" />
         </div>
         <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-400">
           <span className="text-emerald-400">— Selected</span>
           <span className="text-sky-400">·· Candidate</span>
-          <span className="text-red-400">-- Blocked / Veto</span>
+          <span className="text-rose-400">-- Blocked / Veto</span>
         </div>
       </section>
 
       {/* 3. Rover State & Telemetry Table */}
-      <section className="flex-1 border border-slate-800/90 bg-[#0b1018] p-2.5">
-        <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-slate-200">
+      <section className="flex-1 rounded-lg border border-white/[0.08] bg-[#101624]/85 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.35)]">
+        <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-slate-100">
           <span className="inline-flex items-center gap-1.5">
-            <Gauge className="h-3.5 w-3.5 text-cyan-400" />
+            <Gauge className="h-3.5 w-3.5 text-sky-400" />
             State &amp; Telemetry
           </span>
           <span className="font-mono-tabular text-[10px] text-slate-400">
@@ -334,28 +334,28 @@ export const RightInstrumentRail: React.FC<RightInstrumentRailProps> = ({
         </div>
 
         <dl className="space-y-1.5 text-[11px] font-mono-tabular">
-          <div className="flex justify-between border-b border-slate-800/60 pb-1">
+          <div className="flex justify-between border-b border-white/[0.06] pb-1">
             <dt className="font-sans text-slate-400">Maneuver</dt>
             <dd className="font-sans font-semibold text-emerald-400">{readableAction}</dd>
           </div>
-          <div className="flex justify-between border-b border-slate-800/60 pb-1">
+          <div className="flex justify-between border-b border-white/[0.06] pb-1">
             <dt className="font-sans text-slate-400">Goal Distance</dt>
             <dd className="text-slate-100">
               {telemetry ? `${telemetry.goalDistanceM.toFixed(1)} m` : '—'}
             </dd>
           </div>
-          <div className="flex justify-between border-b border-slate-800/60 pb-1">
+          <div className="flex justify-between border-b border-white/[0.06] pb-1">
             <dt className="font-sans text-slate-400">Velocity</dt>
             <dd className="text-slate-100">
               {telemetry ? `${telemetry.speedMps.toFixed(2)} m/s` : '0.00 m/s'}
             </dd>
           </div>
-          <div className="flex justify-between border-b border-slate-800/60 pb-1">
+          <div className="flex justify-between border-b border-white/[0.06] pb-1">
             <dt className="font-sans text-slate-400">Min Clearance</dt>
             <dd
               className={
                 telemetry && telemetry.minClearanceM < 1.2
-                  ? 'text-red-400 font-semibold'
+                  ? 'text-rose-400 font-semibold'
                   : telemetry && telemetry.minClearanceM < 2.2
                     ? 'text-amber-300'
                     : 'text-emerald-400'
@@ -364,19 +364,19 @@ export const RightInstrumentRail: React.FC<RightInstrumentRailProps> = ({
               {telemetry ? `${telemetry.minClearanceM.toFixed(2)} m` : '—'}
             </dd>
           </div>
-          <div className="flex justify-between border-b border-slate-800/60 pb-1">
+          <div className="flex justify-between border-b border-white/[0.06] pb-1">
             <dt className="font-sans text-slate-400">Whiskers (L / R)</dt>
             <dd>
-              <span className={telemetry?.whiskerLeft ? 'text-red-400 font-semibold' : 'text-slate-400'}>
+              <span className={telemetry?.whiskerLeft ? 'text-rose-400 font-semibold' : 'text-slate-400'}>
                 L:{telemetry?.whiskerLeft ? 'CONTACT' : 'CLEAR'}
               </span>
               <span className="mx-1 text-slate-600">/</span>
-              <span className={telemetry?.whiskerRight ? 'text-red-400 font-semibold' : 'text-slate-400'}>
+              <span className={telemetry?.whiskerRight ? 'text-rose-400 font-semibold' : 'text-slate-400'}>
                 R:{telemetry?.whiskerRight ? 'CONTACT' : 'CLEAR'}
               </span>
             </dd>
           </div>
-          <div className="flex justify-between border-b border-slate-800/60 pb-1">
+          <div className="flex justify-between border-b border-white/[0.06] pb-1">
             <dt className="font-sans text-slate-400">Optical Visibility</dt>
             <dd
               className={
@@ -386,21 +386,21 @@ export const RightInstrumentRail: React.FC<RightInstrumentRailProps> = ({
               {optPct}%{optPct < 50 ? ' (Loom+Whisker)' : ''}
             </dd>
           </div>
-          <div className="flex justify-between border-b border-slate-800/60 pb-1">
+          <div className="flex justify-between border-b border-white/[0.06] pb-1">
             <dt className="font-sans text-slate-400">Collision Risk</dt>
             <dd
               className={
                 (activeScore?.pRisk ?? 0) >= 0.42
-                  ? 'text-red-400 font-semibold'
+                  ? 'text-rose-400 font-semibold'
                   : (activeScore?.pRisk ?? 0) >= 0.2
                     ? 'text-amber-300'
-                    : 'text-cyan-300'
+                    : 'text-slate-200'
               }
             >
               {activeScore ? activeScore.pRisk.toFixed(3) : '—'}
             </dd>
           </div>
-          <div className="flex justify-between border-b border-slate-800/60 pb-1">
+          <div className="flex justify-between border-b border-white/[0.06] pb-1">
             <dt className="font-sans text-slate-400">Compute Latency</dt>
             <dd className="text-emerald-400">
               {neuroInference ? `${neuroInference.inferenceMs.toFixed(1)} ms` : '—'}
@@ -408,7 +408,7 @@ export const RightInstrumentRail: React.FC<RightInstrumentRailProps> = ({
           </div>
           <div className="flex justify-between">
             <dt className="font-sans text-slate-400">Controller</dt>
-            <dd className="text-cyan-300 truncate max-w-[130px]">
+            <dd className="text-slate-200 truncate max-w-[130px]">
               {activeReplay ? activeReplay.summary.model : MODEL_NAMES[activeNeuroModel]}
             </dd>
           </div>

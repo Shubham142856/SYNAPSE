@@ -17,8 +17,11 @@ import type {
   DriveMode,
   EnvironmentCondition,
   InteractionTool,
+  MaleCnsPayload,
   NeuroInferResponse,
   NeuroModelId,
+  OnlineLearningEventType,
+  OnlineLearningStats,
   PyBulletReplayDetail,
   PyBulletTraceFrame,
   ScenarioId,
@@ -31,6 +34,7 @@ import { buildEnvironment } from './buildEnvironment.ts';
 import { createPerceptionRig, type OverlayVisibility } from './perceptionAndOverlays.ts';
 import { buildFeatV3, buildPhaseE3Inputs } from './neuroFeatures.ts';
 import { createCustomHurdleActor, type CustomHurdleActor } from './customHurdles.ts';
+import { createBrainConnectome3DRig, type BrainSceneState } from './brainConnectome3D.ts';
 
 // Module-scope pre-allocated math objects (zero GC in render loop)
 const _normalVec = new THREE.Vector3();
@@ -45,6 +49,32 @@ const _mastWorldDir = new THREE.Vector3();
 const _raycaster = new THREE.Raycaster();
 const _pointerNdc = new THREE.Vector2();
 const _orbitOffset = new THREE.Vector3();
+const _brainAnchor = new THREE.Vector3(0, 420, 0);
+const _brainBgColor = new THREE.Color('#020408');
+
+export interface CinemaCameraRig {
+  active: boolean;
+  distance: number;
+  height: number;
+  azimuthRad: number;
+  lookAhead: number;
+  lookHeight: number;
+  fov: number;
+  dampRate: number;
+  snapNext?: boolean;
+}
+
+export interface CinemaDirectorApi {
+  setCinemaRig: (rig: CinemaCameraRig | null) => void;
+  setBrainScene: (state: BrainSceneState | null) => void;
+  setMaleCnsData: (payload: MaleCnsPayload | null) => void;
+  setEnvironment: (cond: EnvironmentCondition) => void;
+  spawnHurdleAhead: (tool: 'drop_boulder' | 'drop_barrier' | 'spawn_looming') => void;
+  clearHurdles: () => void;
+  renderNow: () => void;
+  setExportResolution: (width: number, height: number) => void;
+  restoreViewportResolution: () => void;
+}
 
 export interface SimulationControlsProps {
   scenarioId: ScenarioId;
@@ -63,8 +93,10 @@ export interface SimulationControlsProps {
   overlays: OverlayVisibility;
   activeNeuroModel: NeuroModelId;
   activeReplay: PyBulletReplayDetail | null;
+  onlineLearningEnabled?: boolean;
   onTelemetry: (frame: TelemetryFrame) => void;
   onNeuroInference: (resp: NeuroInferResponse) => void;
+  onOnlineLearningUpdate?: (stats: OnlineLearningStats) => void;
   onCustomHurdleCountChange?: (count: number) => void;
   onReplayFrameUpdate?: (info: { index: number; total: number; frame: PyBulletTraceFrame }) => void;
   onCustomWaypointSet?: (pt: Vec2 | null) => void;
@@ -76,6 +108,9 @@ export interface SimulationControlsProps {
     targetX: number;
     targetZ: number;
   }) => void;
+  directorApiRef?: React.MutableRefObject<CinemaDirectorApi | null>;
+  hideZoomControls?: boolean;
+  onCanvasReady?: (canvas: HTMLCanvasElement | null) => void;
 }
 
 export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
@@ -92,12 +127,17 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
   overlays,
   activeNeuroModel,
   activeReplay,
+  onlineLearningEnabled = true,
   onTelemetry,
   onNeuroInference,
+  onOnlineLearningUpdate,
   onCustomHurdleCountChange,
   onReplayFrameUpdate,
   onCustomWaypointSet,
   onBackendPlannerSync,
+  directorApiRef,
+  hideZoomControls = false,
+  onCanvasReady,
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [contextLost, setContextLost] = useState(false);
@@ -116,12 +156,15 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
     overlays,
     activeNeuroModel,
     activeReplay,
+    onlineLearningEnabled,
     onTelemetry,
     onNeuroInference,
+    onOnlineLearningUpdate,
     onCustomHurdleCountChange,
     onReplayFrameUpdate,
     onCustomWaypointSet,
     onBackendPlannerSync,
+    onCanvasReady,
   });
 
   propsRef.current = {
@@ -135,12 +178,15 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
     overlays,
     activeNeuroModel,
     activeReplay,
+    onlineLearningEnabled,
     onTelemetry,
     onNeuroInference,
+    onOnlineLearningUpdate,
     onCustomHurdleCountChange,
     onReplayFrameUpdate,
     onCustomWaypointSet,
     onBackendPlannerSync,
+    onCanvasReady,
   };
 
   // Expose imperative actions to React triggers
@@ -183,12 +229,13 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
     const mountEl: HTMLDivElement = container;
     setContextLost(false);
 
-    // 1. Create a SINGLE WebGLRenderer (no throwaway probe context or loseContext calls!)
+    // 1. Create a SINGLE WebGLRenderer (preserveDrawingBuffer enables live 1080p HD Showcase Video export)
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         powerPreference: 'default',
+        preserveDrawingBuffer: true,
       });
     } catch {
       setContextLost(true);
@@ -220,6 +267,7 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
     const height = Math.max(100, container.clientHeight || window.innerHeight);
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
+    propsRef.current.onCanvasReady?.(renderer.domElement);
 
     // WebGL context safety & automatic recovery handlers
     let glLost = false;
@@ -411,13 +459,17 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       lastTelemetryEmit: 0,
       selectedAction: 'forward' as CandidateActionName,
       navState: 'autonomous_cruise' as TelemetryFrame['navState'],
-      // Real NeuroAI inference state (FAFB-v783 P7.10 & Phase E.3)
+      // Real NeuroAI inference & online continual learning state (FAFB-v783 P7.10 & Phase E.3)
       featHistory24: [] as number[][],
       lastNeuroInferMs: 0,
       neuroInFlight: false,
+      lastLearnSentMs: 0,
+      learnInFlight: false,
       latestNeuroResp: null as NeuroInferResponse | null,
       prevHeadingRad: activeScenario.startHeadingRad,
       prevPitchRad: 0,
+      prevGoalDistM: null as number | null,
+      goalProgressAccumM: 0,
       // Real PyBullet recorded replay state
       replayIdxFloat: 0,
       lastReplayId: null as string | null,
@@ -521,7 +573,9 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       return base;
     };
 
+    let currentEnvCond: EnvironmentCondition = propsRef.current.environmentCondition;
     const applyEnvironmentCondition = (cond: EnvironmentCondition) => {
+      currentEnvCond = cond;
       const sunDist = 68;
       if (cond === 'night') {
         scene.background = new THREE.Color('#040710');
@@ -651,6 +705,8 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       simState.latestNeuroResp = null;
       simState.prevHeadingRad = activeScenario.startHeadingRad;
       simState.prevPitchRad = 0;
+      simState.prevGoalDistM = null;
+      simState.goalProgressAccumM = 0;
       simState.replayIdxFloat = 0;
       simState.lastReplayEmitIdx = -1;
       perceptionRig.clearTrail();
@@ -724,8 +780,162 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
     envConditionTriggerRef.current = applyEnvironmentCondition;
     spawnAheadTriggerRef.current = spawnHurdleAheadOfRover;
     clearHurdlesTriggerRef.current = clearAllCustomHurdles;
+    const brainRig = createBrainConnectome3DRig(_brainAnchor);
+    scene.add(brainRig.group);
+
+    // Zero-React-render cinema rig state for silky 60fps Showcase Video Director
+    let cinemaRig: CinemaCameraRig | null = null;
+    let brainSceneState: BrainSceneState | null = null;
+    let wasBrainActive = false;
+    let exportResOverride = false;
+
+    const applyDirectorCameraAndBrain = (stepDt: number): boolean => {
+      const brainActive = Boolean(brainSceneState && brainSceneState.active);
+      if (brainActive && brainSceneState) {
+        if (!wasBrainActive) {
+          scene.background = _brainBgColor;
+          scene.fog = null;
+          wasBrainActive = true;
+        }
+        brainRig.update(brainSceneState, stepDt);
+        controls.enabled = false;
+        const dive = THREE.MathUtils.clamp(brainSceneState.diveProgress, 0, 1);
+        const targetFov = 44 + dive * dive * 36;
+        if (Math.abs(camera.fov - targetFov) > 0.05) {
+          camera.fov = targetFov;
+          camera.updateProjectionMatrix();
+        }
+        const dist = Math.max(0.8, brainSceneState.distance);
+        const cosP = Math.cos(brainSceneState.pitchRad);
+        _camGoalPos.set(
+          _brainAnchor.x + Math.sin(brainSceneState.orbitAngleRad) * cosP * dist,
+          _brainAnchor.y + Math.sin(brainSceneState.pitchRad) * dist,
+          _brainAnchor.z + Math.cos(brainSceneState.orbitAngleRad) * cosP * dist,
+        );
+        camera.position.copy(_camGoalPos);
+        const holdRightShift =
+          brainSceneState.timeSec >= 10
+            ? (1 - Math.min(1, dive * 2.5)) * -3.4
+            : 0;
+        _rightVec.set(
+          Math.cos(brainSceneState.orbitAngleRad),
+          0,
+          -Math.sin(brainSceneState.orbitAngleRad),
+        );
+        controls.target.copy(_brainAnchor).addScaledVector(_rightVec, holdRightShift);
+        camera.lookAt(controls.target);
+        return true;
+      }
+
+      if (wasBrainActive) {
+        wasBrainActive = false;
+        brainRig.update(
+          {
+            active: false,
+            visibility: 0,
+            diveProgress: 0,
+            orbitAngleRad: 0,
+            pitchRad: 0,
+            distance: 18,
+            timeSec: 0,
+          },
+          stepDt,
+        );
+        applyEnvironmentCondition(currentEnvCond);
+      }
+
+      if (cinemaRig && cinemaRig.active) {
+        controls.enabled = false;
+        const targetFov = THREE.MathUtils.clamp(cinemaRig.fov, 22, 72);
+        if (Math.abs(camera.fov - targetFov) > 0.04) {
+          camera.fov = cinemaRig.snapNext
+            ? targetFov
+            : THREE.MathUtils.damp(camera.fov, targetFov, 5.5, stepDt);
+          camera.updateProjectionMatrix();
+        }
+        const worldAz = simState.headingRad + cinemaRig.azimuthRad;
+        _camGoalPos.set(
+          simState.x - Math.sin(worldAz) * cinemaRig.distance,
+          simState.y + cinemaRig.height,
+          simState.z - Math.cos(worldAz) * cinemaRig.distance,
+        );
+        _camGoalLook.set(
+          simState.x + Math.sin(simState.headingRad) * cinemaRig.lookAhead,
+          simState.y + cinemaRig.lookHeight,
+          simState.z + Math.cos(simState.headingRad) * cinemaRig.lookAhead,
+        );
+        if (cinemaRig.snapNext) {
+          camera.position.copy(_camGoalPos);
+          controls.target.copy(_camGoalLook);
+          cinemaRig.snapNext = false;
+        } else {
+          const d = Math.max(1.2, cinemaRig.dampRate);
+          camera.position.x = THREE.MathUtils.damp(camera.position.x, _camGoalPos.x, d, stepDt);
+          camera.position.y = THREE.MathUtils.damp(camera.position.y, _camGoalPos.y, d, stepDt);
+          camera.position.z = THREE.MathUtils.damp(camera.position.z, _camGoalPos.z, d, stepDt);
+          controls.target.x = THREE.MathUtils.damp(controls.target.x, _camGoalLook.x, d + 1.5, stepDt);
+          controls.target.y = THREE.MathUtils.damp(controls.target.y, _camGoalLook.y, d + 1.5, stepDt);
+          controls.target.z = THREE.MathUtils.damp(controls.target.z, _camGoalLook.z, d + 1.5, stepDt);
+        }
+        camera.lookAt(controls.target);
+      }
+      return false;
+    };
+
     zoomStepTriggerRef.current = applyCameraZoomStep;
     zoomResetTriggerRef.current = resetCameraZoom;
+
+    if (directorApiRef) {
+      directorApiRef.current = {
+        setCinemaRig: (rig) => {
+          cinemaRig = rig
+            ? { ...rig, snapNext: Boolean(rig.snapNext || cinemaRig?.snapNext) }
+            : null;
+        },
+        setBrainScene: (state) => {
+          brainSceneState = state ? { ...state } : null;
+        },
+        setMaleCnsData: (payload) => {
+          brainRig.setMaleCnsData(payload);
+        },
+        setEnvironment: (cond) => {
+          applyEnvironmentCondition(cond);
+        },
+        spawnHurdleAhead: (tool) => {
+          spawnHurdleAheadOfRover(tool);
+        },
+        clearHurdles: () => {
+          clearAllCustomHurdles();
+        },
+        renderNow: () => {
+          if (disposed || glLost) return;
+          applyDirectorCameraAndBrain(0.016);
+          try {
+            renderer.render(scene, camera);
+          } catch {
+            // Guard transient context state
+          }
+        },
+        setExportResolution: (w, h) => {
+          exportResOverride = true;
+          const capW = isSoftwareGl ? Math.min(w, 1280) : Math.min(w, 2560);
+          const capH = isSoftwareGl ? Math.min(h, 720) : Math.min(h, 1440);
+          renderer.setPixelRatio(1);
+          camera.aspect = capW / capH;
+          camera.updateProjectionMatrix();
+          renderer.setSize(capW, capH, false);
+        },
+        restoreViewportResolution: () => {
+          exportResOverride = false;
+          renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 1.5));
+          const w = Math.max(100, Math.floor(mountEl.clientWidth || window.innerWidth));
+          const h = Math.max(100, Math.floor(mountEl.clientHeight || window.innerHeight));
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        },
+      };
+    }
 
     // Pre-warm shaders once on hardware GPUs
     if (!isSoftwareGl) {
@@ -866,7 +1076,7 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
     const onResize = () => {
       cancelAnimationFrame(resizeRaf);
       resizeRaf = requestAnimationFrame(() => {
-        if (disposed || glLost) return;
+        if (disposed || glLost || exportResOverride) return;
         const w = Math.max(100, Math.floor(mountEl.clientWidth || window.innerWidth));
         const h = Math.max(100, Math.floor(mountEl.clientHeight || window.innerHeight));
         if (w === lastW && h === lastH) return;
@@ -995,6 +1205,8 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       const vzPrev = Math.cos(simState.headingRad) * simState.speedMps;
       let candidates: ReturnType<typeof evaluateFootprintCandidates>['candidates'] = [];
       let minClearanceM = 4.0;
+      let hadCollisionThisFrame = false;
+      let justCompletedWaypoint = false;
 
       // === MODE A: REAL PYBULLET RECORDED REPLAY TRACE ===
       if (curReplay && curReplay.trace.length > 0) {
@@ -1113,7 +1325,14 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
         // Check waypoint arrival
         if (goalPoint && dt > 0) {
           const distToGoal = Math.hypot(goalPoint.x - simState.x, goalPoint.z - simState.z);
+          if (simState.prevGoalDistM !== null) {
+            simState.goalProgressAccumM += simState.prevGoalDistM - distToGoal;
+          }
+          simState.prevGoalDistM = distToGoal;
           if (distToGoal < 2.35) {
+            justCompletedWaypoint = true;
+            simState.prevGoalDistM = null;
+            simState.goalProgressAccumM = 0;
             if (simState.customTarget) {
               simState.customTarget = null;
               propsRef.current.onCustomWaypointSet?.(null);
@@ -1206,77 +1425,111 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
             const neuro = simState.latestNeuroResp;
             const neuroAction = neuro?.recommendedAction ?? null;
             const neuroFwd = neuro?.actions.find((a) => a.action === 'forward');
-            const neuralHighRisk = Boolean(
-              neuroFwd && (neuroFwd.vetoed || neuroFwd.pRisk >= 0.42),
-            );
+            const neuralHighRisk =
+              curNeuroModel === 'p710_bio_modular'
+                ? Boolean(
+                    neuroFwd &&
+                      (neuroFwd.vetoed ||
+                        neuroFwd.pRisk >= 0.44 ||
+                        (neuroAction === 'brake' && neuroFwd.pRisk >= 0.36)),
+                  )
+                : Boolean(neuroFwd && (neuroFwd.vetoed || neuroFwd.pRisk >= 0.62));
 
-            // Sync autonomous maneuver directly with the active trained .npz model's recommendation
+            // Fuse goal-directed A* Swept-Footprint Lattice with real trained .npz neural policy:
+            // - For P7.10 (sensory-only connectome RNN): operate as lattice_bio_raw_veto safety shield
+            // - For E3 models (goal-conditioned 73-dim relational scorers): rank swept-free candidates jointly
             let effectiveAction: CandidateActionName = bestAction;
             if (neuro && bestAction !== 'reverse') {
-              if (neuroAction === 'brake' || neuralHighRisk) {
-                const leftSafe = candidates.find((c) => (c.action === 'arc_left' || c.action === 'pivot_left') && c.sweptFree);
-                const rightSafe = candidates.find((c) => (c.action === 'arc_right' || c.action === 'pivot_right') && c.sweptFree);
-                const neuroLeft = neuro.actions.find((a) => a.action === 'left' || a.action === 'arc_left' || a.action === 'pivot_left');
-                const neuroRight = neuro.actions.find((a) => a.action === 'right' || a.action === 'arc_right' || a.action === 'pivot_right');
-                if (leftSafe && rightSafe) {
-                  const leftUtil = neuroLeft?.utility ?? leftSafe.score;
-                  const rightUtil = neuroRight?.utility ?? rightSafe.score;
-                  effectiveAction = leftUtil >= rightUtil ? leftSafe.action : rightSafe.action;
-                } else if (leftSafe) {
-                  effectiveAction = leftSafe.action;
-                } else if (rightSafe) {
-                  effectiveAction = rightSafe.action;
+              if (curNeuroModel !== 'p710_bio_modular') {
+                const neuroMap = new Map(neuro.actions.map((a) => [a.action, a]));
+                const sweptSafe = candidates.filter((c) => c.sweptFree);
+                const unvetoedSafe = sweptSafe.filter((c) => !neuroMap.get(c.action)?.vetoed);
+                const pool = unvetoedSafe.length > 0 ? unvetoedSafe : sweptSafe;
+                if (pool.length > 0) {
+                  let bestJointScore = -Infinity;
+                  for (const c of pool) {
+                    const na = neuroMap.get(c.action);
+                    const neuralTerm = na
+                      ? 2.4 * na.predProg + 1.1 * na.utility - 2.6 * na.pRisk
+                      : 0;
+                    const joint = c.score + neuralTerm;
+                    if (joint > bestJointScore) {
+                      bestJointScore = joint;
+                      effectiveAction = c.action;
+                    }
+                  }
+                }
+              } else if (neuralHighRisk) {
+                const evasionPool = candidates.filter(
+                  (c) => c.action !== 'forward' && c.action !== 'reverse' && c.sweptFree,
+                );
+                if (evasionPool.length > 0) {
+                  const neuroLeft = neuro.actions.find((a) => a.action === 'left');
+                  const neuroRight = neuro.actions.find((a) => a.action === 'right');
+                  let bestScore = -Infinity;
+                  for (const c of evasionPool) {
+                    const isLeft = c.action === 'arc_left' || c.action === 'pivot_left';
+                    const na = isLeft ? neuroLeft : neuroRight;
+                    const neuralBias = na ? 1.8 * (na.predProg - 2.2 * na.pRisk) : 0;
+                    const combined = c.score + neuralBias;
+                    if (combined > bestScore) {
+                      bestScore = combined;
+                      effectiveAction = c.action;
+                    }
+                  }
                 } else {
                   effectiveAction = 'reverse';
                 }
-              } else if (neuroAction === 'left' || neuroAction === 'arc_left') {
-                const cand = candidates.find((c) => c.action === 'arc_left' && c.sweptFree);
-                if (cand) effectiveAction = 'arc_left';
-              } else if (neuroAction === 'pivot_left') {
-                const cand = candidates.find((c) => c.action === 'pivot_left' && c.sweptFree);
-                if (cand) effectiveAction = 'pivot_left';
-              } else if (neuroAction === 'right' || neuroAction === 'arc_right') {
-                const cand = candidates.find((c) => c.action === 'arc_right' && c.sweptFree);
-                if (cand) effectiveAction = 'arc_right';
-              } else if (neuroAction === 'pivot_right') {
-                const cand = candidates.find((c) => c.action === 'pivot_right' && c.sweptFree);
-                if (cand) effectiveAction = 'pivot_right';
-              } else if (neuroAction === 'reverse') {
-                effectiveAction = 'reverse';
-              } else if (neuroAction === 'forward' && fwdDiag?.sweptFree && Math.abs(angleErr) < 0.45) {
-                effectiveAction = 'forward';
+              } else if (bestAction === 'forward' || !fwdDiag?.sweptFree) {
+                effectiveAction = bestAction;
               }
             }
             simState.selectedAction = effectiveAction;
 
+            const activeEvading = neuralHighRisk || Boolean(fwdDiag && !fwdDiag.sweptFree) || tightCorridor;
+
             if (effectiveAction === 'reverse') {
               targetSpeed = -1.65;
-              targetYawRate = 0.72;
-              targetSteer = 0.45;
+              targetYawRate = angleErr >= 0 ? 0.72 : -0.72;
+              targetSteer = angleErr >= 0 ? 0.45 : -0.45;
               simState.navState = 'evading_looming_threat';
             } else if (effectiveAction === 'pivot_left') {
-              targetSpeed = neuroAction === 'brake' ? 0.35 : 0.75;
+              targetSpeed = neuroAction === 'brake' && neuralHighRisk ? 0.35 : 0.75;
               targetYawRate = 1.38;
               targetSteer = 0.54;
-              simState.navState = tightCorridor || neuralHighRisk ? 'evading_looming_threat' : 'chicane_precision';
+              simState.navState = activeEvading ? 'evading_looming_threat' : 'chicane_precision';
             } else if (effectiveAction === 'pivot_right') {
-              targetSpeed = neuroAction === 'brake' ? 0.35 : 0.75;
+              targetSpeed = neuroAction === 'brake' && neuralHighRisk ? 0.35 : 0.75;
               targetYawRate = -1.38;
               targetSteer = -0.54;
-              simState.navState = tightCorridor || neuralHighRisk ? 'evading_looming_threat' : 'chicane_precision';
+              simState.navState = activeEvading ? 'evading_looming_threat' : 'chicane_precision';
             } else if (effectiveAction === 'arc_left') {
-              targetSpeed = neuroAction === 'brake' ? 0.85 : neuroAction === 'slow' || tightCorridor ? 1.85 : 3.0;
-              targetYawRate = Math.max(0.55, Math.min(1.05, angleErr * 1.15 + 0.32));
-              targetSteer = 0.42;
+              targetSpeed =
+                neuroAction === 'brake' && neuralHighRisk
+                  ? 1.05
+                  : neuroAction === 'slow' || tightCorridor
+                    ? 1.95
+                    : 3.05;
+              targetYawRate = activeEvading
+                ? Math.max(0.45, Math.min(1.05, angleErr * 1.2 + 0.32))
+                : THREE.MathUtils.clamp(angleErr * 1.35 + 0.12, 0.12, 1.05);
+              targetSteer = THREE.MathUtils.clamp(targetYawRate * 0.45, 0.12, 0.48);
               simState.navState = neuralHighRisk
                 ? 'evading_looming_threat'
                 : tightCorridor || neuroAction === 'slow'
                   ? 'chicane_precision'
                   : 'autonomous_cruise';
             } else if (effectiveAction === 'arc_right') {
-              targetSpeed = neuroAction === 'brake' ? 0.85 : neuroAction === 'slow' || tightCorridor ? 1.85 : 3.0;
-              targetYawRate = Math.min(-0.55, Math.max(-1.05, angleErr * 1.15 - 0.32));
-              targetSteer = -0.42;
+              targetSpeed =
+                neuroAction === 'brake' && neuralHighRisk
+                  ? 1.05
+                  : neuroAction === 'slow' || tightCorridor
+                    ? 1.95
+                    : 3.05;
+              targetYawRate = activeEvading
+                ? Math.min(-0.45, Math.max(-1.05, angleErr * 1.2 - 0.32))
+                : THREE.MathUtils.clamp(angleErr * 1.35 - 0.12, -1.05, -0.12);
+              targetSteer = THREE.MathUtils.clamp(targetYawRate * 0.45, -0.48, -0.12);
               simState.navState = neuralHighRisk
                 ? 'evading_looming_threat'
                 : tightCorridor || neuroAction === 'slow'
@@ -1287,20 +1540,19 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
               targetSteer = THREE.MathUtils.clamp(angleErr * 0.65, -0.48, 0.48);
               const cornerSlowdown = 1 - Math.min(0.45, Math.abs(angleErr) * 0.35);
               const neuralSpeedCap =
-                neuroAction === 'brake'
-                  ? 0.4
+                neuroAction === 'brake' && neuralHighRisk
+                  ? 0.65
                   : neuroAction === 'slow'
-                    ? 1.65
+                    ? 1.85
                     : tightCorridor
                       ? 2.45
                       : 3.55;
               targetSpeed = neuralSpeedCap * cornerSlowdown;
-              simState.navState =
-                neuroAction === 'brake'
-                  ? 'evading_looming_threat'
-                  : neuroAction === 'slow' || tightCorridor
-                    ? 'chicane_precision'
-                    : 'autonomous_cruise';
+              simState.navState = neuralHighRisk
+                ? 'evading_looming_threat'
+                : neuroAction === 'slow' || tightCorridor
+                  ? 'chicane_precision'
+                  : 'autonomous_cruise';
             }
           }
 
@@ -1326,6 +1578,7 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
             const dist = Math.hypot(dx, dz);
             const minAllowed = o.radius + ROVER_FOOTPRINT_RADIUS * 0.92;
             if (dist < minAllowed && dist > 0.001) {
+              hadCollisionThisFrame = true;
               const push = (minAllowed - dist) / dist;
               resolvedX += dx * push;
               resolvedZ += dz * push;
@@ -1432,53 +1685,155 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
         simState.featHistory24.shift();
       }
 
-      if (!curReplay && !simState.neuroInFlight && now - simState.lastNeuroInferMs > 180) {
-        simState.lastNeuroInferMs = now;
-        simState.neuroInFlight = true;
+      if (!curReplay && (!simState.neuroInFlight || (propsRef.current.onlineLearningEnabled && !simState.learnInFlight))) {
+        const needInfer = !simState.neuroInFlight && now - simState.lastNeuroInferMs > 180;
+        let learnEvent: {
+          eventType: OnlineLearningEventType;
+          riskTarget: number;
+          progTarget: number;
+        } | null = null;
 
-        const targetPt = goalPoint ?? { x: simState.x + Math.sin(simState.headingRad) * 6, z: simState.z + Math.cos(simState.headingRad) * 6 };
-        let goalRel = Math.atan2(targetPt.x - simState.x, targetPt.z - simState.z) - simState.headingRad;
-        while (goalRel > Math.PI) goalRel -= Math.PI * 2;
-        while (goalRel < -Math.PI) goalRel += Math.PI * 2;
-        const goalDist = Math.hypot(targetPt.x - simState.x, targetPt.z - simState.z);
+        if (
+          propsRef.current.onlineLearningEnabled &&
+          isRunning &&
+          curDriveMode === 'autonomous' &&
+          !simState.learnInFlight &&
+          simState.featHistory24.length >= 2
+        ) {
+          if (hadCollisionThisFrame && now - simState.lastLearnSentMs > 450) {
+            learnEvent = { eventType: 'collision', riskTarget: 0.96, progTarget: -0.35 };
+          } else if (justCompletedWaypoint && now - simState.lastLearnSentMs > 400) {
+            learnEvent = { eventType: 'waypoint_progress', riskTarget: 0.04, progTarget: 0.95 };
+          } else if (
+            !hadCollisionThisFrame &&
+            (minClearanceM < 1.15 || perception.peakLplc2Threat >= 0.56) &&
+            simState.selectedAction === 'forward' &&
+            now - simState.lastLearnSentMs > 900
+          ) {
+            learnEvent = { eventType: 'near_miss', riskTarget: 0.80, progTarget: 0.05 };
+          } else if (
+            !hadCollisionThisFrame &&
+            (simState.selectedAction === 'arc_left' ||
+              simState.selectedAction === 'arc_right' ||
+              simState.selectedAction === 'pivot_left' ||
+              simState.selectedAction === 'pivot_right') &&
+            (perception.peakLplc2Threat >= 0.42 || minClearanceM < 1.75) &&
+            now - simState.lastLearnSentMs > 1100
+          ) {
+            learnEvent = { eventType: 'evade_success', riskTarget: 0.14, progTarget: 0.72 };
+          } else if (
+            !hadCollisionThisFrame &&
+            minClearanceM >= 1.7 &&
+            perception.peakLplc2Threat < 0.35 &&
+            Math.abs(simState.speedMps) > 0.75 &&
+            simState.goalProgressAccumM > 0.45 &&
+            now - simState.lastLearnSentMs > 1800
+          ) {
+            const measuredProg = Math.min(0.88, 0.42 + simState.goalProgressAccumM * 0.14);
+            learnEvent = { eventType: 'steady_cruise', riskTarget: 0.05, progTarget: measuredProg };
+          }
+        }
 
-        const e3Payload = buildPhaseE3Inputs({
-          speedMps: simState.speedMps,
-          yawRateRad,
-          minClearanceM,
-          lplc2Peak: perception.peakLplc2Threat,
-          sunElevationDeg: curEnvCond === 'glare' ? 7 : curEnvCond === 'night' ? 2 : activeScenario.sunElevationDeg,
-          environmentCondition: curEnvCond,
-          goalBearingRelRad: goalRel,
-          goalDistanceM: goalDist,
-          detections: perception.detections,
-          lidarSamples: perception.lidarSamples,
-          candidates,
-        });
+        if (needInfer || learnEvent) {
+          const targetPt = goalPoint ?? {
+            x: simState.x + Math.sin(simState.headingRad) * 6,
+            z: simState.z + Math.cos(simState.headingRad) * 6,
+          };
+          let goalRel =
+            Math.atan2(targetPt.x - simState.x, targetPt.z - simState.z) - simState.headingRad;
+          while (goalRel > Math.PI) goalRel -= Math.PI * 2;
+          while (goalRel < -Math.PI) goalRel += Math.PI * 2;
+          const goalDist = Math.hypot(targetPt.x - simState.x, targetPt.z - simState.z);
 
-        fetch('/api/neuroai/infer', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            modelId: curNeuroModel,
-            featHistory24: simState.featHistory24.slice(-24),
-            state73: e3Payload.state73,
-            candidates11: e3Payload.candidates11,
-          }),
-        })
-          .then((res) => (res.ok ? (res.json() as Promise<NeuroInferResponse>) : null))
-          .then((resp) => {
-            if (!disposed && resp) {
-              simState.latestNeuroResp = resp;
-              propsRef.current.onNeuroInference(resp);
-            }
-          })
-          .catch(() => {
-            // Non-fatal network hiccup
-          })
-          .finally(() => {
-            simState.neuroInFlight = false;
+          const e3Payload = buildPhaseE3Inputs({
+            speedMps: simState.speedMps,
+            yawRateRad,
+            minClearanceM,
+            lplc2Peak: perception.peakLplc2Threat,
+            sunElevationDeg:
+              curEnvCond === 'glare'
+                ? 7
+                : curEnvCond === 'night'
+                  ? 2
+                  : activeScenario.sunElevationDeg,
+            environmentCondition: curEnvCond,
+            goalBearingRelRad: goalRel,
+            goalDistanceM: goalDist,
+            detections: perception.detections,
+            lidarSamples: perception.lidarSamples,
+            candidates,
           });
+          const featHistCopy = simState.featHistory24.slice(-24);
+
+          if (needInfer) {
+            simState.lastNeuroInferMs = now;
+            simState.neuroInFlight = true;
+            fetch('/api/neuroai/infer', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                modelId: curNeuroModel,
+                featHistory24: featHistCopy,
+                state73: e3Payload.state73,
+                candidates11: e3Payload.candidates11,
+              }),
+            })
+              .then((res) => (res.ok ? (res.json() as Promise<NeuroInferResponse>) : null))
+              .then((resp) => {
+                if (!disposed && resp) {
+                  simState.latestNeuroResp = resp;
+                  propsRef.current.onNeuroInference(resp);
+                  if (resp.onlineLearning) {
+                    propsRef.current.onOnlineLearningUpdate?.(resp.onlineLearning);
+                  }
+                }
+              })
+              .catch(() => {
+                // Non-fatal network hiccup
+              })
+              .finally(() => {
+                simState.neuroInFlight = false;
+              });
+          }
+
+          if (learnEvent) {
+            simState.lastLearnSentMs = now;
+            simState.goalProgressAccumM = 0;
+            simState.learnInFlight = true;
+            const matchedCand =
+              e3Payload.candidates11.find((c) => c.action === simState.selectedAction) ??
+              e3Payload.candidates11[0];
+
+            fetch('/api/neuroai/learn', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                modelId: curNeuroModel,
+                action: simState.selectedAction,
+                featHistory24: featHistCopy,
+                state73: e3Payload.state73,
+                candidateFeatures11: matchedCand?.features,
+                eventType: learnEvent.eventType,
+                observedRiskTarget: learnEvent.riskTarget,
+                observedProgTarget: learnEvent.progTarget,
+              }),
+            })
+              .then((res) =>
+                res.ok ? (res.json() as Promise<{ onlineLearning?: OnlineLearningStats }>) : null,
+              )
+              .then((data) => {
+                if (!disposed && data?.onlineLearning) {
+                  propsRef.current.onOnlineLearningUpdate?.(data.onlineLearning);
+                }
+              })
+              .catch(() => {
+                // Non-fatal network hiccup
+              })
+              .finally(() => {
+                simState.learnInFlight = false;
+              });
+          }
+        }
       }
 
       // Sync biological threat metric directly with the active trained neural model or PyBullet trace
@@ -1525,7 +1880,7 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
         environmentCondition: curEnvCond,
       });
 
-      // Smooth Camera Choreography with full Zoom In / Zoom Out in every camera mode
+      // Smooth Camera Choreography (3D Connectome Brain OR Cinema Rig OR standard 4-mode camera)
       simState.cameraZoomCurrent = THREE.MathUtils.damp(
         simState.cameraZoomCurrent,
         simState.cameraZoomTarget,
@@ -1534,7 +1889,9 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       );
       const zoomFactor = simState.cameraZoomCurrent;
 
-      if (curCamMode === 'chase') {
+      const brainActive = applyDirectorCameraAndBrain(realDt);
+      if (!brainActive && !(cinemaRig && cinemaRig.active)) {
+        if (curCamMode === 'chase') {
         controls.enabled = false;
         if (Math.abs(camera.fov - 48) > 0.05) {
           camera.fov = THREE.MathUtils.damp(camera.fov, 48, 8, realDt);
@@ -1607,16 +1964,19 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
         }
         controls.update();
       }
+      } // end else !brainActive
 
       // Update zoom magnification readout only when visible text changes (zero extra React re-renders)
-      const effectiveMagnification =
-        curCamMode === 'orbit'
-          ? 17.5 / Math.max(controls.minDistance, camera.position.distanceTo(controls.target))
-          : 1 / Math.max(0.25, zoomFactor);
-      const nextZoomLabel = `${effectiveMagnification.toFixed(1)}×`;
-      if (nextZoomLabel !== simState.lastZoomLabel) {
-        simState.lastZoomLabel = nextZoomLabel;
-        setZoomDisplay(nextZoomLabel);
+      if (!cinemaRig?.active && !brainActive) {
+        const effectiveMagnification =
+          curCamMode === 'orbit'
+            ? 17.5 / Math.max(controls.minDistance, camera.position.distanceTo(controls.target))
+            : 1 / Math.max(0.25, zoomFactor);
+        const nextZoomLabel = `${effectiveMagnification.toFixed(1)}×`;
+        if (nextZoomLabel !== simState.lastZoomLabel) {
+          simState.lastZoomLabel = nextZoomLabel;
+          setZoomDisplay(nextZoomLabel);
+        }
       }
 
       // Render WebGL frame only when context is healthy
@@ -1783,6 +2143,8 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
 
       controls.dispose();
       clearAllCustomHurdles();
+      scene.remove(brainRig.group);
+      brainRig.dispose();
       roverRig.dispose();
       envBuild.dispose();
       perceptionRig.dispose();
@@ -1795,6 +2157,8 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       dustMat.dispose();
       envRT.dispose();
       renderer.dispose();
+      propsRef.current.onCanvasReady?.(null);
+      if (directorApiRef) directorApiRef.current = null;
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
@@ -1822,9 +2186,9 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       )}
 
       {/* Compact On-Canvas Zoom In / Zoom Out Controls (Scroll, Pinch, +, -, or Click) */}
-      {!contextLost && (
+      {!contextLost && !hideZoomControls && (
         <div
-          className="absolute right-3 bottom-3 z-20 flex flex-col border border-slate-700/90 bg-[#0a0f18]/95 text-slate-200 select-none"
+          className="absolute right-3 bottom-3 z-20 flex flex-col overflow-hidden rounded-lg border border-white/[0.1] bg-[#0C111C]/90 text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-md select-none"
           aria-label="3D Viewport Zoom Controls"
         >
           <button
@@ -1832,7 +2196,7 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
             onClick={() => zoomStepTriggerRef.current?.(0.78)}
             title="Zoom In (+ or Scroll Up)"
             aria-label="Zoom In"
-            className="flex h-8 w-8 items-center justify-center border-b border-slate-800 text-slate-300 hover:bg-cyan-950/60 hover:text-cyan-300 transition-colors"
+            className="flex h-8 w-8 items-center justify-center border-b border-white/[0.08] text-slate-300 hover:bg-sky-500/15 hover:text-sky-200 transition-colors"
           >
             <ZoomIn className="h-3.5 w-3.5" />
           </button>
@@ -1841,7 +2205,7 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
             onClick={() => zoomResetTriggerRef.current?.()}
             title="Reset Zoom (Press 0)"
             aria-label="Reset Zoom"
-            className="flex h-6 w-8 items-center justify-center border-b border-slate-800 font-mono-tabular text-[9.5px] font-medium text-cyan-300 hover:bg-slate-800/80 hover:text-white transition-colors"
+            className="flex h-6 w-8 items-center justify-center border-b border-white/[0.08] font-mono-tabular text-[9.5px] font-medium text-sky-300 hover:bg-sky-500/15 hover:text-white transition-colors"
           >
             {zoomDisplay}
           </button>
@@ -1850,7 +2214,7 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
             onClick={() => zoomStepTriggerRef.current?.(1.28)}
             title="Zoom Out (- or Scroll Down)"
             aria-label="Zoom Out"
-            className="flex h-8 w-8 items-center justify-center text-slate-300 hover:bg-cyan-950/60 hover:text-cyan-300 transition-colors"
+            className="flex h-8 w-8 items-center justify-center text-slate-300 hover:bg-sky-500/15 hover:text-sky-200 transition-colors"
           >
             <ZoomOut className="h-3.5 w-3.5" />
           </button>
@@ -1858,8 +2222,8 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       )}
 
       {contextLost && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#090C12]/95 text-slate-200">
-          <div className="max-w-md border border-slate-700 bg-[#0f141e] p-6 text-center">
+        <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#070A12]/95 text-slate-200 backdrop-blur-sm">
+          <div className="max-w-md rounded-xl border border-white/[0.1] bg-[#0C111C] p-6 text-center shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
             <h2 className="font-display text-lg font-semibold text-slate-100">
               Restoring 3D Viewport
             </h2>
@@ -1869,7 +2233,7 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
             <button
               type="button"
               onClick={() => setRendererEpoch((n) => n + 1)}
-              className="mt-4 bg-cyan-500 px-4 py-1.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400 transition-colors"
+              className="mt-4 rounded-md bg-gradient-to-b from-sky-400 to-blue-500 px-4 py-1.5 text-xs font-semibold text-slate-950 shadow-[0_0_18px_rgba(56,189,248,0.28)] hover:from-sky-300 hover:to-blue-400 transition-all"
             >
               Resume 3D Viewport
             </button>
