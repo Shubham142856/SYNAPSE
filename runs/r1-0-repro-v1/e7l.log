@@ -1,0 +1,75 @@
+﻿C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\shiva\Downloads\rover\rover\.tools\rover-env-20261209\Lib\site-packages\cupy\_environment.py:286: 
+UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+[E7L] G_Mode3 s71204: loom_eval=0.852 loom_mean=0.648 emd_mean=0.875 | s5 eval=0.838 emd_mean=0.882 best_ep=8 train=158.21s
+[E7L] G_Mode3 s71203: loom_eval=0.920 loom_mean=0.727 emd_mean=0.943 | s5 eval=0.853 emd_mean=0.824 best_ep=30 train=159.31s
+[E7L] F_Variant s71203: loom_eval=0.966 loom_mean=0.852 emd_mean=0.943 | s5 eval=0.971 emd_mean=0.838 best_ep=30 train=221.38s
+[E7L] F_Variant s71204: loom_eval=0.966 loom_mean=0.830 emd_mean=0.943 | s5 eval=0.985 emd_mean=0.838 best_ep=30 train=224.92s
+[E7L] A_RelayDN_NoLoom s71203: loom_eval=0.977 loom_mean=0.977 emd_mean=0.852 | s5 eval=1.000 emd_mean=0.853 best_ep=30 train=230.12s
+[E7L] A_RelayDN s71203: loom_eval=0.966 loom_mean=0.955 emd_mean=0.943 | s5 eval=1.000 emd_mean=0.853 best_ep=30 train=230.41s
+[E7L] A_RelayDN_NoLoom s71205: loom_eval=0.977 loom_mean=0.977 emd_mean=0.830 | s5 eval=0.941 emd_mean=0.824 best_ep=30 train=230.18s
+[E7L] C_CtrlDN s71204: loom_eval=0.966 loom_mean=0.784 emd_mean=0.977 | s5 eval=0.926 emd_mean=0.838 best_ep=30 train=231.79s
+[E7L] C_CtrlDN s71203: loom_eval=0.977 loom_mean=0.875 emd_mean=0.955 | s5 eval=0.941 emd_mean=0.838 best_ep=30 train=232.89s
+[E7L] A_RelayDN_NoLoom s71204: loom_eval=0.966 loom_mean=0.966 emd_mean=0.761 | s5 eval=0.941 emd_mean=0.735 best_ep=30 train=233.71s
+[E7L] A_RelayDN s71204: loom_eval=0.977 loom_mean=0.841 emd_mean=0.966 | s5 eval=0.956 emd_mean=0.824 best_ep=7 train=234.41s
+[E7L] A_RelayDN s71205: loom_eval=0.989 loom_mean=0.898 emd_mean=0.977 | s5 eval=0.956 emd_mean=0.809 best_ep=9 train=236.82s
+[E7L] G_Mode3 s71205: loom_eval=0.886 loom_mean=0.648 emd_mean=0.966 | s5 eval=0.882 emd_mean=0.853 best_ep=13 train=150.51s
+[E7L] F_Variant s71205: loom_eval=0.966 loom_mean=0.830 emd_mean=0.955 | s5 eval=0.956 emd_mean=0.824 best_ep=30 train=216.82s
+[E7L] G_Mode3 s71206: loom_eval=0.943 loom_mean=0.591 emd_mean=0.955 | s5 eval=0.853 emd_mean=0.838 best_ep=30 train=148.46s
+[E7L] H_MLP64 s71203: loom_eval=1.000 loom_mean=1.000 emd_mean=0.841 | s5 eval=0.971 emd_mean=0.603 best_ep=2 train=4.34s
+[E7L] C_CtrlDN s71205: loom_eval=0.977 loom_mean=0.773 emd_mean=0.966 | s5 eval=0.912 emd_mean=0.824 best_ep=13 train=224.5s
+[E7L] H_MLP64 s71204: loom_eval=1.000 loom_mean=1.000 emd_mean=0.886 | s5 eval=1.000 emd_mean=0.662 best_ep=5 train=4.08s
+[E7L] H_MLP64 s71205: loom_eval=1.000 loom_mean=1.000 emd_mean=0.852 | s5 eval=1.000 emd_mean=0.721 best_ep=12 train=3.93s
+[E7L] I_DenseRec_ParamMatched s71203: loom_eval=0.977 loom_mean=0.977 emd_mean=0.818 | s5 eval=1.000 emd_mean=0.662 best_ep=17 train=11.81s
+[E7L] I_DenseRec_ParamMatched s71204: loom_eval=1.000 loom_mean=1.000 emd_mean=0.886 | s5 eval=0.971 emd_mean=0.794 best_ep=2 train=11.82s
+[E7L] H_MLP64 s71206: loom_eval=1.000 loom_mean=1.000 emd_mean=0.830 | s5 eval=1.000 emd_mean=0.838 best_ep=6 train=3.9s
+[E7L] H_MLP64 s71207: loom_eval=1.000 loom_mean=1.000 emd_mean=0.784 | s5 eval=0.956 emd_mean=0.588 best_ep=6 train=3.93s
+[E7L] I_DenseRec_ParamMatched s71205: loom_eval=1.000 loom_mean=1.000 emd_mean=0.830 | s5 eval=1.000 emd_mean=0.706 best_ep=29 train=11.79s
+[E7L] I_DenseRec_ParamMatched s71206: loom_eval=1.000 loom_mean=1.000 emd_mean=0.864 | s5 eval=1.000 emd_mean=0.706 best_ep=30 train=11.73s
+[E7L] I_DenseRec_ParamMatched s71207: loom_eval=1.000 loom_mean=1.000 emd_mean=0.955 | s5 eval=1.000 emd_mean=0.676 best_ep=14 train=11.16s
+[E7L] F_Variant s71206: loom_eval=0.955 loom_mean=0.807 emd_mean=0.955 | s5 eval=0.941 emd_mean=0.824 best_ep=22 train=203.74s
+[E7L] C_CtrlDN s71206: loom_eval=0.989 loom_mean=0.886 emd_mean=0.955 | s5 eval=0.985 emd_mean=0.838 best_ep=30 train=210.83s
+[E7L] F_Variant s71207: loom_eval=0.955 loom_mean=0.841 emd_mean=0.977 | s5 eval=0.971 emd_mean=0.838 best_ep=30 train=205.98s
+[E7L] A_RelayDN s71206: loom_eval=0.966 loom_mean=0.875 emd_mean=0.977 | s5 eval=0.971 emd_mean=0.838 best_ep=11 train=220.46s
+[E7L] A_RelayDN_NoLoom s71206: loom_eval=0.977 loom_mean=0.977 emd_mean=0.852 | s5 eval=0.985 emd_mean=0.779 best_ep=29 train=213.23s
+[E7L] C_CtrlDN s71207: loom_eval=0.977 loom_mean=0.784 emd_mean=0.966 | s5 eval=0.926 emd_mean=0.824 best_ep=30 train=210.65s
+[E7L] A_RelayDN_NoLoom s71207: loom_eval=0.977 loom_mean=0.977 emd_mean=0.773 | s5 eval=0.971 emd_mean=0.794 best_ep=10 train=211.85s
+[E7L] A_RelayDN s71207: loom_eval=1.000 loom_mean=0.886 emd_mean=0.977 | s5 eval=0.985 emd_mean=0.809 best_ep=6 train=213.19s
+[E7L] G_Mode3 s71207: loom_eval=0.989 loom_mean=0.727 emd_mean=0.989 | s5 eval=0.897 emd_mean=0.824 best_ep=14 train=93.5s
+[E7L] all jobs done in 522s (2026-12-16T16:05:15)

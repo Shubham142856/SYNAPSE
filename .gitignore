@@ -27,3 +27,26 @@ __pycache__/
 Thumbs.db
 *.tmp
 *.bak
+
+# Rebuilt conda-forge runtime (2026-12-09), recreate with micromamba from environment-rover-env.yml
+.tools/rover-env-20261209/
+
+# Node dependencies, Vite build outputs, TS incremental cache, and local secrets
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+studio_web/node_modules/
+studio_web/dist/
+studio_web/*.tsbuildinfo
+
+# Workspace & prompt temp artifacts
+.aistudio/
+public/assets/aistudio/
+
+# Keep trained weights, benchmarks, PyBullet replay traces, and real MaleCNS SVG tracked
+!data/neuroai/
+!data/neuroai/**
+!public/assets/malecns_mode3_anatomical.svg
+

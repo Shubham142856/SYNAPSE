@@ -1,0 +1,6 @@
+{
+  "name": "VIGIL Rover-X Studio",
+  "description": "Autonomous planetary rover 3D simulation with real-time object detection, LiDAR perception, footprint clearance navigation, and full-stack mission telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

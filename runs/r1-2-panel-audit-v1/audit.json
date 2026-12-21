@@ -1,0 +1,207 @@
+{
+ "rescoring_collision_after_goal": {
+  "D": {
+   "warehouse_forklift_cross": {
+    "collided": 51,
+    "collision_after_goal_reached": 51
+   },
+   "corridor_pedestrian": {
+    "collided": 39,
+    "collision_after_goal_reached": 27
+   }
+  },
+  "C": {
+   "warehouse_forklift_cross": {
+    "collided": 33,
+    "collision_after_goal_reached": 33
+   }
+  }
+ },
+ "discriminativeness": {
+  "phase_d|chicane_slalom": {
+   "episodes": 4,
+   "episodes_with_any_config_disagreement": 0,
+   "outcome_mix_all_configs": {
+    "G": 36
+   }
+  },
+  "phase_d|corridor_pedestrian": {
+   "episodes": 8,
+   "episodes_with_any_config_disagreement": 8,
+   "outcome_mix_all_configs": {
+    "C": 39,
+    "A": 9,
+    "T": 24
+   }
+  },
+  "phase_d|freeze_outage_clear": {
+   "episodes": 4,
+   "episodes_with_any_config_disagreement": 0,
+   "outcome_mix_all_configs": {
+    "G": 36
+   }
+  },
+  "phase_d|lab_glass_wall": {
+   "episodes": 6,
+   "episodes_with_any_config_disagreement": 2,
+   "outcome_mix_all_configs": {
+    "T": 7,
+    "G": 44,
+    "A": 3
+   }
+  },
+  "phase_d|looming_post": {
+   "episodes": 8,
+   "episodes_with_any_config_disagreement": 1,
+   "outcome_mix_all_configs": {
+    "G": 69,
+    "T": 3
+   }
+  },
+  "phase_d|looming_post_64": {
+   "episodes": 8,
+   "episodes_with_any_config_disagreement": 5,
+   "outcome_mix_all_configs": {
+    "T": 63,
+    "G": 9
+   }
+  },
+  "phase_d|night_mode": {
+   "episodes": 8,
+   "episodes_with_any_config_disagreement": 1,
+   "outcome_mix_all_configs": {
+    "G": 71,
+    "T": 1
+   }
+  },
+  "phase_d|occluded_hazard": {
+   "episodes": 6,
+   "episodes_with_any_config_disagreement": 0,
+   "outcome_mix_all_configs": {
+    "T": 54
+   }
+  },
+  "phase_d|warehouse_forklift_cross": {
+   "episodes": 12,
+   "episodes_with_any_config_disagreement": 11,
+   "outcome_mix_all_configs": {
+    "C": 51,
+    "G": 54,
+    "T": 3
+   }
+  },
+  "phase_c|chicane_slalom": {
+   "episodes": 6,
+   "episodes_with_any_config_disagreement": 0,
+   "outcome_mix_all_configs": {
+    "G": 36
+   }
+  },
+  "phase_c|freeze_outage_clear": {
+   "episodes": 6,
+   "episodes_with_any_config_disagreement": 0,
+   "outcome_mix_all_configs": {
+    "G": 36
+   }
+  },
+  "phase_c|lab_glass_wall": {
+   "episodes": 8,
+   "episodes_with_any_config_disagreement": 0,
+   "outcome_mix_all_configs": {
+    "G": 48
+   }
+  },
+  "phase_c|looming_post": {
+   "episodes": 8,
+   "episodes_with_any_config_disagreement": 0,
+   "outcome_mix_all_configs": {
+    "G": 48
+   }
+  },
+  "phase_c|looming_post_64": {
+   "episodes": 8,
+   "episodes_with_any_config_disagreement": 0,
+   "outcome_mix_all_configs": {
+    "T": 48
+   }
+  },
+  "phase_c|occluded_hazard": {
+   "episodes": 8,
+   "episodes_with_any_config_disagreement": 0,
+   "outcome_mix_all_configs": {
+    "T": 48
+   }
+  },
+  "phase_c|warehouse_forklift_cross": {
+   "episodes": 12,
+   "episodes_with_any_config_disagreement": 11,
+   "outcome_mix_all_configs": {
+    "G": 37,
+    "C": 33,
+    "S": 2
+   }
+  }
+ },
+ "power": {
+  "n=64|disc=0.1|rd=0.05|alpha0.05": 0.116,
+  "n=64|disc=0.1|rd=0.05|holm11_worst": 0.012,
+  "n=64|disc=0.1|rd=0.1|alpha0.05": 0.626,
+  "n=64|disc=0.1|rd=0.1|holm11_worst": 0.19,
+  "n=64|disc=0.2|rd=0.05|alpha0.05": 0.094,
+  "n=64|disc=0.2|rd=0.05|holm11_worst": 0.014,
+  "n=64|disc=0.2|rd=0.1|alpha0.05": 0.33,
+  "n=64|disc=0.2|rd=0.1|holm11_worst": 0.093,
+  "n=64|disc=0.35|rd=0.05|alpha0.05": 0.07,
+  "n=64|disc=0.35|rd=0.05|holm11_worst": 0.01,
+  "n=64|disc=0.35|rd=0.1|alpha0.05": 0.194,
+  "n=64|disc=0.35|rd=0.1|holm11_worst": 0.05,
+  "n=100|disc=0.1|rd=0.05|alpha0.05": 0.24,
+  "n=100|disc=0.1|rd=0.05|holm11_worst": 0.054,
+  "n=100|disc=0.1|rd=0.1|alpha0.05": 0.946,
+  "n=100|disc=0.1|rd=0.1|holm11_worst": 0.678,
+  "n=100|disc=0.2|rd=0.05|alpha0.05": 0.143,
+  "n=100|disc=0.2|rd=0.05|holm11_worst": 0.028,
+  "n=100|disc=0.2|rd=0.1|alpha0.05": 0.54,
+  "n=100|disc=0.2|rd=0.1|holm11_worst": 0.222,
+  "n=100|disc=0.35|rd=0.05|alpha0.05": 0.104,
+  "n=100|disc=0.35|rd=0.05|holm11_worst": 0.016,
+  "n=100|disc=0.35|rd=0.1|alpha0.05": 0.329,
+  "n=100|disc=0.35|rd=0.1|holm11_worst": 0.095,
+  "n=200|disc=0.1|rd=0.05|alpha0.05": 0.537,
+  "n=200|disc=0.1|rd=0.05|holm11_worst": 0.223,
+  "n=200|disc=0.1|rd=0.1|alpha0.05": 1.0,
+  "n=200|disc=0.1|rd=0.1|holm11_worst": 0.999,
+  "n=200|disc=0.2|rd=0.05|alpha0.05": 0.294,
+  "n=200|disc=0.2|rd=0.05|holm11_worst": 0.079,
+  "n=200|disc=0.2|rd=0.1|alpha0.05": 0.887,
+  "n=200|disc=0.2|rd=0.1|holm11_worst": 0.595,
+  "n=200|disc=0.35|rd=0.05|alpha0.05": 0.194,
+  "n=200|disc=0.35|rd=0.05|holm11_worst": 0.037,
+  "n=200|disc=0.35|rd=0.1|alpha0.05": 0.636,
+  "n=200|disc=0.35|rd=0.1|holm11_worst": 0.291,
+  "n=300|disc=0.1|rd=0.05|alpha0.05": 0.741,
+  "n=300|disc=0.1|rd=0.05|holm11_worst": 0.404,
+  "n=300|disc=0.1|rd=0.1|alpha0.05": 1.0,
+  "n=300|disc=0.1|rd=0.1|holm11_worst": 1.0,
+  "n=300|disc=0.2|rd=0.05|alpha0.05": 0.45,
+  "n=300|disc=0.2|rd=0.05|holm11_worst": 0.158,
+  "n=300|disc=0.2|rd=0.1|alpha0.05": 0.976,
+  "n=300|disc=0.2|rd=0.1|holm11_worst": 0.86,
+  "n=300|disc=0.35|rd=0.05|alpha0.05": 0.28,
+  "n=300|disc=0.35|rd=0.05|holm11_worst": 0.071,
+  "n=300|disc=0.35|rd=0.1|alpha0.05": 0.822,
+  "n=300|disc=0.35|rd=0.1|holm11_worst": 0.508,
+  "n=400|disc=0.1|rd=0.05|alpha0.05": 0.882,
+  "n=400|disc=0.1|rd=0.05|holm11_worst": 0.604,
+  "n=400|disc=0.1|rd=0.1|alpha0.05": 1.0,
+  "n=400|disc=0.1|rd=0.1|holm11_worst": 1.0,
+  "n=400|disc=0.2|rd=0.05|alpha0.05": 0.57,
+  "n=400|disc=0.2|rd=0.05|holm11_worst": 0.245,
+  "n=400|disc=0.2|rd=0.1|alpha0.05": 0.994,
+  "n=400|disc=0.2|rd=0.1|holm11_worst": 0.95,
+  "n=400|disc=0.35|rd=0.05|alpha0.05": 0.361,
+  "n=400|disc=0.35|rd=0.05|holm11_worst": 0.112,
+  "n=400|disc=0.35|rd=0.1|alpha0.05": 0.912,
+  "n=400|disc=0.35|rd=0.1|holm11_worst": 0.68
+ }
+}

@@ -1,0 +1,17 @@
+panel,scene,backend,episodes,max_steps,goal_x,goal_spec_defined,distinct_layouts,distinct_sensor_streams,layouts_also_in_train_or_val,oracle_feasible_worlds,min_horizon_slack,median_horizon_slack,oracle_success_fraction_median,straight_forward_success,stop_at_goal_probe_success,episodes_with_config_disagreement,collisions_after_goal_reached
+dev_confirm_c,chicane_slalom,p69,6,96,0.6,False,2,6,0,6/6,0.469,0.469,0.39109697933227344,0,0,0,0/0
+dev_confirm_c,freeze_outage_clear,rover_sim,6,64,0.55,True,1,6,0,6/6,0.422,0.422,0.5214626391096979,0,0,0,0/0
+dev_confirm_c,lab_glass_wall,real_world,8,80,0.44,True,1,8,1,8/8,0.662,0.662,0.6597774244833068,8,8,0,0/0
+dev_confirm_c,looming_post,rover_sim,8,80,0.85,True,8,8,0,8/8,0.262,0.287,0.48330683624801274,0,0,0,0/0
+dev_confirm_c,looming_post_64,rover_sim,8,64,0.85,True,8,8,1,8/8,0.078,0.078,0.06995230524642289,0,0,0,0/0
+dev_confirm_c,occluded_hazard,rover_sim,8,64,0.8,True,1,7,1,8/8,0.0,0.0,0.003179650238473768,0,0,0,0/0
+dev_confirm_c,warehouse_forklift_cross,real_world,12,120,0.6,True,1,12,1,12/12,0.625,0.658,0.51,12,2,11,33/33
+dev_confirm_d,chicane_slalom,p69,4,96,0.6,False,2,4,0,4/4,0.469,0.469,0.39109697933227344,0,0,0,0/0
+dev_confirm_d,corridor_pedestrian,real_world,8,96,0.55,True,1,8,1,8/8,0.448,0.542,0.3288888888888889,0,0,8,27/39
+dev_confirm_d,freeze_outage_clear,rover_sim,4,64,0.55,True,1,4,0,4/4,0.422,0.422,0.5214626391096979,0,0,0,0/0
+dev_confirm_d,lab_glass_wall,real_world,6,80,0.44,True,1,6,1,6/6,0.613,0.662,0.6836248012718601,6,6,2,0/0
+dev_confirm_d,looming_post,rover_sim,8,80,0.85,True,8,8,0,8/8,0.262,0.262,0.4356120826709062,0,0,1,0/0
+dev_confirm_d,looming_post_64,rover_sim,8,64,0.85,True,8,7,1,8/8,0.078,0.109,0.10492845786963434,0,0,5,0/0
+dev_confirm_d,night_mode,real_world,8,96,0.5,True,1,8,0,8/8,0.615,0.625,0.6836248012718601,2,2,1,0/0
+dev_confirm_d,occluded_hazard,rover_sim,6,64,0.8,True,1,5,1,6/6,0.0,0.0,0.003179650238473768,0,0,0,0/0
+dev_confirm_d,warehouse_forklift_cross,real_world,12,120,0.6,True,1,12,1,12/12,0.633,0.658,0.5022222222222222,10,1,11,51/51

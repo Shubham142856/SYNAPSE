@@ -1,0 +1,7 @@
+﻿[R1.0] 2026-12-16T15:46:35 E.6 RelayDN transmission (single process, timing measured alone)
+[R1.0] 2026-12-16T15:49:10 E.7 Stage A (45 jobs, 12 workers); preregistration copied unchanged from runs/e7-stageA-v1
+[R1.0] 2026-12-16T15:55:51 FAILED: E.7 Stage A analysis (exit 1)
+[R1.0] 2026-12-16T15:56:18 E.6 already reproduced; skipping
+[R1.0] 2026-12-16T15:56:18 E.7 Stage A (45 jobs, 12 workers); preregistration copied unchanged from runs/e7-stageA-v1
+[R1.0] 2026-12-16T15:56:30 E.7 looming test (35 jobs, 12 workers); preregistration copied unchanged from runs/e7-looming-v1
+[R1.0] 2026-12-16T16:05:15 done

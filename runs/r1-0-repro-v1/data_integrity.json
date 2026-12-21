@@ -1,0 +1,505 @@
+{
+ "checked_at": "2026-12-16T16:36:47",
+ "git_head": "5960b7adede9f9e9d37fbe33d7175cd0946e29ec",
+ "git_tracked_changes": [],
+ "git_lfs_fsck": "Git LFS fsck OK",
+ "git_lfs_files": [
+  "445f996bf6 * data/fafb-v783/connections_princeton.csv.gz (68 MB)",
+  "62c2e562a7 * data/fafb-v783/connections_princeton_no_threshold.csv.gz (276 MB)",
+  "2177e24611 * data/male-cns-v1.0/body-annotations-male-cns-v1.0-minconf-0.5.feather (14 MB)",
+  "95c9289220 * data/male-cns-v1.0/body-neurotransmitters-male-cns-v1.0.feather (43 MB)",
+  "9b3beab17b * data/male-cns-v1.0/connectome-weights-male-cns-v1.0-minconf-0.5-traced-only.feather (508 MB)",
+  "1cac309c77 * data/male-cns-v1.0/supplemental/mcns_fw_edge_comp.feather (100 MB)",
+  "eb583a8520 * data/male-cns-v1.0/supplemental/mcns_lvl_6_hsbm_communities.feather (300 KB)",
+  "a6d0f1ad66 * data/male-cns-v1.0/supplemental/sensory_network_traversal_model_layers.feather (2.2 MB)",
+  "0346ad09f5 * environment-archives/malecns-windows-runtime.tar.gz (1.3 GB)"
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "executable": "C:\\Users\\shiva\\Downloads\\rover\\rover\\.tools\\rover-env-20261209\\python.exe",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pybullet": "unknown",
+  "psutil": "7.2.2",
+  "ram_gb": 15.3
+ },
+ "manifest_totals": {
+  "listed": 898,
+  "match": 838,
+  "match_after_line_ending_normalisation": 57,
+  "content_changed": 3,
+  "missing": 0
+ },
+ "manifests": {
+  "runs/capture-pose-replay-20261203-183927-481640/SHA256.json": {
+   "listed": 6,
+   "match": 4,
+   "match_after_line_ending_normalisation": [
+    "runs/capture-pose-replay-20261203-183927-481640/head.txt",
+    "runs/capture-pose-replay-20261203-183927-481640/source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/clearance-replay-20261203-180449-511725/SHA256.json": {
+   "listed": 6,
+   "match": 5,
+   "match_after_line_ending_normalisation": [
+    "VIGIL_NEURO_FINAL\\e4_crossing_clearance_replay.py"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/clearance-replay-20261203-180522-641780/SHA256.json": {
+   "listed": 5,
+   "match": 4,
+   "match_after_line_ending_normalisation": [
+    "VIGIL_NEURO_FINAL\\e4_crossing_clearance_replay.py"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/clearance-replay-20261203-180753-817063/SHA256.json": {
+   "listed": 36,
+   "match": 35,
+   "match_after_line_ending_normalisation": [
+    "VIGIL_NEURO_FINAL\\e4_crossing_clearance_replay.py"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/controlled-cns-cycle-v1/SHA256.json": {
+   "listed": 19,
+   "match": 19,
+   "match_after_line_ending_normalisation": [],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/crossing-recovery-20261203-010821/corrected_runner/SHA256.json": {
+   "listed": 5,
+   "match": 3,
+   "match_after_line_ending_normalisation": [
+    "head.txt",
+    "source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/crossing-recovery-20261203-010821/motion_probe/SHA256.json": {
+   "listed": 4,
+   "match": 2,
+   "match_after_line_ending_normalisation": [
+    "head.txt",
+    "source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/crossing-recovery-20261203-010821/physical_feasibility/SHA256.json": {
+   "listed": 39,
+   "match": 37,
+   "match_after_line_ending_normalisation": [
+    "head.txt",
+    "source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/crossing-recovery-20261203-010821/SHA256.json": {
+   "listed": 32,
+   "match": 30,
+   "match_after_line_ending_normalisation": [
+    "head.txt",
+    "source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e4-bio-crossing-20261203-020200/SHA256.json": {
+   "listed": 75,
+   "match": 66,
+   "match_after_line_ending_normalisation": [
+    "runs/e4-bio-crossing-20261203-020200/head.txt",
+    "runs/e4-bio-crossing-20261203-020200/source_diff.patch",
+    "VIGIL_NEURO_FINAL/e4_bio_crossing_dataset.py",
+    "VIGIL_NEURO_FINAL/e4_bio_crossing_eval.py",
+    "VIGIL_NEURO_FINAL/e4_bio_crossing_features.py",
+    "VIGIL_NEURO_FINAL/e4_bio_crossing_planner.py",
+    "VIGIL_NEURO_FINAL/e4_bio_crossing_train.py",
+    "VIGIL_NEURO_FINAL/e4_bio_crossing_worlds.py",
+    "VIGIL_NEURO_FINAL/test_e4_bio_crossing.py"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e4-g1/SHA256.json": {
+   "listed": 34,
+   "match": 27,
+   "match_after_line_ending_normalisation": [
+    "VIGIL_NEURO_FINAL/e4_g1_counterfactuals.py",
+    "VIGIL_NEURO_FINAL/e4_g1_finalize_ledger.py",
+    "VIGIL_NEURO_FINAL/e4_g1_lattice_attribution.py",
+    "VIGIL_NEURO_FINAL/e4_g1_timing_and_replays.py",
+    "VIGIL_NEURO_FINAL/e4_g1_verify_evidence.py",
+    "VIGIL_NEURO_FINAL/test_e4_g1.py"
+   ],
+   "content_changed": [
+    "VIGIL_NEURO_FINAL/e4_g1_search.py"
+   ],
+   "missing": []
+  },
+  "runs/e4-g2/SHA256.json": {
+   "listed": 37,
+   "match": 30,
+   "match_after_line_ending_normalisation": [
+    "runs/e4-g2/planning_semantics_spec.json",
+    "VIGIL_NEURO_FINAL/e4_g2_build_report.py",
+    "VIGIL_NEURO_FINAL/e4_g2_eval.py",
+    "VIGIL_NEURO_FINAL/e4_g2_planner.py",
+    "VIGIL_NEURO_FINAL/e4_g2_regressions.py",
+    "VIGIL_NEURO_FINAL/e4_g2_timing_and_overrun.py",
+    "VIGIL_NEURO_FINAL/test_e4_g2.py"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e4-g4-0/SHA256.json": {
+   "listed": 10,
+   "match": 7,
+   "match_after_line_ending_normalisation": [
+    "VIGIL_NEURO_FINAL/e4_g4_audit.py",
+    "VIGIL_NEURO_FINAL/e4_g4_build_report.py",
+    "VIGIL_NEURO_FINAL/test_e4_g4_audit.py"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e5-stage5-full-v1/SHA256.json": {
+   "listed": 36,
+   "match": 36,
+   "match_after_line_ending_normalisation": [],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e6-motion-transmission-v1/SHA256.json": {
+   "listed": 5,
+   "match": 4,
+   "match_after_line_ending_normalisation": [
+    "INTERPRETATION.md"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e6-relay-audit-v1/SHA256.json": {
+   "listed": 2,
+   "match": 2,
+   "match_after_line_ending_normalisation": [],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e6-relaydn-transmission-v1/SHA256.json": {
+   "listed": 6,
+   "match": 6,
+   "match_after_line_ending_normalisation": [],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e6-transmission-dynamics-v1/SHA256.json": {
+   "listed": 4,
+   "match": 4,
+   "match_after_line_ending_normalisation": [],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e6-variant-transmission-v1/SHA256.json": {
+   "listed": 3,
+   "match": 3,
+   "match_after_line_ending_normalisation": [],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e7-looming-v1/SHA256.json": {
+   "listed": 76,
+   "match": 76,
+   "match_after_line_ending_normalisation": [],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/e7-stageA-v1/SHA256.json": {
+   "listed": 99,
+   "match": 99,
+   "match_after_line_ending_normalisation": [],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/g41-20261203-004000/SHA256.json": {
+   "listed": 105,
+   "match": 98,
+   "match_after_line_ending_normalisation": [
+    "VIGIL_NEURO_FINAL/e4_g41_build_report.py",
+    "VIGIL_NEURO_FINAL/e4_g41_planner.py",
+    "VIGIL_NEURO_FINAL/e4_g41_protocol.py",
+    "VIGIL_NEURO_FINAL/test_e4_g41_protocol.py",
+    "docs/design/G41_EXECUTION_HANDOFF.md"
+   ],
+   "content_changed": [
+    "VIGIL_NEURO_FINAL/e4_g41_eval.py",
+    "VIGIL_NEURO_FINAL/test_e4_g41.py"
+   ],
+   "missing": []
+  },
+  "runs/map-divergence-trace-20261203-185336-961942/SHA256.json": {
+   "listed": 5,
+   "match": 3,
+   "match_after_line_ending_normalisation": [
+    "runs/map-divergence-trace-20261203-185336-961942/head.txt",
+    "runs/map-divergence-trace-20261203-185336-961942/source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/p01-camera-pitch-20261203-201803-069323/SHA256.json": {
+   "listed": 5,
+   "match": 3,
+   "match_after_line_ending_normalisation": [
+    "runs/p01-camera-pitch-20261203-201803-069323/head.txt",
+    "runs/p01-camera-pitch-20261203-201803-069323/source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/p02-clean-dataset-verified/SHA256.json": {
+   "listed": 3,
+   "match": 3,
+   "match_after_line_ending_normalisation": [],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/p02-occupancy-20261204-004144-910346/SHA256.json": {
+   "listed": 5,
+   "match": 3,
+   "match_after_line_ending_normalisation": [
+    "runs/p02-occupancy-20261204-004144-910346/head.txt",
+    "runs/p02-occupancy-20261204-004144-910346/source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/p02-occupancy-20261204-005355-717209/SHA256.json": {
+   "listed": 5,
+   "match": 3,
+   "match_after_line_ending_normalisation": [
+    "runs/p02-occupancy-20261204-005355-717209/head.txt",
+    "runs/p02-occupancy-20261204-005355-717209/source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/p02-occupancy-20261204-010058-582451/SHA256.json": {
+   "listed": 5,
+   "match": 3,
+   "match_after_line_ending_normalisation": [
+    "runs/p02-occupancy-20261204-010058-582451/head.txt",
+    "runs/p02-occupancy-20261204-010058-582451/source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/p712-phase-e2/SHA256.json": {
+   "listed": 221,
+   "match": 220,
+   "match_after_line_ending_normalisation": [
+    "VIGIL_NEURO_FINAL\\p712_phase_e1_worlds.py"
+   ],
+   "content_changed": [],
+   "missing": []
+  },
+  "runs/write-provenance-20261203-200907-301374/SHA256.json": {
+   "listed": 5,
+   "match": 3,
+   "match_after_line_ending_normalisation": [
+    "runs/write-provenance-20261203-200907-301374/head.txt",
+    "runs/write-provenance-20261203-200907-301374/source_diff.patch"
+   ],
+   "content_changed": [],
+   "missing": []
+  }
+ },
+ "frozen_artifacts": {
+  "p710_checkpoints": {
+   "runs/p710-gpu/out/p710_weights.npz": {
+    "sha256": "615e13970a95036ff38569f34d1a85d6797fc9d01f170c12d09c28118f0a9305",
+    "bytes": 537269
+   },
+   "runs/p710-gpu/p710_weights.npz": {
+    "sha256": "615e13970a95036ff38569f34d1a85d6797fc9d01f170c12d09c28118f0a9305",
+    "bytes": 537269
+   }
+  },
+  "malecns_graph_caches": {
+   "data/male-cns-v1.0/cache/mode1_whole_cns_min5.npz": {
+    "sha256": "edfe7a02c04ea05862c117927aba111b73b530422c80bb75a82a519cebce0cd1",
+    "bytes": 21702484
+   },
+   "data/male-cns-v1.0/cache/mode1_whole_cns_nodes.npz": {
+    "sha256": "a0250626eb189f41fd7a1f67f990a0a308d215025dc0688666e07356f297df0d",
+    "bytes": 301746
+   },
+   "data/male-cns-v1.0/cache/mode2_functional_reduced.npz": {
+    "sha256": "7f3c113a41a256509ef1f39c7a0977f655c5eaf153b7fd85a3a32edf87501070",
+    "bytes": 762344
+   },
+   "data/male-cns-v1.0/cache/mode3_ctrldn_v1.npz": {
+    "sha256": "1b18e924ee7eeac3bfcbb8133edb2f40fe0ab8c611700c0c28ff13bb4c064de7",
+    "bytes": 166959
+   },
+   "data/male-cns-v1.0/cache/mode3_motion_relay_v1.npz": {
+    "sha256": "903ca8f300338f8046f8f433fce0e1e193d680ada3f7687b482d157037601894",
+    "bytes": 156902
+   },
+   "data/male-cns-v1.0/cache/mode3_realtime_sub.npz": {
+    "sha256": "a75a1ab01de042a793bdf91ce2d18dec7c9319adfebc054904ca79f32c0d125e",
+    "bytes": 106519
+   },
+   "data/male-cns-v1.0/cache/mode3_relay_dnexp_v1.npz": {
+    "sha256": "e4b6bc93bd3b8b98cdf39b760e05a6bfdfedb6759d2e247b80314b9ed8b0c6e7",
+    "bytes": 166831
+   },
+   "data/male-cns-v1.0/cache/mode3_relaydn_v1.npz": {
+    "sha256": "a311ff10febc61d9b44c5abb4167120e6aa5ab8414f66883b58eb458d2cb84d0",
+    "bytes": 167309
+   },
+   "data/male-cns-v1.0/cache/mode3_size_ctrl_v1.npz": {
+    "sha256": "bea3eefa2351f20e882ea57e3e20985fc0d4ebb376f7b7062aa2016cc8f3df60",
+    "bytes": 135204
+   }
+  },
+  "stage5_checkpoints": {
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_FrozenGains__s71203/weights_v2.npz": {
+    "sha256": "2079ea06c03aa35b6587f42f976bdd9ce550cdd6059fe76cf4c1dbe3ba1660d6",
+    "bytes": 369475
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_FrozenGains__s71204/weights_v2.npz": {
+    "sha256": "0b9e1b5bc9515f07f5d314ecb4a34383e14202875ba283f69fd28929d188d60c",
+    "bytes": 370175
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_FrozenGains__s71205/weights_v2.npz": {
+    "sha256": "63d33e1aaadf435e337ab61c42c1357a46553a67e13c4e265338d23e0098f7b5",
+    "bytes": 368055
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Full__s71203/weights_v2.npz": {
+    "sha256": "fa35fe1ac653f9a18695787405bdf2cb6ee402eeda8bc1a2586a2dc08e509dd5",
+    "bytes": 477583
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Full__s71204/weights_v2.npz": {
+    "sha256": "ad42c1d49f4718e8370299b4599d23d71c105c39e2dee042b166a7d59ed5894e",
+    "bytes": 477581
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Full__s71205/weights_v2.npz": {
+    "sha256": "82f51881c9e25b7669e58c1a15d3f0123dd51d62e983afbdfa223fdc5c9cf630",
+    "bytes": 477087
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Mode2__s71203/weights_v2.npz": {
+    "sha256": "525bf0f915aed0d5663a376d9e8375f0c8cecf11a93e9da2f4f7bd3ea74c7dfa",
+    "bytes": 1789229
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Rewired__s71203/weights_v2.npz": {
+    "sha256": "6b48b15c223157c5aa04d1827c75357dd03bed41addbf1b89d9574a2d70f6bab",
+    "bytes": 479034
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Rewired__s71204/weights_v2.npz": {
+    "sha256": "53344ae51f8be293921e30a7d8e29b352fbb65eec043e66272ee69210517eeac",
+    "bytes": 479117
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_Rewired__s71205/weights_v2.npz": {
+    "sha256": "61d70850e3d21c9a5578af739e2cacc28b35d5f41fddfe685e1b95fb30b03820",
+    "bytes": 478700
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_T4T5_Ablated__s71203/weights_v2.npz": {
+    "sha256": "5f5cc0fe130eaf0ec6f52317dda653d36e09bb75652bf684d79708c914df5b01",
+    "bytes": 478322
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_T4T5_Ablated__s71204/weights_v2.npz": {
+    "sha256": "1def18cadac66c6c8db4bc79a0fefb6b8de797bdebb50929a9bb15b2e7cb7284",
+    "bytes": 478201
+   },
+   "runs/e5-stage5-full-v1/ckpts/MaleCNS_V2_T4T5_Ablated__s71205/weights_v2.npz": {
+    "sha256": "93e96144db328fb0f5adf9c2542794bec1801f8f54ef1daed861bddff0574ee8",
+    "bytes": 477011
+   },
+   "runs/e5-stage5-full-v1/ckpts/MLP_V2_Matched__s71203/weights_v2.npz": {
+    "sha256": "fccb9eb387cceedcf68b3bd52e1a807dc1267b5ff7b7bd544b38d0029de91f92",
+    "bytes": 99270
+   },
+   "runs/e5-stage5-full-v1/ckpts/MLP_V2_Matched__s71204/weights_v2.npz": {
+    "sha256": "98ebee974f76e5e77c2f01ab9b733a9ae59d0232c19ff998adc8e6f6fc485b2a",
+    "bytes": 99249
+   },
+   "runs/e5-stage5-full-v1/ckpts/MLP_V2_Matched__s71205/weights_v2.npz": {
+    "sha256": "9b19328d776f3f22d11fe5670187caa9d122e97025938717cd0d5c0dafb27a95",
+    "bytes": 99270
+   }
+  },
+  "stage5_dataset": {
+   "runs/e5-stage5-full-v1/e5_stage5_sequences.npz": {
+    "sha256": "1d7657534c9e3365bc4eff9b95af4285e8e6fd5f7ed94c08a7947722f1feb8be",
+    "bytes": 405458
+   }
+  },
+  "e7_looming_dataset": {
+   "runs/e7-looming-benchmark-v1/looming_sequences.npz": {
+    "sha256": "b0cc92f2aa78f5fd55f8c2242d651847519a64407fc0ca0f767e1de0554fd405",
+    "bytes": 347135
+   }
+  },
+  "relaydn_build": {
+   "runs/e6-relaydn-build-v1/build.json": {
+    "sha256": "9445fe8410cfd4e203b607378bdfff98723b8294755f357f029495d1105f5dda",
+    "bytes": 5645
+   }
+  },
+  "simulator_env": {
+   "VIGIL_NEURO_FINAL/real_world_env.py": {
+    "sha256": "875d2f634f07b0cd6aa2755cde494b72ba821dd53d7f75826d9703079fc912d4",
+    "bytes": 32074
+   }
+  },
+  "studio_neuroai_weights": {
+   "data/neuroai/p710_weights.npz": {
+    "sha256": "615e13970a95036ff38569f34d1a85d6797fc9d01f170c12d09c28118f0a9305",
+    "bytes": 537269
+   },
+   "data/neuroai/weights_e3_conv.npz": {
+    "sha256": "b1bfb5a80138b93f852146d16924ae09b444ba84c717f13bec36e2c318c5428d",
+    "bytes": 45980
+   },
+   "data/neuroai/weights_e3_rand_enc.npz": {
+    "sha256": "ffc75645c3b94f88fd92b1c79a4269eb96ab1c993d4e402901ebd48106616fae",
+    "bytes": 46026
+   },
+   "data/neuroai/weights_e3_relational.npz": {
+    "sha256": "396fe0795ec41e2b06242a367962e31e4c271334528d4df4f6a6ccc542417cea",
+    "bytes": 46703
+   }
+  }
+ },
+ "p710_source_snapshot": {
+  "files": 107,
+  "identical": 101,
+  "line_endings_only": 0,
+  "changed": [
+   "VIGIL_NEURO_FINAL/motion_lattice_planner.py",
+   "VIGIL_NEURO_FINAL/p710_collect_bio_dataset.py",
+   "VIGIL_NEURO_FINAL/pilot_dataset_v3.py",
+   "VIGIL_NEURO_FINAL/real_world_env.py",
+   "VIGIL_NEURO_FINAL/rover_sim.py",
+   "VIGIL_NEURO_FINAL/t4_t5_vision.py"
+  ],
+  "missing": [],
+  "zip_matches_index": true
+ },
+ "elapsed_s": 6.3
+}

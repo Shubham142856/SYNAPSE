@@ -1,0 +1,107 @@
+{
+ "generated": "2026-12-16T17:12:13",
+ "git_head": "5960b7adede9f9e9d37fbe33d7175cd0946e29ec",
+ "git_tracked_changes": [],
+ "environment": {
+  "python": "3.11.18",
+  "executable": "C:\\Users\\shiva\\Downloads\\rover\\rover\\.tools\\rover-env-20261209\\python.exe",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pybullet_api_version": 202010061,
+  "blas_threads": "OPENBLAS/OMP/MKL_NUM_THREADS=1 in every worker",
+  "workers": 12,
+  "gpu": "not used in R1.1"
+ },
+ "commands": [
+  "python -B VIGIL_NEURO_FINAL/r1_1_instrument.py --panels D C --workers 12",
+  "python -B VIGIL_NEURO_FINAL/r1_1_counterfactual.py --workers 12",
+  "python -B VIGIL_NEURO_FINAL/r1_1_analyze.py",
+  "python -B VIGIL_NEURO_FINAL/r1_1_ledger.py"
+ ],
+ "gates": {
+  "instrument_check": {
+   "D": {
+    "panel": "D",
+    "episodes": 576,
+    "matches_archived_summary": true,
+    "diffs": [],
+    "ground_truth_available_episodes": 576,
+    "elapsed_s": 54.5
+   },
+   "C": {
+    "panel": "C",
+    "episodes": 336,
+    "matches_archived_summary": true,
+    "diffs": [],
+    "ground_truth_available_episodes": 336,
+    "elapsed_s": 26.5
+   }
+  },
+  "counterfactual_panel_replay_identical": "40/40",
+  "sham_identity_mismatches": []
+ },
+ "seed_blocks": [
+  {
+   "scenario": "warehouse_forklift_cross",
+   "seeds": [
+    883000,
+    883011
+   ],
+   "n": 12,
+   "block": "panel_retrospective"
+  },
+  {
+   "scenario": "warehouse_forklift_cross",
+   "seeds": [
+    960000,
+    960099
+   ],
+   "n": 100,
+   "block": "fresh_diagnostic"
+  },
+  {
+   "scenario": "corridor_pedestrian",
+   "seeds": [
+    883012,
+    883019
+   ],
+   "n": 8,
+   "block": "panel_retrospective"
+  },
+  {
+   "scenario": "corridor_pedestrian",
+   "seeds": [
+    960100,
+    960159
+   ],
+   "n": 60,
+   "block": "fresh_diagnostic"
+  }
+ ],
+ "seed_policy": "Panel seeds 883000..883063 (D) and the dev_confirm_c panel (C) used retrospectively for diagnosis only. Fresh block 960000..960159 confirmed unused as seeds before running. Sealed seeds 871072..871095 not touched.",
+ "frozen_artifacts": "No frozen file edited; controllers wrapped by subclassing at import time inside worker processes. Simulator truth read with non-mutating PyBullet queries and written only to logs.",
+ "bootstrap_seed": 20261216,
+ "files_sha256": {
+  "docs/r1/diagnosis/BIOLOGICAL_COMPUTATION_AUDIT.md": "5d5268d6ca9f8e8db90d9d3aebcdf694dc22af303268d523e88d933511dfa38d",
+  "docs/r1/diagnosis/CAUSAL_EVIDENCE_LEDGER.json": "e142bdf4c22e5e2715423cbb67cbf7970e1ee4c36d927b7e33e79cd9c1387206",
+  "docs/r1/diagnosis/E4_RECOVERY_STATUS.md": "5c81b75b3e9be80da35e642587b1379f5185cf2ac77c816857099732529b648d",
+  "docs/r1/diagnosis/EPISODE_COMPARISON_MATRIX.csv": "f7ac2d31597745b0458c6a712fc706e3da147032eaf8533d72d7537477c340c8",
+  "docs/r1/diagnosis/FAILURE_TAXONOMY.md": "5f2034abe700a49a679efdb2595f38effd7d53fea51a6a39bcfc36b8c6d80190",
+  "docs/r1/diagnosis/MEMORY_AND_UNCERTAINTY_AUDIT.md": "7ae3974c7f7a8727ac5d6835721ba34b589d616ed04bd6e072b9c8eb0d81505b",
+  "docs/r1/diagnosis/MINIMAL_FALSIFICATION_EXPERIMENTS.md": "c2d0bed3d16a11baeeaa01cc1c6e44f3a52c01f2ce08bfd0be9126b958049a53",
+  "docs/r1/diagnosis/ROOT_CAUSE_ANALYSIS.md": "0bebd8cf367c31840cccc850ce0ea3a9e3afbeaf5eae0800d09bacf228861ca3",
+  "docs/r1/diagnosis/SYNAPSE_X_REQUIREMENTS.md": "fdbfeb62bf0ff63810dbd9c0c305566a3fbea1d7cab2db24998b14d147da6c85",
+  "runs/r1-1-diagnosis-v1/analysis.json": "f75a0a48cf06f227c932afce8e8374c2fb7e1651b8daeea99bb4075f9b9d59c3",
+  "runs/r1-1-diagnosis-v1/analyze_console.log": "6b2e2c3a0a8c3e1caa3135b88cc75eab559d86567bcf42646648cf6ce275c5f4",
+  "runs/r1-1-diagnosis-v1/counterfactual_episodes.jsonl.gz": "11786977464f1e29e834b567db95a333e288d579820f281d20b10f902b37bf98",
+  "runs/r1-1-diagnosis-v1/counterfactual_summary.json": "5c63c8306e1da12724806e172a75c38b88d58fbe868d42f3fde5e1ec0139730c",
+  "runs/r1-1-diagnosis-v1/instrument_check.json": "1da6a52473c070954e89a9652c021534177dc1c6a3b91c2a8fa1e896899cd0be",
+  "runs/r1-1-diagnosis-v1/phase_c_episodes.jsonl.gz": "b988174a093da8a1c055a3782d1bea725a16c6df1a633b81f0c03938965d9191",
+  "runs/r1-1-diagnosis-v1/phase_d_episodes.jsonl.gz": "3c8cc15809c87f068e54d09890c5139714326b2777ac4aa13cd587df80003695",
+  "VIGIL_NEURO_FINAL/r1_1_analyze.py": "06895f8509ad24661b49717612916e93d9fa29d05ba8a16a69e7879c06183210",
+  "VIGIL_NEURO_FINAL/r1_1_counterfactual.py": "c99425abdb405a6870472be9d84e97cc48365715dd5b1980335983d2d6c10086",
+  "VIGIL_NEURO_FINAL/r1_1_instrument.py": "f90dff7ff93560d9e42cf30d6e422d9268538de8ed56127acf030f256d074fc5",
+  "VIGIL_NEURO_FINAL/r1_1_ledger.py": "18479a07912a96d699b58d895a3eb8ff2347b945a336ea24ea8eee73316dd826"
+ }
+}

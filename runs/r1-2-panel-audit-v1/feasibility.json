@@ -1,0 +1,3245 @@
+{
+ "elapsed_s": 2554.6,
+ "worlds": [
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882000,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 463,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 24,
+    "k2": 4,
+    "t_goal": 41
+   },
+   "horizon_slack": 0.658,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 42,
+    "x": 1.73
+   },
+   "elapsed_s": 662.0
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882001,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 503,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 43
+   },
+   "horizon_slack": 0.642,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 43,
+    "x": 1.165
+   },
+   "elapsed_s": 672.8
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882002,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 444,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 24,
+    "k2": 4,
+    "t_goal": 41
+   },
+   "horizon_slack": 0.658,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 43,
+    "x": 1.926
+   },
+   "elapsed_s": 666.8
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882003,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 443,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 16,
+    "k2": 4,
+    "t_goal": 41
+   },
+   "horizon_slack": 0.658,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 42,
+    "x": 1.776
+   },
+   "elapsed_s": 661.7
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882004,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 459,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 16,
+    "k2": 4,
+    "t_goal": 43
+   },
+   "horizon_slack": 0.642,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 47,
+    "x": 1.595
+   },
+   "elapsed_s": 661.8
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882005,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 432,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 16,
+    "k2": 4,
+    "t_goal": 41
+   },
+   "horizon_slack": 0.658,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 47,
+    "x": 1.169
+   },
+   "elapsed_s": 664.7
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882006,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 480,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 4,
+    "f1": 0,
+    "k2": 4,
+    "t_goal": 44
+   },
+   "horizon_slack": 0.633,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 49,
+    "x": 1.172
+   },
+   "elapsed_s": 666.0
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882007,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 433,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 24,
+    "k2": 4,
+    "t_goal": 40
+   },
+   "horizon_slack": 0.667,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 44,
+    "x": 1.167
+   },
+   "elapsed_s": 664.3
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882008,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 423,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 16,
+    "k2": 4,
+    "t_goal": 41
+   },
+   "horizon_slack": 0.658,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 42,
+    "x": 1.218
+   },
+   "elapsed_s": 657.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882009,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 466,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 24,
+    "k2": 4,
+    "t_goal": 40
+   },
+   "horizon_slack": 0.667,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 43,
+    "x": 1.118
+   },
+   "elapsed_s": 665.4
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882010,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 464,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 16,
+    "k2": 4,
+    "t_goal": 44
+   },
+   "horizon_slack": 0.633,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 52,
+    "x": 1.176
+   },
+   "elapsed_s": 669.2
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 882011,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 431,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 4,
+    "f1": 0,
+    "k2": 4,
+    "t_goal": 45
+   },
+   "horizon_slack": 0.625,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 47,
+    "x": 1.202
+   },
+   "elapsed_s": 660.8
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882012,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 40,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.078,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 34,
+    "t_goal": null,
+    "x": 0.52
+   },
+   "elapsed_s": 62.8
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882013,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 68,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.109,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 39,
+    "t_goal": null,
+    "x": 0.619
+   },
+   "elapsed_s": 65.4
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882014,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 40,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.078,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 33,
+    "t_goal": null,
+    "x": 0.508
+   },
+   "elapsed_s": 62.8
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882015,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 66,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.109,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 38,
+    "t_goal": null,
+    "x": 0.601
+   },
+   "elapsed_s": 64.7
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882016,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 42,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.078,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 35,
+    "t_goal": null,
+    "x": 0.552
+   },
+   "elapsed_s": 63.7
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882017,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 68,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.109,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 39,
+    "t_goal": null,
+    "x": 0.613
+   },
+   "elapsed_s": 65.4
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882018,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 44,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.078,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 36,
+    "t_goal": null,
+    "x": 0.569
+   },
+   "elapsed_s": 63.7
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882019,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 44,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.078,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 36,
+    "t_goal": null,
+    "x": 0.56
+   },
+   "elapsed_s": 63.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882020,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 310,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.287,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 39,
+    "t_goal": null,
+    "x": 0.609
+   },
+   "elapsed_s": 76.5
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882021,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 262,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.262,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 34,
+    "t_goal": null,
+    "x": 0.528
+   },
+   "elapsed_s": 73.3
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882022,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 304,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.287,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 37,
+    "t_goal": null,
+    "x": 0.581
+   },
+   "elapsed_s": 76.5
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882023,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 266,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.262,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 35,
+    "t_goal": null,
+    "x": 0.545
+   },
+   "elapsed_s": 74.3
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882024,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 308,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.287,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 38,
+    "t_goal": null,
+    "x": 0.604
+   },
+   "elapsed_s": 82.2
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882025,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 312,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.287,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 39,
+    "t_goal": null,
+    "x": 0.619
+   },
+   "elapsed_s": 83.2
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882026,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 274,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.262,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 36,
+    "t_goal": null,
+    "x": 0.563
+   },
+   "elapsed_s": 80.4
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 882027,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 260,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.262,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 32,
+    "t_goal": null,
+    "x": 0.485
+   },
+   "elapsed_s": 82.0
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882028,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 92.5
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882029,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 92.7
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882030,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 92.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882031,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 92.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882032,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 92.9
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882033,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 92.9
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882034,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 93.1
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 882035,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 93.0
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882036,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 420,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.461
+   },
+   "elapsed_s": 326.7
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882037,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 376,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.446
+   },
+   "elapsed_s": 326.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882038,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 492,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.446
+   },
+   "elapsed_s": 326.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882039,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 415,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.444
+   },
+   "elapsed_s": 327.0
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882040,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 470,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.461
+   },
+   "elapsed_s": 326.1
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882041,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 415,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.456
+   },
+   "elapsed_s": 323.2
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882042,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 390,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.445
+   },
+   "elapsed_s": 322.2
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 882043,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 411,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.455
+   },
+   "elapsed_s": 321.4
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882044,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 59.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882045,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 59.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882046,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 59.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882047,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 59.4
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882048,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 63.8
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 882049,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 63.3
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882050,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 90.6
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882051,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 10,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 90.4
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882052,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 78.3
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882053,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 10,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 78.4
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882054,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 78.4
+  },
+  {
+   "split": "dev_confirm_c",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 882055,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 10,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 78.1
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883000,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 462,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 24,
+    "k2": 4,
+    "t_goal": 40
+   },
+   "horizon_slack": 0.667,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 42,
+    "x": 1.179
+   },
+   "elapsed_s": 572.7
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883001,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 494,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 24,
+    "k2": 4,
+    "t_goal": 40
+   },
+   "horizon_slack": 0.667,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 43,
+    "x": 1.163
+   },
+   "elapsed_s": 573.3
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883002,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 458,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 8,
+    "k2": 4,
+    "t_goal": 41
+   },
+   "horizon_slack": 0.658,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 49,
+    "x": 1.159
+   },
+   "elapsed_s": 575.6
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883003,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 452,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 42
+   },
+   "horizon_slack": 0.65,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 42,
+    "x": 1.666
+   },
+   "elapsed_s": 572.8
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883004,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 427,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 8,
+    "k2": 4,
+    "t_goal": 42
+   },
+   "horizon_slack": 0.65,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 87,
+    "t_goal": 48,
+    "x": 1.153
+   },
+   "elapsed_s": 564.2
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883005,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 449,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 8,
+    "k2": 4,
+    "t_goal": 41
+   },
+   "horizon_slack": 0.658,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 91,
+    "t_goal": 45,
+    "x": 1.162
+   },
+   "elapsed_s": 565.1
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883006,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 483,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 24,
+    "k2": 4,
+    "t_goal": 40
+   },
+   "horizon_slack": 0.667,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 42,
+    "x": 1.225
+   },
+   "elapsed_s": 570.9
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883007,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 509,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 4,
+    "f1": 0,
+    "k2": 4,
+    "t_goal": 44
+   },
+   "horizon_slack": 0.633,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 50,
+    "x": 1.17
+   },
+   "elapsed_s": 573.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883008,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 391,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 24,
+    "k2": 4,
+    "t_goal": 40
+   },
+   "horizon_slack": 0.667,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 42,
+    "x": 1.213
+   },
+   "elapsed_s": 559.4
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883009,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 411,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 4,
+    "f1": 0,
+    "k2": 4,
+    "t_goal": 44
+   },
+   "horizon_slack": 0.633,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 49,
+    "x": 1.183
+   },
+   "elapsed_s": 561.4
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883010,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 417,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 42
+   },
+   "horizon_slack": 0.65,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 42,
+    "x": 1.223
+   },
+   "elapsed_s": 561.2
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "warehouse_forklift_cross",
+   "scenario": "warehouse_forklift_cross",
+   "backend": "real_world",
+   "seed": 883011,
+   "max_steps": 120,
+   "sequences": 900,
+   "successes": 413,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 24,
+    "k2": 4,
+    "t_goal": 40
+   },
+   "horizon_slack": 0.667,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 42,
+    "x": 1.248
+   },
+   "elapsed_s": 563.6
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "corridor_pedestrian",
+   "scenario": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883012,
+   "max_steps": 96,
+   "sequences": 900,
+   "successes": 285,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 4,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 38
+   },
+   "horizon_slack": 0.604,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 54,
+    "t_goal": 38,
+    "x": 0.678
+   },
+   "elapsed_s": 486.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "corridor_pedestrian",
+   "scenario": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883013,
+   "max_steps": 96,
+   "sequences": 900,
+   "successes": 281,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 8,
+    "t_goal": 44
+   },
+   "horizon_slack": 0.542,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 76,
+    "t_goal": 38,
+    "x": 0.944
+   },
+   "elapsed_s": 475.9
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "corridor_pedestrian",
+   "scenario": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883014,
+   "max_steps": 96,
+   "sequences": 900,
+   "successes": 296,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 4,
+    "f1": 0,
+    "k2": 8,
+    "t_goal": 53
+   },
+   "horizon_slack": 0.448,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.33
+   },
+   "elapsed_s": 494.2
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "corridor_pedestrian",
+   "scenario": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883015,
+   "max_steps": 96,
+   "sequences": 900,
+   "successes": 318,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 8,
+    "f1": 16,
+    "k2": 4,
+    "t_goal": 47
+   },
+   "horizon_slack": 0.51,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 58,
+    "t_goal": 34,
+    "x": 0.794
+   },
+   "elapsed_s": 487.6
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "corridor_pedestrian",
+   "scenario": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883016,
+   "max_steps": 96,
+   "sequences": 900,
+   "successes": 293,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 12,
+    "f1": 8,
+    "k2": 4,
+    "t_goal": 53
+   },
+   "horizon_slack": 0.448,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 49,
+    "t_goal": 33,
+    "x": 0.697
+   },
+   "elapsed_s": 487.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "corridor_pedestrian",
+   "scenario": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883017,
+   "max_steps": 96,
+   "sequences": 900,
+   "successes": 269,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 4,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 38
+   },
+   "horizon_slack": 0.604,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.412
+   },
+   "elapsed_s": 487.7
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "corridor_pedestrian",
+   "scenario": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883018,
+   "max_steps": 96,
+   "sequences": 900,
+   "successes": 303,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 8,
+    "t_goal": 44
+   },
+   "horizon_slack": 0.542,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 49,
+    "t_goal": 33,
+    "x": 0.699
+   },
+   "elapsed_s": 483.6
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "corridor_pedestrian",
+   "scenario": "corridor_pedestrian",
+   "backend": "real_world",
+   "seed": 883019,
+   "max_steps": 96,
+   "sequences": 900,
+   "successes": 296,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 12,
+    "f1": 8,
+    "k2": 4,
+    "t_goal": 53
+   },
+   "horizon_slack": 0.448,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 72,
+    "t_goal": 49,
+    "x": 0.575
+   },
+   "elapsed_s": 480.6
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883020,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 44,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.078,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 36,
+    "t_goal": null,
+    "x": 0.563
+   },
+   "elapsed_s": 57.6
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883021,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 68,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.109,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 40,
+    "t_goal": null,
+    "x": 0.633
+   },
+   "elapsed_s": 59.3
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883022,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 66,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.109,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 38,
+    "t_goal": null,
+    "x": 0.589
+   },
+   "elapsed_s": 58.8
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883023,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 68,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.109,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 39,
+    "t_goal": null,
+    "x": 0.619
+   },
+   "elapsed_s": 58.9
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883024,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 40,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.078,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 32,
+    "t_goal": null,
+    "x": 0.49
+   },
+   "elapsed_s": 58.1
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883025,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 68,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.109,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 39,
+    "t_goal": null,
+    "x": 0.622
+   },
+   "elapsed_s": 58.7
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883026,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 66,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.109,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 37,
+    "t_goal": null,
+    "x": 0.581
+   },
+   "elapsed_s": 58.3
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post_64",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883027,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 66,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.109,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 37,
+    "t_goal": null,
+    "x": 0.575
+   },
+   "elapsed_s": 58.1
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883028,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 260,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.262,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 33,
+    "t_goal": null,
+    "x": 0.505
+   },
+   "elapsed_s": 68.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883029,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 264,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.262,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 34,
+    "t_goal": null,
+    "x": 0.531
+   },
+   "elapsed_s": 66.1
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883030,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 308,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.287,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 38,
+    "t_goal": null,
+    "x": 0.604
+   },
+   "elapsed_s": 69.1
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883031,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 304,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.287,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 37,
+    "t_goal": null,
+    "x": 0.584
+   },
+   "elapsed_s": 69.0
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883032,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 318,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 57
+   },
+   "horizon_slack": 0.287,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 41,
+    "t_goal": null,
+    "x": 0.644
+   },
+   "elapsed_s": 69.8
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883033,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 274,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.262,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 36,
+    "t_goal": null,
+    "x": 0.554
+   },
+   "elapsed_s": 66.9
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883034,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 258,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.262,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 31,
+    "t_goal": null,
+    "x": 0.473
+   },
+   "elapsed_s": 68.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "looming_post",
+   "scenario": "looming_post",
+   "backend": "rover_sim",
+   "seed": 883035,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 260,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 10,
+    "k2": 6,
+    "t_goal": 59
+   },
+   "horizon_slack": 0.262,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 33,
+    "t_goal": null,
+    "x": 0.514
+   },
+   "elapsed_s": 65.3
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "night_mode",
+   "scenario": "night_mode",
+   "backend": "real_world",
+   "seed": 883036,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 434,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.615,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.495
+   },
+   "elapsed_s": 310.2
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "night_mode",
+   "scenario": "night_mode",
+   "backend": "real_world",
+   "seed": 883037,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 430,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 36
+   },
+   "horizon_slack": 0.625,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 32,
+    "t_goal": 32,
+    "x": 0.52
+   },
+   "elapsed_s": 300.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "night_mode",
+   "scenario": "night_mode",
+   "backend": "real_world",
+   "seed": 883038,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 417,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 36
+   },
+   "horizon_slack": 0.625,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.484
+   },
+   "elapsed_s": 310.8
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "night_mode",
+   "scenario": "night_mode",
+   "backend": "real_world",
+   "seed": 883039,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 399,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 5,
+    "k2": 3,
+    "t_goal": 36
+   },
+   "horizon_slack": 0.625,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.489
+   },
+   "elapsed_s": 312.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "night_mode",
+   "scenario": "night_mode",
+   "backend": "real_world",
+   "seed": 883040,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 377,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 6,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.615,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.488
+   },
+   "elapsed_s": 308.2
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "night_mode",
+   "scenario": "night_mode",
+   "backend": "real_world",
+   "seed": 883041,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 449,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 3,
+    "t_goal": 34
+   },
+   "horizon_slack": 0.646,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 39,
+    "x": 1.407
+   },
+   "elapsed_s": 307.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "night_mode",
+   "scenario": "night_mode",
+   "backend": "real_world",
+   "seed": 883042,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 388,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 6,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.615,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 35,
+    "t_goal": 35,
+    "x": 0.504
+   },
+   "elapsed_s": 306.9
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "night_mode",
+   "scenario": "night_mode",
+   "backend": "real_world",
+   "seed": 883043,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 475,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 5,
+    "k2": 3,
+    "t_goal": 35
+   },
+   "horizon_slack": 0.635,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 40,
+    "x": 1.043
+   },
+   "elapsed_s": 309.9
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883044,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 77.2
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883045,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 77.1
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883046,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 77.3
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883047,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 76.9
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883048,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 78.3
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "occluded_hazard",
+   "scenario": "occluded_hazard",
+   "backend": "rover_sim",
+   "seed": 883049,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 2,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 30,
+    "k2": 3,
+    "t_goal": 64
+   },
+   "horizon_slack": 0.0,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 78.2
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883050,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 430,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 5,
+    "k2": 3,
+    "t_goal": 31
+   },
+   "horizon_slack": 0.613,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 39,
+    "x": 0.45
+   },
+   "elapsed_s": 282.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883051,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 422,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.461
+   },
+   "elapsed_s": 284.2
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883052,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 463,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.447
+   },
+   "elapsed_s": 283.3
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883053,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 417,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 3,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 30
+   },
+   "horizon_slack": 0.625,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 39,
+    "x": 0.444
+   },
+   "elapsed_s": 281.4
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883054,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 486,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "right",
+    "k1": 0,
+    "f1": 5,
+    "k2": 3,
+    "t_goal": 30
+   },
+   "horizon_slack": 0.625,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 37,
+    "x": 0.445
+   },
+   "elapsed_s": 278.9
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "lab_glass_wall",
+   "scenario": "lab_glass_wall",
+   "backend": "real_world",
+   "seed": 883055,
+   "max_steps": 80,
+   "sequences": 629,
+   "successes": 421,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 0,
+    "k2": 0,
+    "t_goal": 27
+   },
+   "horizon_slack": 0.662,
+   "straight_forward": {
+    "ok": true,
+    "contact_tick": null,
+    "t_goal": 27,
+    "x": 0.446
+   },
+   "elapsed_s": 278.6
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 883056,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 52.3
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 883057,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 52.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 883058,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 51.7
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "freeze_outage_clear",
+   "scenario": "freeze_outage_clear",
+   "backend": "rover_sim",
+   "seed": 883059,
+   "max_steps": 64,
+   "sequences": 629,
+   "successes": 328,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 0,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 37
+   },
+   "horizon_slack": 0.422,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": null,
+    "t_goal": null,
+    "x": 0.402
+   },
+   "elapsed_s": 51.6
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 883060,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 76.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 883061,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 10,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 75.5
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 883062,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 15,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 69.3
+  },
+  {
+   "split": "dev_confirm_d",
+   "label": "chicane_slalom",
+   "scenario": "chicane_slalom",
+   "backend": "p69",
+   "seed": 883063,
+   "max_steps": 96,
+   "sequences": 629,
+   "successes": 246,
+   "feasible": true,
+   "best": {
+    "w": 0,
+    "a1": "left",
+    "k1": 9,
+    "f1": 10,
+    "k2": 3,
+    "t_goal": 51
+   },
+   "horizon_slack": 0.469,
+   "straight_forward": {
+    "ok": false,
+    "contact_tick": 20,
+    "t_goal": null,
+    "x": 0.277
+   },
+   "elapsed_s": 68.5
+  }
+ ]
+}

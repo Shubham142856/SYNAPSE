@@ -1,0 +1,549 @@
+{
+ "E6_relaydn_transmission": {
+  "original": "runs/e6-relaydn-transmission-v1",
+  "reproduction": "runs/r1-0-repro-v1/e6-relaydn-transmission",
+  "per_run": {
+   "CtrlDN__s71203.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "CtrlDN__s71204.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "CtrlDN__s71205.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "DNexp__s71203.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "DNexp__s71204.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "DNexp__s71205.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "Mode3__s71203.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "Mode3__s71204.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "Mode3__s71205.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "RelayDN__s71203.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "RelayDN__s71204.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "RelayDN__s71205.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "Variant__s71203.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "Variant__s71204.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "Variant__s71205.json": {
+    "leaves": 156,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   }
+  },
+  "checkpoints": {
+   "compared": 0,
+   "identical": 0,
+   "different": []
+  },
+  "results_json": {
+   "leaves": 2450,
+   "diffs": [],
+   "n_diffs": 0
+  },
+  "per_run_totals": {
+   "leaves": 2340,
+   "n_diffs": 0,
+   "first_diffs": [],
+   "timing_fields": 60,
+   "timing_fields_differing": 30
+  },
+  "bit_identical": true
+ },
+ "E7_stageA": {
+  "original": "runs/e7-stageA-v1",
+  "reproduction": "runs/r1-0-repro-v1/e7-stageA",
+  "per_run": {
+   "A_RelayDN__s71203.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "A_RelayDN__s71204.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "A_RelayDN__s71205.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "A_RelayDN__s71206.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "A_RelayDN__s71207.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "B_RelayDN_FrozenGains__s71203.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "B_RelayDN_FrozenGains__s71204.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "B_RelayDN_FrozenGains__s71205.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "B_RelayDN_FrozenGains__s71206.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "B_RelayDN_FrozenGains__s71207.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "C_CtrlDN__s71203.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "C_CtrlDN__s71204.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "C_CtrlDN__s71205.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "C_CtrlDN__s71206.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "C_CtrlDN__s71207.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "D_RelayDN_Rewired__s71203.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "D_RelayDN_Rewired__s71204.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "D_RelayDN_Rewired__s71205.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "D_RelayDN_Rewired__s71206.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "D_RelayDN_Rewired__s71207.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "E_RelayDN_NoEMD__s71203.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "E_RelayDN_NoEMD__s71204.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "E_RelayDN_NoEMD__s71205.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "E_RelayDN_NoEMD__s71206.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "E_RelayDN_NoEMD__s71207.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "F_Variant__s71203.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "F_Variant__s71204.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "F_Variant__s71205.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "F_Variant__s71206.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "F_Variant__s71207.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "G_Mode3__s71203.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "G_Mode3__s71204.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "G_Mode3__s71205.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "G_Mode3__s71206.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "G_Mode3__s71207.json": {
+    "leaves": 4247,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "H_MLP64__s71203.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "H_MLP64__s71204.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "H_MLP64__s71205.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "H_MLP64__s71206.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "H_MLP64__s71207.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "I_DenseRec_ParamMatched__s71203.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "I_DenseRec_ParamMatched__s71204.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "I_DenseRec_ParamMatched__s71205.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "I_DenseRec_ParamMatched__s71206.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   },
+   "I_DenseRec_ParamMatched__s71207.json": {
+    "leaves": 4209,
+    "diffs": 0,
+    "timing_fields_differing": 6
+   }
+  },
+  "checkpoints": {
+   "compared": 45,
+   "identical": 45,
+   "different": []
+  },
+  "results_json": {
+   "leaves": 1547,
+   "diffs": [],
+   "n_diffs": 0
+  },
+  "per_run_totals": {
+   "leaves": 190735,
+   "n_diffs": 0,
+   "first_diffs": [],
+   "timing_fields": 350,
+   "timing_fields_differing": 270
+  },
+  "bit_identical": true
+ },
+ "E7_looming": {
+  "original": "runs/e7-looming-v1",
+  "reproduction": "runs/r1-0-repro-v1/e7-looming",
+  "per_run": {
+   "A_RelayDN__s71203.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "A_RelayDN__s71204.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "A_RelayDN__s71205.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "A_RelayDN__s71206.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "A_RelayDN__s71207.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "A_RelayDN_NoLoom__s71203.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "A_RelayDN_NoLoom__s71204.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "A_RelayDN_NoLoom__s71205.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "A_RelayDN_NoLoom__s71206.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "A_RelayDN_NoLoom__s71207.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "C_CtrlDN__s71203.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "C_CtrlDN__s71204.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "C_CtrlDN__s71205.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "C_CtrlDN__s71206.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "C_CtrlDN__s71207.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "F_Variant__s71203.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "F_Variant__s71204.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "F_Variant__s71205.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "F_Variant__s71206.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "F_Variant__s71207.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "G_Mode3__s71203.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "G_Mode3__s71204.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "G_Mode3__s71205.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "G_Mode3__s71206.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "G_Mode3__s71207.json": {
+    "leaves": 4027,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "H_MLP64__s71203.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "H_MLP64__s71204.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "H_MLP64__s71205.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "H_MLP64__s71206.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "H_MLP64__s71207.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "I_DenseRec_ParamMatched__s71203.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "I_DenseRec_ParamMatched__s71204.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "I_DenseRec_ParamMatched__s71205.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   },
+   "I_DenseRec_ParamMatched__s71206.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 2
+   },
+   "I_DenseRec_ParamMatched__s71207.json": {
+    "leaves": 3993,
+    "diffs": 0,
+    "timing_fields_differing": 3
+   }
+  },
+  "checkpoints": {
+   "compared": 35,
+   "identical": 35,
+   "different": []
+  },
+  "results_json": {
+   "leaves": 58,
+   "diffs": [],
+   "n_diffs": 0
+  },
+  "per_run_totals": {
+   "leaves": 140605,
+   "n_diffs": 0,
+   "first_diffs": [],
+   "timing_fields": 165,
+   "timing_fields_differing": 104
+  },
+  "bit_identical": true
+ }
+}
