@@ -787,7 +787,7 @@ export function renderCinemaFrame(input: CinemaRenderInput) {
     ctx.fillStyle = '#e2e8f0';
     drawKineticLine(
       ctx,
-      'Inspired by nature. Engineered through computation. Evaluated through science.',
+      'Wired by Nature. Driven by Science.',
       LOGICAL_W * 0.5,
       414,
       (chLocal - 0.4) / 1.0,

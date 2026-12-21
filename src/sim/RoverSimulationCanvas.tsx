@@ -426,11 +426,12 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
 
     // 6. Rover + Perception Rig + Dynamic Scenario State
     let activeScenario = SCENARIOS[propsRef.current.scenarioId];
-    let textures = createProceduralTextures(
+    const roverTextures = createProceduralTextures(
       renderer.capabilities.getMaxAnisotropy(),
       activeScenario.terrainTint,
     );
-    const roverRig = buildRoverRig(textures);
+    let textures = roverTextures;
+    const roverRig = buildRoverRig(roverTextures);
     scene.add(roverRig.root);
 
     const perceptionRig = createPerceptionRig();
@@ -675,7 +676,9 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       clearAllCustomHurdles();
       scene.remove(envBuild.group);
       envBuild.dispose();
-      textures.dispose();
+      if (textures !== roverTextures) {
+        textures.dispose();
+      }
 
       activeScenario = SCENARIOS[sid];
       textures = createProceduralTextures(
@@ -1878,6 +1881,11 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
         showWhiskers: curOverlays.whiskers,
         showVisionCone: curOverlays.visionCone,
         environmentCondition: curEnvCond,
+        yawRateRad,
+        isBraking:
+          simState.selectedAction === 'reverse' ||
+          (simState.navState === 'evading_looming_threat' && Math.abs(simState.speedMps) < 2.2),
+        sampleGroundHeight: (wx, wz) => groundHeightAt(wx, wz, activeScenario),
       });
 
       // Smooth Camera Choreography (3D Connectome Brain OR Cinema Rig OR standard 4-mode camera)
@@ -2149,6 +2157,9 @@ export const RoverSimulationCanvas: React.FC<SimulationControlsProps> = ({
       envBuild.dispose();
       perceptionRig.dispose();
       textures.dispose();
+      if (roverTextures !== textures) {
+        roverTextures.dispose();
+      }
       skyGeo.dispose();
       skyMat.dispose();
       starGeo.dispose();

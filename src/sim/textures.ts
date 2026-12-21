@@ -22,6 +22,11 @@ export interface ProceduralTextureSet {
   terrainBump: THREE.CanvasTexture;
   kaptonAlbedo: THREE.CanvasTexture;
   kaptonBump: THREE.CanvasTexture;
+  roverHullAlbedo: THREE.CanvasTexture;
+  roverHullBump: THREE.CanvasTexture;
+  roverCarbonAlbedo: THREE.CanvasTexture;
+  roverCarbonBump: THREE.CanvasTexture;
+  wheelTreadBump: THREE.CanvasTexture;
   solarPanelAlbedo: THREE.CanvasTexture;
   landingPadAlbedo: THREE.CanvasTexture;
   contactShadowAlpha: THREE.CanvasTexture;
@@ -90,21 +95,21 @@ export function createProceduralTextures(
   // 2. Crinkled Gold Kapton MLI Thermal Foil (Rover Warm-Box)
   const [kCanvas, kCtx] = makeCanvas(256, 256);
   const [kbCanvas, kbCtx] = makeCanvas(256, 256);
-  kCtx.fillStyle = '#c8962e';
+  kCtx.fillStyle = '#cf9c32';
   kCtx.fillRect(0, 0, 256, 256);
   kbCtx.fillStyle = '#808080';
   kbCtx.fillRect(0, 0, 256, 256);
 
   const kRand = seededRand(9012);
-  for (let i = 0; i < 420; i++) {
+  for (let i = 0; i < 480; i++) {
     const x = kRand() * 256;
     const y = kRand() * 256;
-    const s = 8 + kRand() * 22;
+    const s = 7 + kRand() * 21;
     const shade = kRand();
     kCtx.fillStyle =
       shade > 0.5
-        ? `rgba(255, 226, 138, ${0.12 + shade * 0.14})`
-        : `rgba(115, 72, 14, ${0.12 + (1 - shade) * 0.16})`;
+        ? `rgba(255, 232, 148, ${0.14 + shade * 0.16})`
+        : `rgba(112, 68, 12, ${0.14 + (1 - shade) * 0.18})`;
     kCtx.beginPath();
     kCtx.moveTo(x, y);
     kCtx.lineTo(x + s, y + (kRand() - 0.5) * s);
@@ -112,7 +117,7 @@ export function createProceduralTextures(
     kCtx.closePath();
     kCtx.fill();
 
-    const bv = Math.round(70 + shade * 120);
+    const bv = Math.round(62 + shade * 135);
     kbCtx.fillStyle = `rgb(${bv},${bv},${bv})`;
     kbCtx.beginPath();
     kbCtx.moveTo(x, y);
@@ -120,6 +125,22 @@ export function createProceduralTextures(
     kbCtx.lineTo(x + (kRand() - 0.5) * s, y + s);
     kbCtx.closePath();
     kbCtx.fill();
+  }
+
+  // Subtle stitched seam tape lines across MLI blanket
+  kCtx.strokeStyle = 'rgba(255, 235, 175, 0.35)';
+  kCtx.lineWidth = 2;
+  kbCtx.strokeStyle = '#d0d0d0';
+  kbCtx.lineWidth = 2;
+  for (let i = 64; i < 256; i += 64) {
+    kCtx.beginPath();
+    kCtx.moveTo(0, i);
+    kCtx.lineTo(256, i);
+    kCtx.stroke();
+    kbCtx.beginPath();
+    kbCtx.moveTo(0, i);
+    kbCtx.lineTo(256, i);
+    kbCtx.stroke();
   }
 
   const kaptonAlbedo = new THREE.CanvasTexture(kCanvas);
@@ -132,6 +153,180 @@ export function createProceduralTextures(
   kaptonBump.wrapS = THREE.RepeatWrapping;
   kaptonBump.wrapT = THREE.RepeatWrapping;
   kaptonBump.anisotropy = aniso;
+
+  // 2B. Brushed Aerospace Ceramic-White Hull Paneling (Seams, Rivets, Dust Weathering & Stencils)
+  const [hCanvas, hCtx] = makeCanvas(512, 512);
+  const [hbCanvas, hbCtx] = makeCanvas(512, 512);
+  hCtx.fillStyle = '#dde3ea';
+  hCtx.fillRect(0, 0, 512, 512);
+  hbCtx.fillStyle = '#8a8a8a';
+  hbCtx.fillRect(0, 0, 512, 512);
+
+  // Fine brushed directional sheen variation
+  const hRand = seededRand(71203);
+  for (let y = 0; y < 512; y += 2) {
+    const a = 0.015 + hRand() * 0.03;
+    hCtx.fillStyle = hRand() > 0.5 ? `rgba(255,255,255,${a})` : `rgba(80,95,115,${a})`;
+    hCtx.fillRect(0, y, 512, 1.5);
+  }
+
+  // Subtle Martian dust accumulation near panel edges
+  const dustGrad = hCtx.createLinearGradient(0, 0, 0, 512);
+  dustGrad.addColorStop(0, 'rgba(154, 88, 56, 0.14)');
+  dustGrad.addColorStop(0.18, 'rgba(154, 88, 56, 0.02)');
+  dustGrad.addColorStop(0.82, 'rgba(154, 88, 56, 0.02)');
+  dustGrad.addColorStop(1, 'rgba(154, 88, 56, 0.18)');
+  hCtx.fillStyle = dustGrad;
+  hCtx.fillRect(0, 0, 512, 512);
+
+  // Panel seam lines & aerospace grid
+  const drawSeam = (x1: number, y1: number, x2: number, y2: number) => {
+    hCtx.strokeStyle = 'rgba(38, 48, 62, 0.55)';
+    hCtx.lineWidth = 2.5;
+    hCtx.beginPath();
+    hCtx.moveTo(x1, y1);
+    hCtx.lineTo(x2, y2);
+    hCtx.stroke();
+    hCtx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    hCtx.lineWidth = 1;
+    hCtx.beginPath();
+    hCtx.moveTo(x1 + 2, y1 + 2);
+    hCtx.lineTo(x2 + 2, y2 + 2);
+    hCtx.stroke();
+
+    hbCtx.strokeStyle = '#383838';
+    hbCtx.lineWidth = 3;
+    hbCtx.beginPath();
+    hbCtx.moveTo(x1, y1);
+    hbCtx.lineTo(x2, y2);
+    hbCtx.stroke();
+  };
+  drawSeam(0, 128, 512, 128);
+  drawSeam(0, 384, 512, 384);
+  drawSeam(160, 0, 160, 512);
+  drawSeam(352, 0, 352, 512);
+
+  // Rivets along seams
+  for (let i = 20; i < 512; i += 32) {
+    for (const ry of [120, 136, 376, 392]) {
+      hCtx.fillStyle = '#64748b';
+      hCtx.beginPath();
+      hCtx.arc(i, ry, 2.2, 0, Math.PI * 2);
+      hCtx.fill();
+      hbCtx.fillStyle = '#d4d4d4';
+      hbCtx.beginPath();
+      hbCtx.arc(i, ry, 2.4, 0, Math.PI * 2);
+      hbCtx.fill();
+    }
+  }
+
+  // Diagonal aerospace orange/slate hazard stripe bands at front & rear corners
+  hCtx.save();
+  hCtx.beginPath();
+  hCtx.rect(18, 22, 124, 24);
+  hCtx.clip();
+  hCtx.fillStyle = '#1e293b';
+  hCtx.fillRect(18, 22, 124, 24);
+  hCtx.fillStyle = '#ea6a1f';
+  for (let x = 0; x < 160; x += 22) {
+    hCtx.beginPath();
+    hCtx.moveTo(x, 46);
+    hCtx.lineTo(x + 11, 46);
+    hCtx.lineTo(x + 25, 22);
+    hCtx.lineTo(x + 14, 22);
+    hCtx.closePath();
+    hCtx.fill();
+  }
+  hCtx.restore();
+
+  // Crisp Aerospace Stencil Markings
+  hCtx.fillStyle = '#0f172a';
+  hCtx.font = 'bold 28px sans-serif';
+  hCtx.textAlign = 'center';
+  hCtx.fillText('VIGIL-X', 256, 232);
+  hCtx.fillStyle = '#ea6a1f';
+  hCtx.fillRect(188, 242, 136, 4);
+  hCtx.fillStyle = '#334155';
+  hCtx.font = 'bold 13px monospace';
+  hCtx.fillText('SYNAPSE // FAFB-783', 256, 266);
+  hCtx.fillStyle = '#475569';
+  hCtx.font = 'bold 11px monospace';
+  hCtx.fillText('AUTONOMOUS LAB  01', 256, 286);
+
+  // Subtle thermal louver markings on outer side bays
+  for (let i = 0; i < 6; i++) {
+    hCtx.fillStyle = '#334155';
+    hCtx.fillRect(380, 170 + i * 24, 100, 9);
+    hbCtx.fillStyle = '#444444';
+    hbCtx.fillRect(380, 170 + i * 24, 100, 9);
+  }
+
+  // Fine mineral speckling
+  for (let i = 0; i < 600; i++) {
+    const x = hRand() * 512;
+    const y = hRand() * 512;
+    hCtx.fillStyle = `rgba(128, 66, 40, ${0.04 + hRand() * 0.08})`;
+    hCtx.fillRect(x, y, 1.5 + hRand() * 2, 1.5 + hRand() * 2);
+  }
+
+  const roverHullAlbedo = new THREE.CanvasTexture(hCanvas);
+  roverHullAlbedo.colorSpace = THREE.SRGBColorSpace;
+  roverHullAlbedo.anisotropy = aniso;
+
+  const roverHullBump = new THREE.CanvasTexture(hbCanvas);
+  roverHullBump.anisotropy = aniso;
+
+  // 2C. Tight Diagonal Carbon-Fiber Weave Albedo + Bump
+  const [cfCanvas, cfCtx] = makeCanvas(128, 128);
+  const [cfbCanvas, cfbCtx] = makeCanvas(128, 128);
+  cfCtx.fillStyle = '#171c26';
+  cfCtx.fillRect(0, 0, 128, 128);
+  cfbCtx.fillStyle = '#606060';
+  cfbCtx.fillRect(0, 0, 128, 128);
+
+  const step = 8;
+  for (let y = 0; y < 128; y += step) {
+    for (let x = 0; x < 128; x += step) {
+      const diag = ((x / step) + (y / step)) % 2 === 0;
+      cfCtx.fillStyle = diag ? '#252d3c' : '#131822';
+      cfCtx.fillRect(x, y, step - 1, step - 1);
+      cfCtx.fillStyle = diag ? 'rgba(148,163,184,0.12)' : 'rgba(0,0,0,0.16)';
+      cfCtx.fillRect(x, y, step - 1, 2);
+
+      cfbCtx.fillStyle = diag ? '#a8a8a8' : '#484848';
+      cfbCtx.fillRect(x, y, step - 1, step - 1);
+    }
+  }
+  const roverCarbonAlbedo = new THREE.CanvasTexture(cfCanvas);
+  roverCarbonAlbedo.colorSpace = THREE.SRGBColorSpace;
+  roverCarbonAlbedo.wrapS = THREE.RepeatWrapping;
+  roverCarbonAlbedo.wrapT = THREE.RepeatWrapping;
+  roverCarbonAlbedo.repeat.set(3, 3);
+  roverCarbonAlbedo.anisotropy = aniso;
+
+  const roverCarbonBump = new THREE.CanvasTexture(cfbCanvas);
+  roverCarbonBump.wrapS = THREE.RepeatWrapping;
+  roverCarbonBump.wrapT = THREE.RepeatWrapping;
+  roverCarbonBump.repeat.set(3, 3);
+  roverCarbonBump.anisotropy = aniso;
+
+  // 2D. Machined Titanium Wheel Chevron Tread Bump Map
+  const [wtCanvas, wtCtx] = makeCanvas(256, 128);
+  wtCtx.fillStyle = '#6a6a6a';
+  wtCtx.fillRect(0, 0, 256, 128);
+  wtCtx.strokeStyle = '#ececec';
+  wtCtx.lineWidth = 7;
+  for (let x = -32; x < 288; x += 24) {
+    wtCtx.beginPath();
+    wtCtx.moveTo(x, 4);
+    wtCtx.lineTo(x + 14, 64);
+    wtCtx.lineTo(x, 124);
+    wtCtx.stroke();
+  }
+  const wheelTreadBump = new THREE.CanvasTexture(wtCanvas);
+  wheelTreadBump.wrapS = THREE.RepeatWrapping;
+  wheelTreadBump.wrapT = THREE.RepeatWrapping;
+  wheelTreadBump.anisotropy = aniso;
 
   // 3. Solar Photovoltaic Array Cell Grid
   const [sCanvas, sCtx] = makeCanvas(256, 256);
@@ -206,6 +401,11 @@ export function createProceduralTextures(
     terrainBump,
     kaptonAlbedo,
     kaptonBump,
+    roverHullAlbedo,
+    roverHullBump,
+    roverCarbonAlbedo,
+    roverCarbonBump,
+    wheelTreadBump,
     solarPanelAlbedo,
     landingPadAlbedo,
     contactShadowAlpha,
@@ -214,6 +414,11 @@ export function createProceduralTextures(
       terrainBump.dispose();
       kaptonAlbedo.dispose();
       kaptonBump.dispose();
+      roverHullAlbedo.dispose();
+      roverHullBump.dispose();
+      roverCarbonAlbedo.dispose();
+      roverCarbonBump.dispose();
+      wheelTreadBump.dispose();
       solarPanelAlbedo.dispose();
       landingPadAlbedo.dispose();
       contactShadowAlpha.dispose();
