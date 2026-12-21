@@ -9,6 +9,12 @@ tmpl0xusv1f/
 # Partial/temp connectome downloads (data/fafb-v783/* is tracked, large .csv.gz via Git LFS)
 data/**/*.part
 data/**/*.tmp
+.venv-malecns/
+data/male-cns-v1.0/*.feather
+data/male-cns-v1.0/cache/
+data/male-cns-v1.0/.*.parts/
+data/male-cns-v1.0/supplemental/*.feather
+data/male-cns-v1.0/supplemental/*.tar.gz
 
 # Python bytecode & notebook checkpoints
 __pycache__/
