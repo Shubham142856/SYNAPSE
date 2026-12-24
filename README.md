@@ -4,7 +4,7 @@
 
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](environment-rover-env.yml)
 [![PyBullet 3.2.5](https://img.shields.io/badge/Physics-PyBullet%203.2.5-orange)](VIGIL_NEURO_FINAL/rover_sim.py)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Shubham142856/SYNAPSE/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Evidence: simulation only](https://img.shields.io/badge/Evidence-simulation%20only-lightgrey)](#limitations)
 
 ## Abstract
@@ -245,7 +245,7 @@ Work that uses the connectome data should also cite the original dataset papers 
 
 ## License
 
-The code is released under the [MIT License](https://github.com/Shubham142856/SYNAPSE/blob/main/LICENSE). The datasets, reference model and visual assets keep their own licences.
+The code is released under the [MIT License](LICENSE). The datasets, reference model and visual assets keep their own licences.
 
 ## References
 

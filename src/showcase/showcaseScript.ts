@@ -130,7 +130,7 @@ export const SHOWCASE_CHAPTERS: ShowcaseChapter[] = [
     shortTitle: 'Brand Reveal',
     eyebrow: 'SYNAPSE · CONNECTOME-INFORMED AUTONOMOUS INTELLIGENCE',
     headline: 'Where Biological Intelligence Meets Autonomous Robotics',
-    subline: 'Inspired by nature · engineered through computation · evaluated through science',
+    subline: 'Wired by Nature · Driven by Science',
     voiceover:
       "What if the future of autonomous intelligence begins with one of nature's smallest nervous systems? Introducing SYNAPSE — where biological intelligence meets autonomous robotics.",
     voiceStyleCue:
@@ -293,14 +293,14 @@ export const SHOWCASE_CHAPTERS: ShowcaseChapter[] = [
     shortTitle: 'Closing',
     eyebrow: 'PIEMR INDORE · CSE RESEARCH',
     headline: 'SYNAPSE',
-    subline: 'Inspired by nature. Engineered through computation. Evaluated through science.',
+    subline: 'Wired by Nature. Driven by Science.',
     voiceover:
-      'SYNAPSE. Inspired by nature. Engineered through computation. Evaluated through science.',
+      'SYNAPSE. Wired by Nature. Driven by Science.',
     voiceStyleCue:
-      'Powerful, memorable product-launch closing statement with deliberate brief pauses after SYNAPSE and each phrase.',
+      'Powerful, memorable product-launch closing statement with a crisp pause after SYNAPSE and punchy final emphasis.',
     subtitles: [
-      'SYNAPSE. Inspired by nature. Engineered through computation.',
-      'Evaluated through science.',
+      'SYNAPSE. Wired by Nature.',
+      'Driven by Science.',
     ],
     startSec: 70,
     endSec: 77,
