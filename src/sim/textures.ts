@@ -243,7 +243,7 @@ export function createProceduralTextures(
   hCtx.fillStyle = '#0f172a';
   hCtx.font = 'bold 28px sans-serif';
   hCtx.textAlign = 'center';
-  hCtx.fillText('VIGIL-X', 256, 232);
+  hCtx.fillText('SYNAPSE', 256, 232);
   hCtx.fillStyle = '#ea6a1f';
   hCtx.fillRect(188, 242, 136, 4);
   hCtx.fillStyle = '#334155';

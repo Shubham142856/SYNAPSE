@@ -2,7 +2,7 @@
   "name": "vigil-aurora-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "VIGIL Rover X — Project AURORA 4K Photorealistic Neural Simulation Studio",
+  "description": "SYNAPSE — Project AURORA 4K Photorealistic Neural Simulation Studio",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",

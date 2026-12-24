@@ -1,4 +1,4 @@
-# VIGIL-ROVER X — P7.12 Learning Gate Handoff
+# SYNAPSE — P7.12 Learning Gate Handoff
 
 **Date:** 2026-12-02  
 **Workspace:** `D:\rover`  

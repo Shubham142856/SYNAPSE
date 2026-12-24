@@ -9,7 +9,7 @@ export type StatusLightState = "autonomous" | "uncertain" | "danger" | "manual";
  *   Wheels: radius = 0.032 m, wheelbase = 0.14 m, front tactile whiskers x in [0.101..0.20] m, y = +/-0.07 m
  *   Camera eye offset: (+0.09, +0.14, 0) in Three Y-up space (~2.3 deg downward pitch)
  */
-export class VigilRoverRig {
+export class SynapseRoverRig {
   public readonly root = new THREE.Group();
   public readonly chassisGroup = new THREE.Group();
   public readonly cameraMount = new THREE.Group();
@@ -24,7 +24,7 @@ export class VigilRoverRig {
 
   constructor(metalPbr: PbrTextureSet | null, badgeTexture: THREE.Texture) {
     this.badgeTex = badgeTexture;
-    this.root.name = "vigil_rover_root";
+    this.root.name = "synapse_rover_root";
 
     // Materials: matte anodized aluminum hull, dark structural alloy, treaded vulcanized rubber
     const hullMat = new THREE.MeshStandardMaterial({
@@ -88,7 +88,7 @@ export class VigilRoverRig {
     rearBumper.castShadow = true;
     this.chassisGroup.add(rearBumper);
 
-    // Top branding plate (VIGIL X decal)
+    // Top branding plate (SYNAPSE decal)
     const badgeMat = new THREE.MeshStandardMaterial({
       map: this.badgeTex,
       roughness: 0.36,
@@ -111,7 +111,7 @@ export class VigilRoverRig {
       this.chassisGroup.add(led);
     }
 
-    // Rear glowing tail bar + rear VIGIL X chassis badge visible from low chase view
+    // Rear glowing tail bar + rear SYNAPSE chassis badge visible from low chase view
     const rearLed = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.009, 0.105), this.statusLedMat);
     rearLed.position.set(-0.101, 0.068, 0);
     this.chassisGroup.add(rearLed);

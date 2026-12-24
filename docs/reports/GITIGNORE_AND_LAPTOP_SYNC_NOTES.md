@@ -1,6 +1,6 @@
 # `.gitignore` Changes & Laptop Fetch/Conflict Guide
 
-When fetching `origin/main` (`https://github.com/Shubham142856/vigil-rover-x-neuroai.git`) onto an older local clone at commit `bf48616` (such as `c:\Users\shiva\Downloads\rover\rover`), check these differences before merging:
+When fetching `origin/main` (`https://github.com/Shubham142856/SYNAPSE.git`) onto an older local clone at commit `bf48616` (such as `c:\Users\shiva\Downloads\rover\rover`), check these differences before merging:
 
 ## 1. What Changed in `.gitignore` (`bf48616` → `HEAD`)
 - `bf48616` ignored `.venv/` and `.tools/*` (except `!.tools/kaggle-pilot.ps1`).

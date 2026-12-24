@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Recreates the local VIGIL-ROVER X Python environments on another machine.
+Recreates the local SYNAPSE Python environments on another machine.
 
 .DESCRIPTION
 Rebuilds `.tools/rover-env` (simulation runtime) and `.venv` (Kaggle CLI &

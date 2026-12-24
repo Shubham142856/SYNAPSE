@@ -125,7 +125,7 @@ def _fetch_range_chunk(url: str, start: int, end: int, timeout_s: int = 60, max_
     for attempt in range(1, max_retries + 1):
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "VIGIL-Rover-MaleCNS/1.0", "Range": f"bytes={start}-{end}"},
+            headers={"User-Agent": "SYNAPSE-MaleCNS/1.0", "Range": f"bytes={start}-{end}"},
         )
         try:
             with urllib.request.urlopen(req, timeout=timeout_s) as resp:
@@ -171,7 +171,7 @@ def _download_chunked_parallel(
         tmp = dest.with_name(dest.name + ".tmp")
         for attempt in range(1, 10):
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "VIGIL-Rover-MaleCNS/1.0"})
+                req = urllib.request.Request(url, headers={"User-Agent": "SYNAPSE-MaleCNS/1.0"})
                 with urllib.request.urlopen(req, timeout=30) as resp:
                     data = resp.read()
                 tmp.write_bytes(data)
@@ -270,7 +270,7 @@ def fetch_all(data_dir: Path, include_supplemental: bool = True, workers: int = 
             # Probe exact content-length if larger than 4MB so large .feather/.tar.gz uses parallel Range
             c_len = None
             try:
-                head_req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "VIGIL-Rover-MaleCNS/1.0"})
+                head_req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "SYNAPSE-MaleCNS/1.0"})
                 with urllib.request.urlopen(head_req, timeout=15) as hr:
                     cl = hr.headers.get("Content-Length")
                     if cl and cl.isdigit():

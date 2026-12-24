@@ -1,4 +1,4 @@
-"""Read-only asset exporter for VIGIL X Studio Web.
+"""Read-only asset exporter for SYNAPSE Studio Web.
 
 Reads real MaleCNS graph matrices (Mode 3, Relay-Restored Variant, Mode 2) and frozen E5 PyBullet
 crossing replays strictly read-only, exporting compact browser-ready JSON files into

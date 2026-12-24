@@ -42,7 +42,7 @@ const _tempMatrix = new THREE.Matrix4();
 const _tempVec = new THREE.Vector3();
 
 /**
- * Builds the next-generation composite 6-wheel Rocker-Bogie VIGIL-X Mars Rover.
+ * Builds the next-generation composite 6-wheel Rocker-Bogie SYNAPSE Mars Rover.
  * >85 articulated & layered aerospace sub-components with real-time rocker-bogie
  * terrain articulation, differential bar kinematics, robotic science arm,
  * spiral-spoke titanium chevron wheels, dynamic chassis squat/roll, whip sway,
@@ -52,7 +52,7 @@ const _tempVec = new THREE.Vector3();
  */
 export function buildRoverRig(textures: ProceduralTextureSet): RoverRig {
   const root = new THREE.Group();
-  root.name = 'vigil-rover-root';
+  root.name = 'synapse-rover-root';
 
   const bodyGroup = new THREE.Group();
   root.add(bodyGroup);
@@ -362,7 +362,7 @@ export function buildRoverRig(textures: ProceduralTextureSet): RoverRig {
     chassisGroup.add(fLug);
   }
 
-  // Sculpted White Ceramic Thermal Top Deck (UV-mapped with VIGIL-X stencil, seams & rivets)
+  // Sculpted White Ceramic Thermal Top Deck (UV-mapped with SYNAPSE stencil, seams & rivets)
   const topDeck = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(1.22, 0.085, 1.62)), ceramicDeckMat);
   topDeck.position.set(0, 1.105, -0.01);
   topDeck.castShadow = true;

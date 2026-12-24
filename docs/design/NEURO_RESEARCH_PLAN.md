@@ -1,4 +1,4 @@
-# VIGIL-ROVER X
+# SYNAPSE
 
 Drosophila Connectome-Informed NeuroAI for Autonomous Collision Avoidance, Directional Memory and Active Blind-Spot Recovery
 

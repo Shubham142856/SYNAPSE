@@ -23,7 +23,7 @@ import {
   type ArticulatedHumanRig,
   type WheeledActorRig,
 } from "./actors";
-import { VigilRoverRig, type StatusLightState } from "./vigilRover";
+import { SynapseRoverRig, type StatusLightState } from "./synapseRover";
 import { buildUrbanCampusEnvironment, type BuiltEnvironment } from "./environments/urbanCampus";
 import { buildIndustrialWarehouseEnvironment } from "./environments/warehouse";
 
@@ -100,7 +100,7 @@ export class SimulationEngine {
   private readonly trailLine: THREE.Line;
   private readonly predictedGroup = new THREE.Group();
 
-  private rover: VigilRoverRig;
+  private rover: SynapseRoverRig;
   private campusEnv: BuiltEnvironment | null = null;
   private warehouseEnv: BuiltEnvironment | null = null;
   private campusLoadPromise: Promise<BuiltEnvironment> | null = null;
@@ -208,9 +208,9 @@ export class SimulationEngine {
     this.fallbackGround.receiveShadow = true;
     this.scene.add(this.fallbackGround);
 
-    // Build synchronous frame-0 VIGIL X rover immediately (upgraded with PBR metal when loaded)
+    // Build synchronous frame-0 SYNAPSE rover immediately (upgraded with PBR metal when loaded)
     const badgeTex = this.assets.createRoverBadgeTexture();
-    this.rover = new VigilRoverRig(null, badgeTex);
+    this.rover = new SynapseRoverRig(null, badgeTex);
     this.rover.fovFanMesh.visible = true;
     this.scene.add(this.rover.root);
 

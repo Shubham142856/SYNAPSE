@@ -1,338 +1,260 @@
-<div align="center">
-
 # SYNAPSE
 
-### Connectome-informed NeuroAI for autonomous rover navigation
+**Does connectome wiring help a robot avoid collisions? A controlled simulation study using the *Drosophila* visual and heading circuits**
 
-*Can the wiring of a fruit-fly brain help a rover anticipate collisions, hold its heading through visual loss and choose a safe recovery?*
-
-[![Node.js](https://img.shields.io/badge/Node.js-20.19%2B%20%7C%2022.12%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Three.js](https://img.shields.io/badge/Three.js-0.187-000000?logo=three.js&logoColor=white)](https://threejs.org/)
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](environment-rover-env.yml)
-[![PyBullet](https://img.shields.io/badge/Physics-PyBullet%203.2.5-orange)](VIGIL_NEURO_FINAL/rover_sim.py)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](environment-rover-env.yml)
+[![PyBullet 3.2.5](https://img.shields.io/badge/Physics-PyBullet%203.2.5-orange)](VIGIL_NEURO_FINAL/rover_sim.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-active%20research-blueviolet)](docs/r1/CURRENT_RESEARCH_STATE.md)
+[![Evidence: simulation only](https://img.shields.io/badge/Evidence-simulation%20only-lightgrey)](#limitations)
 
-[Overview](#overview) · [Quick start](#quick-start) · [Architecture](#architecture) · [Research status](#research-status) · [Python research stack](#python-research-stack) · [API](#http-api) · [Documentation](#documentation)
+## Abstract
 
-</div>
+Connectomes are increasingly proposed as structural priors for artificial neural networks, but a network built from biological wiring can perform well for reasons unrelated to that wiring. SYNAPSE tests this directly on a robotics problem. We build recurrent networks from the FAFB v783 and MaleCNS v1.0 *Drosophila* connectomes, covering looming detection (LC4/LPLC2), motion vision (T4/T5) and heading (central complex), and evaluate them on a simulated rover that must avoid static and moving obstacles. The connectome networks are compared with degree-preserving rewired graphs, matched-readout controls, multilayer perceptrons and parameter-matched recurrent networks.
 
----
+Restoring the lobula-plate relay neurons that graph reduction had removed made the trained network's decisions depend on motion input (+25.6 percentage points, 95% CI 17.9 to 32.9). **The effect was not specific to the anatomy:** the rewired graph depended on motion at least as strongly, and conventional networks matched the connectome model's accuracy with better calibration. In closed-loop navigation we found no significant advantage for connectome-derived features. We report these negative results alongside the positive ones, with preregistered decision rules for the main E.6 and E.7 experiments, archived outputs and a reproducibility audit.
 
-## Overview
+> **Scope.** All results come from simulation. The ROS and serial hardware adapters are stubs, and nothing here has been tested on a physical robot.
 
-SYNAPSE (developed under the project name **VIGIL-ROVER X**) is a simulation research platform that tests whether *Drosophila* connectome wiring improves the decisions of an autonomous rover. It combines two parts:
+**Contents:** [Research questions](#research-questions) · [Results](#results) · [Methods](#methods) · [Installation](#installation) · [Reproducing the results](#reproducing-the-results) · [Limitations](#limitations) · [Data](#data) · [Repository guide](#repository-guide) · [Citation](#citation) · [References](#references)
 
-| Part | What it is | Where |
-| --- | --- | --- |
-| **Research stack** | PyBullet rover benchmark, fly-inspired vision and heading memory, connectome graph extraction, Kaggle GPU training, preregistered experiments and audited evidence | [`VIGIL_NEURO_FINAL/`](VIGIL_NEURO_FINAL/), [`runs/`](runs/), [`docs/`](docs/) |
-| **Studio** | Interactive 3D web app that runs the trained `.npz` weights in pure Node.js, replays recorded PyBullet traces and visualizes the connectome and rover telemetry live | [`server.ts`](server.ts), [`src/`](src/), [`studio_web/`](studio_web/) |
+## Research questions
 
-The perception and memory modules are built from *Drosophila* connectome data: looming detection (LPLC2/LC4), ego-motion-compensated motion vision (T4/T5) and a central-complex heading compass (EPG/PEG/PEN/Δ7). Each module is compared against conventional baselines under matched sensors, compute and scenarios.
+| | Question | Current answer | Evidence |
+| --- | --- | --- | --- |
+| **RQ1** | Does motion information survive the reduction of a connectome to a real-time network? | Only weakly, unless the lobula-plate relay neurons are kept. | [E.6](runs/e6-relaydn-transmission-v1/REPORT.md) |
+| **RQ2** | After training, do the network's decisions depend on that motion input? | Yes, on the offline crossing task. The experiment's overall preregistered verdict was HOLD. | [E.7 Stage A](runs/e7-stageA-v1/INTERPRETATION.md) |
+| **RQ3** | Is the anatomical wiring responsible? | Not supported. Rewired and conventional controls match or exceed it. | [E.7 Stage A](runs/e7-stageA-v1/REPORT.md) |
+| **RQ4** | Do connectome-derived features improve closed-loop navigation? | No significant advantage found. | [Computation audit](docs/r1/diagnosis/BIOLOGICAL_COMPUTATION_AUDIT.md) |
 
-The connectome data comes from **FAFB v783** (a 316-neuron escape graph and a 151-neuron compass graph) and **MaleCNS v1.0** (a Mode 3 real-time subgraph with 1,674 neurons and 35,057 directed edges).
+## Results
 
-> [!IMPORTANT]
-> All results are measured **in simulation**. The ROS and serial hardware adapters are stubs, and performance on a physical rover has not been tested. See [Research status](#research-status) for what each claim does and does not show.
+Values are taken from the archived run files. Brackets show 95% confidence intervals.
 
-## Highlights
+### Motion use is real but not specific to the anatomy
 
-**Studio (web app)**
+Each history in this offline go/wait crossing task is paired with another that ends on the same final frame but has the opposite correct action, so the final frame alone cannot solve it. The test set has 34 held-out pairs, and each arm was trained with five seeds. *Motion dependence* is the drop in goal rate when the motion channels are replaced by their mean.
 
-- **3D planetary rover.** A 6-wheel rocker-bogie rover with a pan-tilt sensor mast, left and right tactile whiskers and a looming-vision cone.
-- **Four scenarios.** *Olympus Looming Threat Loop*, *Ares Habitat Outpost*, *Jezero Narrow Chicane* and *Gale Crater Survey*.
-- **Adverse conditions.** Daylight, Night Ops, Solar Glare and Dust Storm, plus an obstacle injector (set goal, place rock, place wall, loom drone).
-- **Camera modes.** Chase, Orbit, Mast and Top.
-- **Live neural telemetry.** Firing meters for four circuits (T4/T5 motion, LC4/LPLC2 looming, CX heading, DN readout), a 360° LiDAR and threat radar, a predicted-trajectory fan and a 2.5D spatial-memory map.
-- **Connectome explorer.** An anatomical MaleCNS v1.0 diagram with Mode 3, Mode 2 and relay-restored views.
-- **Inference without Python.** The Node.js server loads the `.npz` checkpoints directly and serves the recorded PyBullet Phase E.3 replays.
-- **Narrated showcase.** A scripted cinematic sequence with neural voiceover, using Gemini TTS when a key is set and Edge neural voices otherwise.
+| Model | Parameters | Goal rate | Motion dependence |
+| --- | ---: | ---: | ---: |
+| **RelayDN** (connectome, relays restored) | 135,975 | 0.997 | +0.256 [0.179, 0.329] |
+| RelayDN, connectome gains frozen | 83,574 | 0.997 | +0.253 [0.179, 0.327] |
+| RelayDN, degree-preserving rewired | 135,975 | 1.000 | +0.309 [0.227, 0.385] |
+| Matched non-relay readout | 135,755 | 0.994 | +0.235 [0.168, 0.303] |
+| Mode 3 (connectome, relays removed) | 118,631 | 0.779 | −0.021 [−0.073, 0.032] |
+| MLP, 64 units | 24,964 | 0.997 | +0.368 [0.309, 0.423] |
+| Dense recurrent, parameter-matched | 135,869 | 1.000 | +0.371 [0.291, 0.450] |
 
-**Research stack**
+- **What made the difference** was adding the relay neurons to the graph (Mode 3 against the relay-restored models).
+- **Training the connectome gains added nothing measurable.** Motion use was learned in the input weights, readout and decoder.
+- **Calibration favoured the conventional models:** Brier skill was 0.75 (MLP) and 0.79 (dense recurrent), against 0.65 for RelayDN.
+- **The benefit did not extend to unfiltered histories:** +0.042 [−0.025, 0.117].
 
-- **Simulator.** A PyBullet rover with camera distortion, rolling shutter, IMU noise, encoder slip and whisker debounce.
-- **Fly-inspired perception.** T4/T5 motion vision with compensation for the rover's own movement, a looming detector checked against the Octave reference (max difference 7.11 × 10⁻¹⁵) and a camera compass.
-- **Planning.** A sensor-local 2D occupancy map and motion-lattice planner (P7.10), the frozen operational baseline.
-- **Evidence.** Preregistered experiments with SHA-256 manifests, plus a reproducibility audit that re-ran each experiment in scope and got bit-identical results (R1.0).
+Both E.7 experiments ended in a preregistered **HOLD**. Stage A passed its motion endpoint but failed its looming-preservation gate. The [looming test](runs/e7-looming-v1/INTERPRETATION.md) failed non-inferiority because an approaching obstacle produces both looming and motion signals, so the task cannot separate them.
 
-## Quick start
+### Signal transmission before training
 
-### Prerequisites
+In untrained networks, RelayDN carried T4/T5 motion to the decision **7.05×** more strongly than Mode 3 (geometric mean of three seeds: 7.32, 4.52 and 10.58; preregistered threshold 5×). An earlier relay variant reached 3.72× and [failed the same threshold](runs/e6-variant-transmission-v1/REPORT.md). Rewired graphs in that earlier test transmitted more than either, at 14.3× and 35.6×. This measures whether a signal is available, not whether a trained controller uses it.
 
-| Tool | Version | Needed for |
-| --- | --- | --- |
-| [Node.js](https://nodejs.org/) | `^20.19.0` or `>=22.12.0` (required by Vite 8) | Studio |
-| [Git LFS](https://git-lfs.com/) | any | Connectome tables and MaleCNS `.feather` files |
-| Python, via micromamba or conda | 3.11 | Research stack only (optional) |
+### Navigation
 
-### Run the Studio
+The operational baseline, **P7.10**, uses no trained network in its decisions. It plans over a sensor-derived 2D occupancy map using a motion lattice.
 
-```bash
-git clone --recurse-submodules https://github.com/Shubham142856/SYNAPSE.git
-```
-
-```bash
-cd SYNAPSE
-```
-
-```bash
-git lfs pull
-```
-
-```bash
-npm install
-```
-
-```bash
-npm run dev
-```
-
-Open **http://localhost:3000**. The Express server hosts the API and the Vite dev middleware on a single port.
-
-### Production build
-
-```bash
-npm run build
-```
-
-```bash
-npm start
-```
-
-### Configuration
-
-Copy `.env.example` to `.env` and adjust it if needed. Every variable is optional.
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `PORT` | `3000` | HTTP port |
-| `NODE_ENV` | `development` | Set to `production`, or pass `--prod`, to serve `dist/` |
-| `GEMINI_API_KEY` | *(empty)* | Turns on Gemini voiceover. Without it, Edge neural TTS is used. |
-
-### npm scripts
-
-| Script | Action |
+| Test | Outcome |
 | --- | --- |
-| `npm run dev` | Starts the server with Vite middleware (`tsx server.ts`) |
-| `npm run build` | Builds the production bundle into `dist/` |
-| `npm start` | Serves the built bundle (`tsx server.ts --prod`) |
-| `npm run lint` | Type-checks the project (`tsc --noEmit`) |
+| Held-out static chicanes (16 randomised layouts) | 16/16 reached without contact [0.79, 1.00] |
+| Static and mixed scenes (40 seeds each) | chicane 40/40, night 39/40, pothole 34/40, forklift crossing 33/40 |
+| **Pedestrian corridor** (40 seeds) | **3/40 reached, 28 episodes with contact** |
+| Control deadline (20 Hz, 50 ms) | 0 of 1,760 ticks missed; worst-episode p95 7.4 ms on a Ryzen 7 7840HS |
 
-## Architecture
+Sources: [chicanes](runs/p710-nav/matched_eval_final_80t.json), [scene sweep](runs/studio-sweep-v1/p710_heldout.json), [timing](docs/r1/CURRENT_RESEARCH_STATE.md). In the sweep, the seed changes sensor and terrain noise much more than layout, so those counts measure robustness to noise rather than generalisation to new worlds.
+
+Moving obstacles are the main unsolved problem. Most contacts with them happen outside the camera's field of view, and the controller has no memory of an obstacle once it leaves the image ([root-cause analysis](docs/r1/diagnosis/ROOT_CAUSE_ANALYSIS.md)).
+
+### Prediction did not translate into control
+
+A connectome-based collision predictor reached an average precision of 0.813, against 0.608 for an MLP. In closed loop, the two controllers performed identically: 35 of 56 goals and 5 collisions each. In the larger Phase D panel, connectome and conventional features on the same inputs did not differ significantly (6 paired gains, 2 losses, exact *p* = 0.29).
+
+<details>
+<summary><b>Results that should not be cited as confirmed findings</b></summary>
+
+<br>
+
+The [panel integrity audit](docs/r1/panel_audit/PANEL_INTEGRITY_AUDIT.md) found that the Phase C and Phase D panels cannot support confirmatory claims. They contain only 22 distinct layouts in 56 episodes and 24 in 64, and several of those layouts also appear in the training data. Treat these as exploratory:
+
+| Result | Why it is exploratory |
+| --- | --- |
+| Hybrid controller had 4 collision episodes, against 13 for P7.10 (of 64) | Single development panel with repeated and overlapping layouts |
+| P7.11 motion guard avoided four known collisions | Those four cases informed its design. On Phase D it reached 29/64 goals, against 33/64 for P7.10; the difference is not significant. |
+| Connectome compass error of 5.78° under cue conflict, against 22.06° for a GRU | Plain odometry did better (4.07°), and the GRU was better during blackout and reacquisition |
+
+</details>
+
+## Methods
 
 ```mermaid
 flowchart LR
-    subgraph Research["Research stack (Python 3.11)"]
-        CNS[(FAFB v783<br/>MaleCNS v1.0)] --> BUILD[Connectome<br/>graph builder]
-        BUILD --> TRAIN[Kaggle GPU<br/>training]
-        SIM[PyBullet rover<br/>RealWorldEnv] --> TRAIN
-        SIM --> RUNS[(runs/<br/>evidence + replays)]
-        TRAIN --> W[(.npz weights)]
-        SIM --> BACK[studio_backend<br/>FastAPI :8765]
-    end
-
-    subgraph Studio["Synapse Studio (Node.js)"]
-        W --> ENG[NeuroAiEngine<br/>pure-TS inference]
-        RUNS --> ENG
-        ENG --> API[Express API :3000]
-        API --> UI[React + Three.js<br/>rover, telemetry, connectome]
-    end
-
-    BACK -. WebSocket telemetry .-> AURORA[studio_web<br/>Aurora 4K frontend]
+    S["Sensors<br/>camera, IMU, encoders, feelers"] --> P["Perception<br/>T4/T5 motion, LC4/LPLC2 looming,<br/>ground range"]
+    P --> B["Belief<br/>heading compass,<br/>2D occupancy"]
+    B --> D["Decision<br/>motion lattice,<br/>safety arbitration"]
+    D --> A["Wheel commands<br/>20 Hz"]
+    C[("FAFB v783<br/>MaleCNS v1.0")] --> N["Connectome networks<br/>and matched controls"]
+    P --> N
+    N -. "experimental arms only" .-> D
 ```
 
-There are two web frontends:
+**Simulator.** A differential-drive rover in PyBullet, with camera distortion, rolling shutter, IMU noise, encoder slip and feeler debounce ([sensor model](VIGIL_NEURO_FINAL/real_sensor_model.py), [environment](VIGIL_NEURO_FINAL/real_world_env.py)).
 
-- **Synapse Studio** (repository root, port 3000). Self-contained: it runs the checkpoints in TypeScript and needs no Python.
-- **Aurora Studio** ([`studio_web/`](studio_web/), port 5173). A photorealistic frontend for the PyBullet backend. Live mode needs [`studio_backend/server.py`](VIGIL_NEURO_FINAL/studio_backend/server.py); preview and replay modes work without it. Its interface is defined in the [integration contract](docs/BACKEND_INTEGRATION_CONTRACT.md).
+**Connectome networks.** Connectivity comes from the published synapse tables.
 
-### Control pipeline
+| Graph | Source | Neurons | Directed edges | Role |
+| --- | --- | ---: | ---: | --- |
+| Escape circuit | FAFB v783 | 316 | 1,513 | Looming and collision prediction |
+| Compass circuit | FAFB v783 | 151 | 4,364 | Heading memory |
+| Mode 3 | MaleCNS v1.0 | 1,674 | 35,057 | Reduced real-time network |
+| RelayDN | MaleCNS v1.0 | 3,303 | 52,401 | Mode 3 with relay neurons and relay-fed readouts restored |
 
-```text
- Camera / IMU / encoders / feelers     (sensor model: distortion, rolling shutter, noise, slip)
-              │
-              ▼
- ┌─────────────────────────────┐
- │ Perception                  │  LPLC2/LC4 looming · T4/T5 EMD motion (ego-compensated)
- │                             │  monocular ground range (IPM) · brightness/contrast
- └──────────────┬──────────────┘
-                ▼
- ┌─────────────────────────────┐
- │ Belief and memory           │  von Mises heading compass · 15-sector spatial belief
- │                             │  sensor-only 2D occupancy · persistent motion lattice
- └──────────────┬──────────────┘
-                ▼
- ┌─────────────────────────────┐
- │ Planning and safety         │  lattice planner · multi-horizon survival heads
- │                             │  safety arbitration · footprint turn checker · braking
- └──────────────┬──────────────┘
-                ▼
-       Wheel commands (20 Hz control loop, 50 ms deadline)
-```
+**Controls.** Degree-preserving rewiring, frozen connectome gains, a matched non-relay readout, channel ablation, an MLP and a parameter-matched dense recurrent network.
 
-The methods are written out in the [mathematical registry](docs/reports/VIGIL_MATHEMATICAL_REGISTRY.md).
+**Statistics.** Comparisons are paired by history or episode. Intervals are bootstrapped over pairs, closed-loop outcomes use exact McNemar tests, and families of comparisons are Holm-corrected. The E.6 transmission and E.7 decision rules were written to a `PREREGISTRATION.json` file before measurement. These are local, timestamped files, not entries in a public registry.
 
-### Bundled models
+Full equations are in the [mathematical registry](docs/reports/VIGIL_MATHEMATICAL_REGISTRY.md), and the MaleCNS model is described in the [architecture and protocol](docs/reports/MALECNS_ARCHITECTURE_AND_PROTOCOL.md).
 
-| Checkpoint | Description |
-| --- | --- |
-| `data/neuroai/p710_weights.npz` | P7.10: 316-neuron FAFB v783 connectome RNN, 3 seeds |
-| `data/neuroai/weights_e3_relational.npz` | Phase E.3 relational memory |
-| `data/neuroai/weights_e3_conv.npz` | Phase E.3 conventional comparison |
-| `data/neuroai/weights_e3_rand_enc.npz` | Phase E.3 random-encoder control |
-| `data/neuroai/replays/*_trace.json` | Recorded PyBullet episodes |
+## Installation
 
-## Repository layout
-
-```text
-Synapse/
-├── server.ts                 # Express server: API, inference, voiceover, Vite middleware
-├── src/
-│   ├── sim/                  # Three.js rover, terrain, connectome 3D, perception overlays
-│   ├── components/           # Telemetry, MaleCNS, spatial-memory and mission panels
-│   ├── server/               # NeuroAiEngine, .npz loader, voiceover service
-│   ├── shared/               # Scenarios, A* and footprint navigation, shared types
-│   └── showcase/             # Narrated cinematic showcase
-├── studio_web/               # Aurora 4K frontend (Vite + Vitest)
-├── VIGIL_NEURO_FINAL/        # Python research code: simulator, vision, planners, experiments, tests
-│   ├── studio_backend/       # FastAPI + WebSocket backend for live PyBullet telemetry
-│   └── kaggle-*/             # GPU training notebooks and trainers
-├── data/
-│   ├── fafb-v783/            # FAFB connectome tables (Git LFS)
-│   ├── male-cns-v1.0/        # MaleCNS annotations and weights (Git LFS)
-│   └── neuroai/              # Trained weights, metrics, graphs, replays
-├── runs/                     # Every experiment's outputs and manifests (see runs/README.md)
-├── docs/                     # Design spec, reports, R1 reproducibility audit
-├── references/               # Source specifications and EMD-LPLC2-GF model (submodule)
-└── ROADMAP.md                # Phase checklist with linked evidence
-```
-
-## Research status
-
-*Taken from the [R1.0 audit](docs/r1/CURRENT_RESEARCH_STATE.md) (16 December 2026). The [roadmap](ROADMAP.md) has full detail.*
-
-| Result | Value | Limitation |
-| --- | --- | --- |
-| Held-out static navigation, P7.10 | **16/16** chicane goals, 0 contacts, 0 stalls | Chicanes only. Dynamic crossing remains weak: 3/40 corridor-pedestrian episodes. |
-| Real-time control | **0 / 1,760** deadline misses; worst-episode p95 7.4–11.9 ms | Measured for P7.10, P7.11 and the Phase C/D controllers, not RelayDN |
-| Collision-risk prediction | AP **81.3%** vs 60.8% for the MLP comparison | Offline only. In closed loop both reach 35/56 goals. |
-| Protected hybrid controller | **−69%** collisions (4 vs 13 of 64) | One development panel, not yet tested on held-out seeds |
-| Motion transmission | **7.05×** (per seed 4.5–10.6×) | Untrained networks |
-| Heading under cue conflict | 5.78° vs 22.06° for the GRU | Odometry does better (4.07°) |
-| E.7 looming test | **HOLD** (preregistered) | Motion and looming signals are confounded in the current tasks |
-
-Eleven of thirteen headline claims were re-executed bit-identically. Of 898 hashed evidence files, 895 match (57 of them after line-ending normalization) and 3 were edited after their runs.
-
-**Open question.** The biological network uses motion signals causally, but nothing yet shows that the *anatomical wiring* is responsible: rewired, dense-RNN and MLP controls match it. The next step is a preregistered panel in which looming and lateral motion disagree.
-
-## Python research stack
-
-The research environment is pinned in [`environment-rover-env.yml`](environment-rover-env.yml) (Python 3.11, PyBullet, NumPy, SciPy, Gymnasium).
-
-**Windows**
+**Requirements:** [Git LFS](https://git-lfs.com/), [micromamba](https://mamba.readthedocs.io/) or Conda, and about 7 GB of free disk space. The commands below are for Windows PowerShell, where all reported results were produced.
 
 ```powershell
-.\setup-env.ps1
+git clone --recurse-submodules https://github.com/Shubham142856/SYNAPSE.git
+cd SYNAPSE
+git lfs pull
 ```
 
-**Linux / macOS**
+The copy of `.tools/rover-env` stored in the repository is incomplete and will not start. Remove it, then build the pinned environment:
 
-```bash
-micromamba env create -f environment-rover-env.yml -p .tools/rover-env
+```powershell
+Remove-Item -Recurse -Force .tools\rover-env
+.\setup-env.ps1 -SkipVenv
 ```
 
-```bash
-uv venv .venv --python 3.11 && uv pip install --python .venv -r requirements-venv.txt
+Use micromamba or Conda for this step. The script's `uv` and `pip` fallbacks have to compile PyBullet, which requires the Microsoft C++ Build Tools.
+
+The experiment scripts also use three packages that the pinned file does not list:
+
+```powershell
+.\rover-python.ps1 -m pip install psutil==7.2.2 pandas==3.0.5 pyarrow==25.0.1
 ```
 
-On Windows, run project code through the wrappers rather than calling `python` directly. They pick the right interpreter and keep caches under `.cache/`.
+Retraining the Phase C and D predictors additionally needs PyTorch (2.5.1 with CUDA 12.1 was used).
 
-| Script | Interpreter | Use |
-| --- | --- | --- |
-| `rover-python.ps1` | `.tools/rover-env` | Simulator, experiments and tests |
-| `malecns-python.ps1` | `.venv-malecns` | MaleCNS GPU training (local, not tracked) |
-| `run_p700_pipeline.ps1` | — | Generates P7.0 labels, builds the Kaggle bundle, trains on GPU and evaluates |
-| `run_p711_review.ps1` | — | Runs the P7.11 moving-obstacle review panel |
+On Linux or macOS, which we have not tested, create the environment with `micromamba create -f environment-rover-env.yml -p .tools/rover-env` and call its Python directly instead of using the `.ps1` wrapper.
 
-Simulator smoke test:
+## Reproducing the results
+
+`rover-python.ps1` runs the pinned interpreter with single-threaded linear algebra, which the timing results depend on.
+
+**1. Check the installation**
 
 ```powershell
 .\rover-python.ps1 -m unittest discover -s VIGIL_NEURO_FINAL -p "test_rover_sim.py" -v
 ```
 
-Full regression suite:
+**2. Run the test suite**
 
 ```powershell
-.\rover-python.ps1 -m unittest discover -s VIGIL_NEURO_FINAL -p "test_*.py" -v
+.\rover-python.ps1 -m unittest discover -s VIGIL_NEURO_FINAL -p "test_*.py"
 ```
 
-On Linux or macOS, activate `.tools/rover-env` and run the same `python -m unittest` commands.
+On Windows 11, 281 of the 287 tests passed in our latest run (24 December 2026). The six known failures are:
 
-To look at results without running anything, open the [autonomous Research Studio](runs/research-studio/chicane-autonomous.html) in a browser. Each experiment folder under `runs/` has a `REPORT.md` or result JSON.
+- **Five E.4 file-hash checks.** The archived hashes were recorded from files with a mix of Windows and Unix line endings, so no single Git line-ending setting satisfies all of them.
+- **One gradient check** in `test_recovery_v2_gate.py`, which gives a relative error of 0.0325 against a tolerance of 0.03. We have not yet investigated it.
 
-Start the live PyBullet backend for the Aurora Studio. It needs FastAPI and Uvicorn, which are not in the pinned environment.
+**3. Reproduce a headline result**
 
-```bash
-python -B VIGIL_NEURO_FINAL/studio_backend/server.py --port 8765
+This repeats the E.6 transmission test in two to three minutes on a laptop CPU and writes to a new folder:
+
+```powershell
+.\rover-python.ps1 VIGIL_NEURO_FINAL\e6_relaydn_transmission.py --out-dir runs\repro\e6
 ```
 
-```bash
-cd studio_web && npm install && npm run dev
-```
+Compare `runs\repro\e6\results.json` with the [archived result](runs/e6-relaydn-transmission-v1/results.json). Everything except timing and memory should match.
 
-Experiment scripts are named after their phase: `p700_*` is P7.0, `e6_*` is Phase E.6, and so on. The [research source guide](VIGIL_NEURO_FINAL/README.md) maps each subsystem to its entry points.
+**4. Reproduce the remaining experiments**
 
-## HTTP API
+The [reproducibility manifest](docs/r1/REPRODUCIBILITY_MANIFEST.json) gives the exact command, runtime, hardware and input hashes for E.7 and Phases C and D. Always pass a new `--out-dir` so that archived evidence is not overwritten.
 
-All endpoints are served by `server.ts` under `/api`.
+### Audit status
 
-| Method | Endpoint | Description |
+An internal audit on 16 December 2026 re-ran the experiments in its scope on the original hardware ([full report](docs/r1/CURRENT_RESEARCH_STATE.md)):
+
+- **Re-execution:** 11 of 13 headline claims were re-executed, with results identical apart from timing and memory.
+- **File integrity:** of 898 hashed files, 895 match (57 only after normalising line endings). Three E.4 scripts were edited after their runs, so E.4 cannot be reproduced from the exact code that produced it.
+- **Not covered:** E.4, the early P1–P6 stages and the GPU training of the P7.10 weights.
+
+No independent group has replicated these results.
+
+## Limitations
+
+- **Simulation only.** Transfer to real sensors, dynamics and environments is untested.
+- **Reduced models.** Conclusions apply to the reduced graphs built here, not to fly vision or to connectome-constrained networks in general.
+- **Small, saturated offline benchmark.** Most trained models score close to 1.0 on the 34 test pairs, so accuracy alone cannot separate them.
+- **Confounded signals.** The current tasks do not separate looming from motion.
+- **Limited closed-loop evidence.** The panels have few distinct layouts and are underpowered. The audit estimates that 200 to 300 independent worlds are needed per primary comparison.
+- **Rewired control.** Rewiring preserves degree but not each neuron's excitatory or inhibitory identity (Dale's law).
+
+The next planned experiments are a preregistered panel in which looming and motion disagree, and a [rebuilt closed-loop benchmark](docs/r1/diagnosis/MINIMAL_FALSIFICATION_EXPERIMENTS.md) with independent worlds.
+
+## Data
+
+| Dataset | Location | Source and terms |
 | --- | --- | --- |
-| `GET` | `/api/health` | Service status, loaded models and replay counts |
-| `GET` | `/api/scenarios` · `/api/scenarios/:id` | Scenario catalogue and definitions |
-| `POST` | `/api/planner/evaluate` | A* path, LPLC2 threat and footprint-clearance evaluation |
-| `GET` | `/api/neuroai/summary` | Model and benchmark summary |
-| `GET` | `/api/neuroai/malecns` | MaleCNS graph data |
-| `GET` | `/api/neuroai/replays` · `/api/neuroai/replays/:id` | Recorded PyBullet traces |
-| `POST` | `/api/neuroai/infer` | Runs inference with a bundled checkpoint |
-| `POST` | `/api/neuroai/learn` | Online-learning update |
-| `GET` | `/api/neuroai/learn/stats` | Online-learning statistics |
-| `POST` | `/api/neuroai/learn/mode` · `/api/neuroai/learn/reset` | Online-learning mode and reset |
-| `GET` · `POST` | `/api/telemetry/live` | Latest live telemetry frame |
-| `GET` · `POST` · `DELETE` | `/api/missions` · `/api/missions/:id` | Saved mission snapshots (held in memory) |
-| `GET` | `/api/voiceover/status` | Voiceover provider status |
-| `POST` | `/api/voiceover/synthesize` | Synthesizes narration audio |
+| FAFB v783 (female brain) | [`data/fafb-v783/`](data/fafb-v783/) | [FlyWire Codex](https://codex.flywire.ai/api/download?dataset=fafb); follow the [FlyWire guidelines](https://join.flywire.ai/guidelines). Cite [1, 2]. |
+| MaleCNS v1.0 (male central nervous system) | [`data/male-cns-v1.0/`](data/male-cns-v1.0/) | [Janelia](https://male-cns.janelia.org/download/), CC-BY. Cite [3]. Files and checksums are in the [manifest](docs/reports/MALECNS_DATA_MANIFEST.json). |
+| EMD–LPLC2–GF reference model | `references/EMD-LPLC2-GF-model` (submodule) | [Original repository](https://github.com/zhaojunyu01/EMD-LPLC2-GF-model). Cite [4]. |
 
-## Documentation
+Our looming implementation matches the reference model's Octave output to within 7.11 × 10⁻¹⁵ ([parity check](runs/original-octave-v2/parity.json)).
 
-| Document | Contents |
+## Repository guide
+
+| Path | Contents |
 | --- | --- |
-| [ROADMAP.md](ROADMAP.md) | Phase-by-phase checklist with linked evidence |
-| [docs/r1/CURRENT_RESEARCH_STATE.md](docs/r1/CURRENT_RESEARCH_STATE.md) | Latest audited research state |
-| [docs/design/NEURO_RESEARCH_PLAN.md](docs/design/NEURO_RESEARCH_PLAN.md) | Research and implementation specification |
-| [docs/BACKEND_INTEGRATION_CONTRACT.md](docs/BACKEND_INTEGRATION_CONTRACT.md) | Contract v1.0.0 between the studio frontend and backend |
-| [docs/reports/VIGIL_MATHEMATICAL_REGISTRY.md](docs/reports/VIGIL_MATHEMATICAL_REGISTRY.md) | Exact methods and equations |
-| [docs/reports/COMPLETE_EXPERIMENTAL_RESULTS_AND_ANSWERS.md](docs/reports/COMPLETE_EXPERIMENTAL_RESULTS_AND_ANSWERS.md) | Consolidated results |
-| [VIGIL_NEURO_FINAL/Implementation_Acceptance_Gates.csv](VIGIL_NEURO_FINAL/Implementation_Acceptance_Gates.csv) | Gate tracker |
-| [docs/reports/](docs/reports/) | Experiment, audit and architecture reports |
-| [VIGIL_NEURO_FINAL/PROJECT_RECORD.md](VIGIL_NEURO_FINAL/PROJECT_RECORD.md) | Development history, methods and tools |
-| [runs/README.md](runs/README.md) | Index of experiment outputs |
-| [studio_web/PRESENTATION_GUIDE.md](studio_web/PRESENTATION_GUIDE.md) | Guide to presenting the Aurora Studio |
+| [`VIGIL_NEURO_FINAL/`](VIGIL_NEURO_FINAL/README.md) | Simulator, models, experiment scripts and tests |
+| [`runs/`](runs/README.md) | Archived outputs, reports, preregistrations and hashes |
+| [`docs/r1/`](docs/r1/CURRENT_RESEARCH_STATE.md) | Reproducibility audit, root-cause analysis and panel audit. **Start here for the current state of the evidence.** |
+| [`docs/reports/`](docs/reports/) | Methods and technical reports |
+| [`docs/design/`](docs/design/NEURO_RESEARCH_PLAN.md) | Research plan and source catalogue |
+| [`ROADMAP.md`](ROADMAP.md) | Development history and phase checklist |
+| [`src/`](src/), [`studio_web/`](studio_web/) | Optional web visualisations, not part of the evidence |
 
-## Data and acknowledgements
+Some folder and file names keep an earlier `VIGIL` prefix so that archived paths and hashes stay valid. Experiment scripts are prefixed by phase: `p710_` is Phase 7.10, `e7_` is Experiment 7, and so on. Where an older report disagrees with `docs/r1/`, use `docs/r1/`.
 
-- **FAFB v783** connectome (FlyWire) and **MaleCNS v1.0**. Provenance, releases and checksums are listed in [`MALECNS_DATA_MANIFEST.json`](data/male-cns-v1.0/MALECNS_DATA_MANIFEST.json) and [`Research_Resources.csv`](docs/design/Research_Resources.csv). Follow each dataset's own citation and reuse terms.
-- **[EMD-LPLC2-GF model](https://github.com/zhaojunyu01/EMD-LPLC2-GF-model)**, included as a submodule, is the reference for the looming escape circuit.
-- Studio models, textures and HDRIs are mostly from [Poly Haven](https://polyhaven.com/) (CC0). The character models come from the Three.js examples and the Khronos glTF Sample Assets (CC-BY 4.0). Each asset's license is listed in [`ASSET_MANIFEST.json`](studio_web/ASSET_MANIFEST.json).
+## Citation
 
-## Scope and limitations
+A manuscript is in preparation. Until it is available, please cite the software along with the commit you used:
 
-- **Simulation only.** Every navigation, safety and timing figure comes from PyBullet, with timings measured on the development laptop.
-- **Failed gates are reported.** Negative outcomes, such as the E.6 variant gate and the E.7 HOLD verdict, stay in the record beside the positive ones.
-- **Biological claims are limited to the reduced models built here.** For example, the E.6 finding describes the reduced graph, not fly motion vision.
+```bibtex
+@software{synapse2026,
+  author = {Raikwar, Shubham and {SYNAPSE contributors}},
+  title  = {{SYNAPSE}: Connectome-Informed Neural Networks for Simulated Rover Navigation},
+  year   = {2026},
+  url    = {https://github.com/Shubham142856/SYNAPSE}
+}
+```
+
+Work that uses the connectome data should also cite the original dataset papers [1–3].
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE). Third-party datasets and assets remain under their own licenses as noted under [Data and acknowledgements](#data-and-acknowledgements).
+The code is released under the [MIT License](LICENSE). The datasets, reference model and visual assets keep their own licences.
+
+## References
+
+1. Dorkenwald, S. et al. Neuronal wiring diagram of an adult brain. *Nature* (2024). [doi:10.1038/s41586-024-07558-y](https://doi.org/10.1038/s41586-024-07558-y)
+2. Schlegel, P. et al. Whole-brain annotation and multi-connectome cell typing of *Drosophila*. *Nature* (2024). [doi:10.1038/s41586-024-07686-5](https://doi.org/10.1038/s41586-024-07686-5)
+3. Berg, S. et al. Sexual dimorphism in the complete *Drosophila* male central nervous system connectome. *Cell* (2026). [doi:10.1016/j.cell.2026.08.015](https://doi.org/10.1016/j.cell.2026.08.015)
+4. Zhao, J., Xi, S., Li, Y., Guo, A. & Wu, Z. A fly inspired solution to looming detection for collision avoidance. *iScience* (2023). [doi:10.1016/j.isci.2023.106337](https://doi.org/10.1016/j.isci.2023.106337)
+5. Klapoetke, N. C. et al. Ultra-selective looming detection from radial motion opponency. *Nature* (2017). [doi:10.1038/nature24626](https://doi.org/10.1038/nature24626)
+6. Ache, J. M. et al. Neural basis for looming size and velocity encoding in the *Drosophila* giant fiber escape pathway. *Current Biology* (2019). [doi:10.1016/j.cub.2019.01.079](https://doi.org/10.1016/j.cub.2019.01.079)
+7. Hulse, B. K. et al. A connectome of the *Drosophila* central complex reveals network motifs suitable for flexible navigation and context-dependent action selection. *eLife* (2021). [doi:10.7554/eLife.66039](https://doi.org/10.7554/eLife.66039)
+
+References 5 to 7 describe the biological basis of the looming and heading circuits. The full list of sources is in the [catalogue](docs/design/Research_Resources.csv).

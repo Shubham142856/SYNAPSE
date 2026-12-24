@@ -1,4 +1,4 @@
-# VIGIL Rover X — Shared Frontend / Backend Integration Contract (`v1.0.0`)
+# SYNAPSE — Shared Frontend / Backend Integration Contract (`v1.0.0`)
 
 **Status:** Authoritative Interface Specification (P0)  
 **Frontend Owner (Antigravity):** `C:\Users\shiva\Downloads\rover\rover\studio_web\`  

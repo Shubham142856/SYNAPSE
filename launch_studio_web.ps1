@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Single-command Windows launcher for VIGIL X AURORA 4K Studio Web.
+  Single-command Windows launcher for SYNAPSE AURORA 4K Studio Web.
   Starts the Vite/preview server cleanly and opens the 4K studio in your default browser.
 #>
 param(
@@ -27,7 +27,7 @@ try {
     npm run build
   }
   $url = "http://127.0.0.1:$Port/"
-  Write-Host "[AURORA] Launching VIGIL X 4K Studio at $url (PyBullet native fallback: .\rover-python.ps1 VIGIL_NEURO_FINAL\launch_real_world_sim.py)" -ForegroundColor Green
+  Write-Host "[AURORA] Launching SYNAPSE 4K Studio at $url (PyBullet native fallback: .\rover-python.ps1 VIGIL_NEURO_FINAL\launch_real_world_sim.py)" -ForegroundColor Green
   Start-Process $url
   if ($Dev) {
     npx vite --host 127.0.0.1 --port $Port

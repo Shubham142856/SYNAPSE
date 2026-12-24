@@ -24,7 +24,7 @@ except ImportError:
     _TORCH_AVAILABLE = False
     _ModuleBase = object
 
-REPO_URL = "https://github.com/Shubham142856/vigil-rover-x-neuroai.git"
+REPO_URL = "https://github.com/Shubham142856/SYNAPSE.git"
 
 
 class MaskedCircuitCore(_ModuleBase):

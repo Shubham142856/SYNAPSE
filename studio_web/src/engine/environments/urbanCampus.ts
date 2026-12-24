@@ -11,7 +11,7 @@ export interface BuiltEnvironment {
  * Rebuilds the primary Urban University Campus matching the golden-hour boulevard composition:
  *   - Rectangular concrete/stone plaza tiles with real-time planar puddle reflections (Reflector) & wet roughness modulation
  *   - Multi-story modern glass curtain-wall atrium right along the left promenade with warm interior illumination
- *   - Loaded CC0 Poly Haven 3D models: painted_wooden_bench, modular_street_seating, street_lamp_01 (+ VIGIL banners),
+ *   - Loaded CC0 Poly Haven 3D models: painted_wooden_bench, modular_street_seating, street_lamp_01 (+ SYNAPSE banners),
  *     planter_box_01/02, periwinkle_plant / nettle_plant flowering beds, and scattered dry_quiver_leaf autumn leaves
  *   - Distant skyline towers silhouetted against golden-hour sunset/daylight HDRI haze
  *   - Strictly keeps decorative props outside the active 8x8 m navigation zone so PyBullet geometry stays 100% honest.
@@ -341,7 +341,7 @@ export async function buildUrbanCampusEnvironment(assets: AssetLibrary): Promise
     }
   }
 
-  // --- Streetlights with VIGIL Navy Vertical Banners (matching Image 2 promenade!) ---
+  // --- Streetlights with SYNAPSE Navy Vertical Banners (matching Image 2 promenade!) ---
   const streetLights: THREE.PointLight[] = [];
   const bulbMat = reg(new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfde68a, emissiveIntensity: 0.2 }));
   const bannerMat = reg(new THREE.MeshStandardMaterial({ map: bannerTex, roughness: 0.75, side: THREE.DoubleSide }));
@@ -357,7 +357,7 @@ export async function buildUrbanCampusEnvironment(assets: AssetLibrary): Promise
     pole.castShadow = true;
     root.add(pole);
 
-    // VIGIL navy vertical banner hanging from mast bracket
+    // SYNAPSE navy vertical banner hanging from mast bracket
     const bannerArm = new THREE.Mesh(reg(new THREE.BoxGeometry(0.03, 0.03, 0.55)), darkMullionMat);
     bannerArm.position.set(lx, 2.95, lz + (lz < 0 ? 0.28 : -0.28));
     root.add(bannerArm);

@@ -292,7 +292,7 @@ export function App() {
       <header className="top-bar">
         <div className="brand-group">
           <span className="brand-title">
-            VIGIL <span className="brand-accent">X</span> · AURORA 4K
+            <span className="brand-accent">SYNAPSE</span> · AURORA 4K
           </span>
           <span className={bannerClass} data-testid="mode-banner">
             {bannerText}
@@ -810,7 +810,7 @@ export function App() {
                   )}
                 </div>
                 <p style={{ margin: "5px 0 6px", fontSize: 10.5, color: "#94a3b8" }}>
-                  Note: Three.js 4K viewport is presentation-only; VIGIL controllers consume 128×96 PyBullet RGB frames.
+                  Note: Three.js 4K viewport is presentation-only; SYNAPSE controllers consume 128×96 PyBullet RGB frames.
                 </p>
                 <div className="kv-grid">
                   <span className="kv-label">Capture / Age</span>

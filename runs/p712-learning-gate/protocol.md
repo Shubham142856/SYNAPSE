@@ -1,4 +1,4 @@
-# VIGIL-ROVER X — P7.12 Evaluation Protocol
+# SYNAPSE — P7.12 Evaluation Protocol
 
 - **Date frozen:** 2026-12-02 (frozen prior to collecting or inspecting `validation` or `calibration` outcomes)
 - **Git revision at freeze:** `9cf5fddf88c2b2c3d37104d20ae334a25c4baa74`
