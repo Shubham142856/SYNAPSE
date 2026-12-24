@@ -1,4 +1,4 @@
-# VIGIL Rover X — Controlled MaleCNS Integration & Learning Cycle Report (Gates 4–8)
+# SYNAPSE — Controlled MaleCNS Integration & Learning Cycle Report (Gates 4–8)
 
 **Date:** 2026-12-04  
 **Primary Archive:** [runs/controlled-cns-cycle-v1](file:///D:/rover/runs/controlled-cns-cycle-v1/summary.json) ([summary.txt](file:///D:/rover/runs/controlled-cns-cycle-v1/summary.txt), [SHA256.json](file:///D:/rover/runs/controlled-cns-cycle-v1/SHA256.json))  

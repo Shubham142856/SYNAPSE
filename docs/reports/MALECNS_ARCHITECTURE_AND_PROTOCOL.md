@@ -1,4 +1,4 @@
-# VIGIL Rover X — Integrated MaleCNS Architecture, Sensorimotor Specification & Attribution Protocol
+# SYNAPSE — Integrated MaleCNS Architecture, Sensorimotor Specification & Attribution Protocol
 
 **Milestone Gate:** Foundations, Mathematical Specification & Attribution Protocol (Shadow-Verified Before Closed-Loop Control Promotion).
 

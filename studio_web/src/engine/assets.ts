@@ -175,7 +175,7 @@ export class AssetLibrary {
     ctx.lineWidth = 8;
     ctx.strokeRect(12, 12, 232, 488);
 
-    // Stylized geometric wing emblem + VIGIL text matching reference campus banner
+    // Stylized geometric wing emblem + SYNAPSE text matching reference campus banner
     ctx.fillStyle = "#e2e8f0";
     ctx.beginPath();
     ctx.moveTo(128, 175);
@@ -188,13 +188,13 @@ export class AssetLibrary {
     ctx.fill();
 
     ctx.fillStyle = "#f8fafc";
-    ctx.font = "800 54px Inter, Segoe UI, sans-serif";
+    ctx.font = "800 42px Inter, Segoe UI, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("VIGIL", 128, 265);
+    ctx.fillText("SYNAPSE", 128, 265);
 
     ctx.fillStyle = "#2dd4bf";
     ctx.font = "600 20px Consolas, monospace";
-    ctx.fillText("ROVER X LABS", 128, 315);
+    ctx.fillText("ROVER LABS", 128, 315);
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -236,7 +236,7 @@ export class AssetLibrary {
     ctx.fillRect(28, 36, 14, 120);
     ctx.fillStyle = "#f8fafc";
     ctx.font = "800 62px Inter, Segoe UI, system-ui, sans-serif";
-    ctx.fillText("VIGIL X", 62, 102);
+    ctx.fillText("SYNAPSE", 62, 102);
     ctx.fillStyle = "#94a3b8";
     ctx.font = "600 21px Consolas, monospace";
     ctx.fillText("AUTONOMOUS NEURAL UGV", 64, 144);

@@ -1,4 +1,4 @@
-# VIGIL-ROVER X Phase E Technical Report
+# SYNAPSE Phase E Technical Report
 
 ## 1. Executive Summary & Scientific Findings
 

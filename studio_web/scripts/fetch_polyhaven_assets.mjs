@@ -19,7 +19,7 @@ const TEXTURE_SPECS = [
   { slug: "brick_pavement_02", role: "Campus brick walkways & raised planter walls PBR set" },
   { slug: "concrete_floor_02", role: "Sidewalks, architectural plinths & warehouse floor slab PBR set" },
   { slug: "grass_path_3", role: "Campus planter beds & outer lawn ground PBR set" },
-  { slug: "metal_plate", role: "VIGIL X rover anodized chassis & dark architectural mullions PBR set" },
+  { slug: "metal_plate", role: "SYNAPSE rover anodized chassis & dark architectural mullions PBR set" },
   { slug: "wood_planks", role: "Slatted benches, warehouse pallets, and crates PBR set" },
 ];
 

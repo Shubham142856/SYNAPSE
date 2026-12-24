@@ -1,6 +1,6 @@
-# VIGIL Rover X — Unified Mathematical Registry
+# SYNAPSE — Unified Mathematical Registry
 
-**Purpose:** Formal mathematical inventory of every perception, connectome-constrained neural dynamics, spatial memory, prediction, active-sensing, decision, arbitration, and real-time scheduling mechanism in VIGIL Rover X (`D:\rover\VIGIL_NEURO_FINAL\`).  
+**Purpose:** Formal mathematical inventory of every perception, connectome-constrained neural dynamics, spatial memory, prediction, active-sensing, decision, arbitration, and real-time scheduling mechanism in SYNAPSE (`D:\rover\VIGIL_NEURO_FINAL\`).  
 **Discipline:** Explicitly distinguishes **Implemented & Verified Code** (citing exact files and lines) from **Proposed MaleCNS Extensions**; removes zero existing mechanisms.
 
 ---

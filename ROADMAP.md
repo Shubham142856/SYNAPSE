@@ -1,4 +1,4 @@
-# VIGIL-ROVER X development roadmap
+# SYNAPSE development roadmap
 
 **Status on 30 November 2026.** Development has completed **P7.10 (Sensor-Only 2D Occupancy + Persistent Motion Lattice + Task 1–10 Investigation)**. The frozen `lattice_sensor_only` candidate clears **16/16** held-out chicane goals (**16/16** B1, **15/16** B2, **0** body contacts, **0** stalls, **0.0** mean brake ticks, uncontended holdout p95 **36.8 ms**) at the 4.0 s (`80`-tick) baseline versus **0/16** goals (**64.0** mean brake ticks, **13** stalls) on P7.0. Matched `p710_weights.npz` Kaggle-GPU trajectory-calibrated biological retraining lifted `lattice_bio_raw_veto` from **3/16 → 16/16** and `lattice_bio_terminal` from **7/16 → 16/16** on held-out chicanes using strictly non-chicane training worlds. [Project record](VIGIL_NEURO_FINAL/PROJECT_RECORD.md) · [Autonomous Studio](runs/research-studio/chicane-autonomous.html) · [P7.10 matched evaluation](runs/p710-nav/matched_eval_final_80t.json)
 

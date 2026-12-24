@@ -1,4 +1,4 @@
-# VIGIL-ROVER X — P7.12 Failure Diagnosis, Phase A Integrity & Phase B Planner Audit
+# SYNAPSE — P7.12 Failure Diagnosis, Phase A Integrity & Phase B Planner Audit
 
 **Date:** 2026-12-02  
 **Repository Revision:** `9cf5fddf88c2b2c3d37104d20ae334a25c4baa74` (`main...origin/main`)  

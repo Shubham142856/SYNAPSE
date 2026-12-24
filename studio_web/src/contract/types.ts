@@ -1,5 +1,5 @@
 /**
- * VIGIL Rover X — Authoritative Shared Backend Integration Contract (v1.0.0)
+ * SYNAPSE — Authoritative Shared Backend Integration Contract (v1.0.0)
  * Mirrors docs/BACKEND_INTEGRATION_CONTRACT.md strictly.
  */
 export const CONTRACT_VERSION = "1.0.0" as const;

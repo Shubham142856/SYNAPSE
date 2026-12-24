@@ -1,4 +1,4 @@
-# VIGIL-ROVER X development report · 1 December 2026
+# SYNAPSE development report · 1 December 2026
 
 The working software deliverable is a PyBullet rover with camera-based navigation, fly-inspired vision and heading memory, saved Kaggle checkpoints, and a replay studio. P7.10 is the frozen operational reference. P7.11 is an experimental moving-obstacle controller.
 

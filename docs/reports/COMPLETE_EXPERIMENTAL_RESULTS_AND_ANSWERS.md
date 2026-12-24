@@ -1,4 +1,4 @@
-# VIGIL Rover X — Consolidated Research Results, Answers & Verification Ledger
+# SYNAPSE — Consolidated Research Results, Answers & Verification Ledger
 
 All numerical values below come strictly from verified run artifacts and test outputs on disk in `D:\rover`.
 

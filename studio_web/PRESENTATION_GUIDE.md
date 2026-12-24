@@ -1,4 +1,4 @@
-# VIGIL X — Project AURORA 4K Presentation Guide
+# SYNAPSE — Project AURORA 4K Presentation Guide
 
 ## 1. Architecture & Agent Ownership
 - **Frontend (`studio_web/`):** Vite + React 18 + TypeScript + Three.js WebGL2, owned by Antigravity.
@@ -21,7 +21,7 @@
 ## 3. Recommended Presentation Sequence
 1. **Urban Campus Hero View (`Preview` or `Live` Mode):**
    - Start on `Simulation` tab with `Chase` camera, `Wet Pavement` ON, golden-hour `belfast_sunset_puresky_2k.hdr` lighting, `High` (`1920x1080`) or `Ultra`/`4K Cinematic` (`3840x2160`).
-   - Show the **VIGIL X** rover (4 treaded wheels, double-wishbone shocks, 128×96 camera turret, front tactile whiskers, cyan `81.8° H-FOV / 66° V-FOV` ground cone), modern glass atrium with warm interior lighting, stone plaza puddle reflections, planters, benches, `VIGIL` avenue banners, fallen autumn leaves, and skeletally animated GLB pedestrians.
+   - Show the **SYNAPSE** rover (4 treaded wheels, double-wishbone shocks, 128×96 camera turret, front tactile whiskers, cyan `81.8° H-FOV / 66° V-FOV` ground cone), modern glass atrium with warm interior lighting, stone plaza puddle reflections, planters, benches, `VIGIL` avenue banners, fallen autumn leaves, and skeletally animated GLB pedestrians.
    - Click `Inspect` camera to orbit close-up around rover chassis details, then `FPV 66°` to demonstrate presentation perspective alongside the **genuine `128×96` controller camera panel**.
 2. **Recorded PyBullet Benchmark Proof (`Replay` Mode):**
    - Switch Simulation Provider to `replay`.

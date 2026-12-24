@@ -31,13 +31,13 @@ export interface RoverRig {
 }
 
 /**
- * Builds the composite 6-wheel Rocker-Bogie VIGIL Rover-X model (>35 articulated parts).
+ * Builds the composite 6-wheel Rocker-Bogie SYNAPSE model (>35 articulated parts).
  * Grounded with bottom-center pivot at y = 0 (wheel contact plane).
  * Local +Z is forward, +Y is up, +X is rover-left.
  */
 export function buildRoverRig(textures: ProceduralTextureSet): RoverRig {
   const root = new THREE.Group();
-  root.name = 'vigil-rover-root';
+  root.name = 'synapse-rover-root';
 
   const bodyGroup = new THREE.Group();
   root.add(bodyGroup);

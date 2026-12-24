@@ -1,6 +1,6 @@
-# VIGIL-ROVER X NeuroAI — Master Project Record (Work, Methods, Tools, Skills & Plugins)
+# SYNAPSE NeuroAI — Master Project Record (Work, Methods, Tools, Skills & Plugins)
 
-**Repository:** [`Shubham142856/vigil-rover-x-neuroai`](https://github.com/Shubham142856/vigil-rover-x-neuroai) (`main`)  
+**Repository:** [`Shubham142856/SYNAPSE`](https://github.com/Shubham142856/SYNAPSE) (`main`)  
 **Workspace:** `D:\rover` (uncommitted / unpushed local P7.10 working tree per user instruction)  
 **Verified Regression Suite:** **`131/131` passing** (`.\rover-python.ps1 -m unittest discover -s VIGIL_NEURO_FINAL -p "test_*.py" -v`, `task-3619`, **`451.543 s`**, `0` failures, `0` skips). All post-optimization P7.10 benchmark JSONs & Studio HTML were freshly regenerated sequentially (`--workers 1`) on **30 Nov–1 Dec 2026 (`23:53–00:33 IST`)**.  
 **Current gate status (1 December 2026, 01:38 IST).** P7.10 Tasks 1–10 are complete, refreshed, and regression-verified (`131/131`): `lattice_sensor_only` clears **`16/16`** held-out chicanes collision-free in both `80t` (`p95 = 21.78–22.89 ms`) and `120t` (`p95 = 20.42–28.13 ms`) suites, Kaggle T4 GPU non-chicane retraining (`p710_weights.npz`) recovers bio modes from `2/16 → 16/16` (`raw_veto`) and `7/16 → 16/16` (`terminal`) at `80t`, and interactive Studio replay ([chicane-autonomous.html](../runs/research-studio/chicane-autonomous.html)) is updated.
@@ -88,7 +88,7 @@ Two measurement issues affect the next experiment. Of the 160 displayed best bra
 |---|---|---|
 | **Local Python Env** | `D:\rover\.tools\rover-env\python.exe` (via `.\rover-python.ps1`) | PyBullet physics simulation, NumPy & SciPy dataset generation, closed-loop evaluation, unit test runner (`unittest`), and static HTML Research Studio generation. |
 | **Cloud GPU Compute** | **Kaggle CLI** (`.\.venv\Scripts\kaggle.exe` v2.2.5) + **Kaggle Tesla T4 CUDA PyTorch** | Offloaded multi-seed, multi-architecture PyTorch GPU training (`vigil-rover-x-neuro-cover-l-training`, `vigil-rover-x-p6-9-pilot-gpu-diagnostics` v1/v3, GNU Octave LPLC2 parity reference). |
-| **Version Control** | **Git & GitHub** (`Shubham142856/vigil-rover-x-neuroai`) | Reproducible pinned commits (`repo_commit` logged inside Kaggle JSONs and checkpoints), branch/commit hygiene (`9b29a06` through `a36ebdf`). |
+| **Version Control** | **Git & GitHub** (`Shubham142856/SYNAPSE`) | Reproducible pinned commits (`repo_commit` logged inside Kaggle JSONs and checkpoints), branch/commit hygiene (`9b29a06` through `a36ebdf`). |
 | **Browser & Web Inspection** | **Chrome DevTools Subagents** (`browser`: *Kaggle Job Status Inspector*, *Kaggle Notebook Results Inspector*, *Kaggle Queue & Session Inspector*) & **Tavily MCP** (`tavily_extract`) | Read Kaggle notebook pages/outputs when diagnosing interactive runs (`notebook76b77cb2ff`, `vigil-rover-x-lplc2-stimulus-comparison`, `vigil-rover-x-p6-9-pilot-gpu-diagnostics`). |
 | **Agent Workflow Tools** | Antigravity workspace tools (`run_command`, `read_file`, `write_file`, `edit_file`, `schedule`, `manage_task`, `update_steps`, `update_focus`, `search_marketplace`, `invoke_subagent`) | Asynchronous polling/scheduling of long Kaggle GPU & unit test jobs without CPU spin loops, live step checklists, and parallel codebase edits/verifications. |
 
@@ -98,9 +98,9 @@ Two measurement issues affect the next experiment. Of the 160 displayed best bra
 
 ### A. User Requests & Direct Actions Taken
 1. **Robotics Plugin Installation (`2026-11-26 09:53Z`):** After a Marketplace lookup (`search_marketplace(queries=["robotics", "simulation", "3d"])`), the **`Robotics`** plugin (`antigravity-plugins-official/plugin/robotics`) was surfaced and **installed by you**.  
-   *Honest note:* Its bundled skills target MuJoCo, Blender, and SO-101 / I2RT YAM / FR3 Duo manipulation arms (`sim2real-gauntlet`, `sim2real-iteration`, `motion-planning`, `iteration`, `mujoco-playground`, etc.), whereas VIGIL-ROVER X uses PyBullet + NumPy + PyTorch; hence PyBullet-native harnesses (`p5_causal_ablation.py`, `p6_closed_loop_pilot.py`, `p69_matched_eval.py`) were used instead of MuJoCo skills.
+   *Honest note:* Its bundled skills target MuJoCo, Blender, and SO-101 / I2RT YAM / FR3 Duo manipulation arms (`sim2real-gauntlet`, `sim2real-iteration`, `motion-planning`, `iteration`, `mujoco-playground`, etc.), whereas SYNAPSE uses PyBullet + NumPy + PyTorch; hence PyBullet-native harnesses (`p5_causal_ablation.py`, `p6_closed_loop_pilot.py`, `p69_matched_eval.py`) were used instead of MuJoCo skills.
 2. **Explicit Instruction to Use Best Skills, Tools & Plugins (`2026-11-26 11:12Z`):** You instructed *"go ahead use best skills and tech tool neded and pugins"*.
-3. **Marketplace Query for Version Control (`2026-11-26`):** `search_marketplace(queries=["github"])` was executed while setting up the `Shubham142856/vigil-rover-x-neuroai` remote (handled cleanly via local `git` CLI).
+3. **Marketplace Query for Version Control (`2026-11-26`):** `search_marketplace(queries=["github"])` was executed while setting up the `Shubham142856/SYNAPSE` remote (handled cleanly via local `git` CLI).
 
 ### B. Skills & MCP Tools Actively Loaded / Invoked
 | Item | Parent Plugin / Server | Where Loaded / Used | How Applied |

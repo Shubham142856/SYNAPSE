@@ -55,7 +55,7 @@ def build_phase_e_report() -> None:
     (out_dir / "phase_e_ledger.json").write_text(json.dumps(ledger, indent=2), encoding="utf-8")
 
     lines = [
-        "# VIGIL-ROVER X Phase E Technical Report",
+        "# SYNAPSE Phase E Technical Report",
         "",
         "## 1. Executive Summary & Scientific Findings",
         "",

@@ -1,4 +1,4 @@
-# VIGIL-ROVER X — `P6.9` Gate Review & `P7` Readiness Report
+# SYNAPSE — `P6.9` Gate Review & `P7` Readiness Report
 
 **Status:** `P6.9.1 – P6.9.7` completed and verified (`118/118` repository unit tests passing in `387.162s`, pinned commit `095ac03` + final v3 outputs).  
 **Recommendation:** Hold P7 pending diagnosis of sustained braking and the untouched collision. See section 9.

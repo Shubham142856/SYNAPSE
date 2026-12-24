@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VIGIL Rover X studio backend implementing docs/BACKEND_INTEGRATION_CONTRACT.md (CONTRACT_VERSION 1.0.0).
+"""SYNAPSE studio backend implementing docs/BACKEND_INTEGRATION_CONTRACT.md (CONTRACT_VERSION 1.0.0).
 
   HTTP  http://127.0.0.1:8765/api/v1/{health,capabilities,scenes,commands}
   WS    ws://127.0.0.1:8765/ws/telemetry   (handshake, environment_manifest, telemetry_frame, command_ack/error, heartbeat)
@@ -465,7 +465,7 @@ def create_app(speed: float = 1.0) -> FastAPI:
         yield
         sess.stop()
 
-    app = FastAPI(title="VIGIL Rover X studio backend", version=CONTRACT_VERSION, lifespan=lifespan)
+    app = FastAPI(title="SYNAPSE studio backend", version=CONTRACT_VERSION, lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
     app.state.sess = sess
 

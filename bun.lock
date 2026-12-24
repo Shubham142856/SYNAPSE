@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "vigil-rover-x-studio",
+      "name": "synapse-studio",
       "dependencies": {
         "@google/genai": "^3.9.0",
         "@tailwindcss/vite": "^4.3.5",

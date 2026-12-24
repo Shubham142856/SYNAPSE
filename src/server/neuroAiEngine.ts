@@ -148,7 +148,7 @@ function createPlasticityState(): OnlinePlasticityState {
 
 /**
  * Exact TypeScript runtime executing the real trained weights from
- * github.com/shubham142856/vigil-rover-x-neuroai:
+ * github.com/shubham142856/SYNAPSE:
  *  1. P7.10 BioModularCUDA 3-seed FAFB-v783 Connectome RNN (p710_weights.npz)
  *  2. Phase E.3 PortableRelationalModel (weights_e3_relational.npz + control ablations)
  *  3. Online Continual Residual Synaptic Plasticity adapter updated from live closed-loop outcomes
@@ -325,7 +325,7 @@ export class NeuroAiEngine {
     const e3RandStats = e3ByMode.get('F_control_random_enc');
 
     this.benchmarks = {
-      repoUrl: 'https://github.com/shubham142856/vigil-rover-x-neuroai',
+      repoUrl: 'https://github.com/shubham142856/SYNAPSE',
       loadedModels: [
         {
           id: 'p710_bio_modular',

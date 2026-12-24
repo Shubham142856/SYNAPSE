@@ -34,7 +34,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD =
   process.env.NODE_ENV === 'production' || process.argv.includes('--prod');
 
-// Load real trained weights (.npz), PyBullet replays, and benchmark JSONs from shubham142856/vigil-rover-x-neuroai
+// Load real trained weights (.npz), PyBullet replays, and benchmark JSONs from shubham142856/SYNAPSE
 const neuroEngine = new NeuroAiEngine();
 
 // Live mission snapshots saved by the user from actual simulation sessions (no hardcoded seed rows)

@@ -1,4 +1,4 @@
-"""Live 3D PyBullet GUI Visualizer for VIGIL Rover X in `RealWorldEnv`.
+"""Live 3D PyBullet GUI Visualizer for SYNAPSE in `RealWorldEnv`.
 
 Launches authentic `RealWorldEnv` physics, noisy sensors, terrain bumps, motor lag, and dynamic
 lighting in an interactive PyBullet 3D GUI viewport without modifying any frozen files.

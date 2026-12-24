@@ -1,4 +1,4 @@
-# VIGIL-ROVER X — Phase C: Maneuver-Conditioned Predictive Learning Report
+# SYNAPSE — Phase C: Maneuver-Conditioned Predictive Learning Report
 
 **Date:** 2026-12-02  
 **Repository Revision:** `9cf5fddf88c2b2c3d37104d20ae334a25c4baa74` (`main...origin/main`)  
